@@ -403,6 +403,48 @@ input[type=file]{padding:.5rem}
 .hero h1::after{margin:.8rem auto 0}
 .hero-copy .search-box{margin:0 auto}
 
+.home-tiles{position:relative;z-index:3;margin-top:-3.5rem;padding-bottom:1.5rem}
+.ht-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1.1rem}
+.ht{background:#fff;border-radius:20px;padding:1.4rem 1.2rem;box-shadow:0 18px 40px -18px rgba(6,51,26,.45);display:flex;flex-direction:column;gap:.35rem;transition:transform .25s,box-shadow .25s;border-bottom:4px solid var(--gold)}
+.ht:hover{transform:translateY(-6px);box-shadow:0 28px 50px -18px rgba(6,51,26,.55)}
+.ht-ico{width:50px;height:50px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(135deg,var(--g700),var(--g500));margin-bottom:.5rem;box-shadow:0 8px 16px rgba(15,122,61,.3)}
+.ht-ico .ic{width:24px;height:24px;stroke:#fff}
+.ht strong{color:var(--g900);font-size:1.05rem}
+.ht small{color:var(--muted);font-size:.85rem}
+.home-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:1.4rem}
+.home-stats div{background:var(--g950);color:#fff;border-radius:18px;padding:1.1rem;text-align:center}
+.home-stats strong{display:block;font-size:2rem;color:var(--gold);line-height:1.1}
+.home-stats span{font-size:.9rem;opacity:.9}
+.home-block{padding:3rem 0 1rem}
+.sec-head{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:1.4rem;flex-wrap:wrap}
+.sec-head h2{margin:0;color:var(--g900);font-size:1.7rem;letter-spacing:-.3px}
+.sec-head a{color:var(--g700);font-weight:700}
+.gov-strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:1rem}
+.gov-card{background:#fff;border-radius:18px;padding:1rem;box-shadow:var(--shadow);text-align:center;display:flex;flex-direction:column;align-items:center;gap:.6rem;transition:transform .25s,box-shadow .25s}
+.gov-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-h)}
+.gov-card img{width:100%;height:90px;border-radius:12px;background:#fbf8ef}
+.gov-card strong{color:var(--g900);font-size:.95rem}
+.home-jobs-block{background:linear-gradient(180deg,#fbf8ef,#eef6ef)}
+
+.ticker,.ticker-track{display:none!important}
+
+@keyframes reveal-up{from{opacity:0;translate:0 46px}to{opacity:1;translate:0 0}}
+@supports (animation-timeline: view()) {
+  .ht,.gov-card,.home-stats div,.sch-card,.job-card,.card,.hl-card,.msg,.gv-item,.bisp-card,.about-card,.contact-card,.panel,.info-table,.stats div,.cm-card,.sec-head,.hl-head,.cm-head,.contact-info,.pp-article,.about-text,.founder,.ht-grid > *{
+    animation: reveal-up linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 38%;
+  }
+  .sec-head h2,.hl-head h2,.about-text h2,.contact-info h2,.gv-item h3,.pp-article h2{
+    animation: reveal-up linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 30%;
+  }
+}
+@media (prefers-reduced-motion: reduce){
+  .ht,.gov-card,.home-stats div,.sch-card,.job-card,.card,.hl-card,.msg,.gv-item,.bisp-card,.about-card,.contact-card,.panel,.stats div{animation:none!important}
+}
+
 /* TOAST */
 .toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,140%);background:var(--g900);color:#fff;padding:.8rem 1.3rem;border-radius:12px;box-shadow:var(--shadow-h);transition:transform .35s;z-index:200;max-width:90%}
 .toast.show{transform:translate(-50%,0)}
@@ -466,6 +508,23 @@ input[type=file]{padding:.5rem}
     <div id="ticker-track" class="ticker-track"></div>
   </div>
 
+  <section class="home-tiles">
+    <div class="container ht-grid">
+      <a class="ht" href="#schemes"><span class="ht-ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-6 9 6M5 10v8M9 10v8M15 10v8M19 10v8M3 20h18"/></svg></span><strong>Government Schemes</strong><small>Punjab, Federal, Sindh, KPK, Balochistan</small></a>
+      <a class="ht" href="#jobs"><span class="ht-ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2"/></svg></span><strong>Jobs Update</strong><small>Latest government jobs</small></a>
+      <a class="ht" href="#main-news"><span class="ht-ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><strong>News</strong><small>Latest news and updates</small></a>
+      <a class="ht" href="#bisp"><span class="ht-ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h4"/></svg></span><strong>BISP Status</strong><small>Check on official portal</small></a>
+      <a class="ht" href="#contact"><span class="ht-ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></span><strong>Contact Us</strong><small>Send us your message</small></a>
+    </div>
+    <div class="container home-stats">
+      <div><strong id="hs-schemes">0</strong><span>Schemes</span></div>
+      <div><strong id="hs-jobs">0</strong><span>Open jobs</span></div>
+      <div><strong id="hs-posts">0</strong><span>News posts</span></div>
+      <div><strong>5</strong><span>Governments</span></div>
+    </div>
+  </section>
+
+  <div id="main-news"></div>
   <main id="posts" class="container main">
     <div class="section-head">
       <div><h2>Latest Posts</h2><span id="count" class="muted"></span></div>
@@ -473,6 +532,20 @@ input[type=file]{padding:.5rem}
     </div>
     <div id="grid" class="grid"></div>
   </main>
+
+  <section class="home-block">
+    <div class="container">
+      <div class="sec-head"><h2>Schemes by Government</h2><a href="#schemes">View all →</a></div>
+      <div id="home-gov" class="gov-strip"></div>
+    </div>
+  </section>
+
+  <section class="home-block home-jobs-block">
+    <div class="container">
+      <div class="sec-head"><h2>Latest Jobs</h2><a href="#jobs">View all jobs →</a></div>
+      <div id="home-jobs" class="job-list"></div>
+    </div>
+  </section>
 
   <section id="helplines" class="helplines">
     <div class="container">
@@ -1135,6 +1208,7 @@ function homePosts() {
 }
 function render() {
   fillTicker();
+  updateHome();
   const s = searchText.trim().toLowerCase();
   const list = homePosts().filter((p) => {
     const catOk = category === "All" || p.category === category;
@@ -1554,6 +1628,7 @@ async function loadJobs() {
   }
 }
 function renderJobs() {
+  updateHome();
   const s = jobSearch.trim().toLowerCase();
   const list = jobs.filter((j) =>
     !s || `${j.title} ${j.org} ${j.location || ""} ${j.qualification || ""}`.toLowerCase().includes(s));
@@ -2178,6 +2253,30 @@ $("gv-list").addEventListener("click", (e) => {
   const c = e.target.closest("[data-id]");
   if (c) location.hash = "#post/" + c.dataset.id;
 });
+
+// Home page: stats, gov strip, jobs preview
+function renderHomeGov() {
+  $("home-gov").innerHTML = GOVTS.map((g) => `
+    <a class="gov-card" href="#govt/${g.slug}">
+      <img src="${g.img}" alt="" style="object-fit:${g.fit}" />
+      <strong>${esc(g.name)}</strong>
+    </a>`).join("") + `
+    <a class="gov-card" href="#bisp">
+      <img src="https://media.licdn.com/dms/image/v2/D4D0BAQGgRWXc3cVCVA/company-logo_200_200/B4DZU23ITeHkAM-/0/1740382177042/bisp_islamabad_logo?e=2147483647&v=beta&t=aWT2tegQj0bFgAltCdC99Z-xXDLIJDYyGE4yHE7SAPM" alt="" style="object-fit:contain" />
+      <strong>BISP</strong>
+    </a>`;
+}
+function updateHome() {
+  if ($("hs-schemes")) $("hs-schemes").textContent = posts.filter((p) => p.govt).length;
+  if ($("hs-posts")) $("hs-posts").textContent = homePosts().length;
+  if ($("hs-jobs")) $("hs-jobs").textContent = jobs.filter((j) => !jobStatus(j).closed).length;
+  if ($("home-jobs")) {
+    $("home-jobs").innerHTML = jobs.length
+      ? jobs.slice(0, 3).map(jobCard).join("")
+      : `<p class="empty">No jobs yet.</p>`;
+  }
+}
+renderHomeGov();
 
 // ---------- START ----------
 route();

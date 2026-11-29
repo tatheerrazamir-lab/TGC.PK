@@ -2267,6 +2267,7 @@ function renderHomeGov() {
     </a>`;
 }
 function updateHome() {
+  $("posts").hidden = homePosts().length === 0;
   if ($("hs-schemes")) $("hs-schemes").textContent = posts.filter((p) => p.govt).length;
   if ($("hs-posts")) $("hs-posts").textContent = homePosts().length;
   if ($("hs-jobs")) $("hs-jobs").textContent = jobs.filter((j) => !jobStatus(j).closed).length;

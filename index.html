@@ -428,21 +428,16 @@ input[type=file]{padding:.5rem}
 
 .ticker,.ticker-track{display:none!important}
 
-@keyframes reveal-up{from{opacity:0;translate:0 46px}to{opacity:1;translate:0 0}}
-@supports (animation-timeline: view()) {
-  .ht,.gov-card,.home-stats div,.sch-card,.job-card,.card,.hl-card,.msg,.gv-item,.bisp-card,.about-card,.contact-card,.panel,.info-table,.stats div,.cm-card,.sec-head,.hl-head,.cm-head,.contact-info,.pp-article,.about-text,.founder,.ht-grid > *{
-    animation: reveal-up linear both;
-    animation-timeline: view();
-    animation-range: entry 0% cover 38%;
-  }
-  .sec-head h2,.hl-head h2,.about-text h2,.contact-info h2,.gv-item h3,.pp-article h2{
-    animation: reveal-up linear both;
-    animation-timeline: view();
-    animation-range: entry 0% cover 30%;
-  }
-}
+@keyframes hero-in{from{opacity:0;translate:0 30px}to{opacity:1;translate:0 0}}
+.hero-copy > *{animation:hero-in .9s cubic-bezier(.2,.7,.2,1) both}
+.hero-copy > :nth-child(2){animation-delay:.12s}
+.hero-copy > :nth-child(3){animation-delay:.24s}
+.hero-copy > :nth-child(4){animation-delay:.36s}
+html.js .rv:not(.in){opacity:0;translate:0 44px}
+.rv{transition:opacity .8s ease,translate .8s cubic-bezier(.2,.7,.2,1),transform .18s ease-out,box-shadow .35s ease}
 @media (prefers-reduced-motion: reduce){
-  .ht,.gov-card,.home-stats div,.sch-card,.job-card,.card,.hl-card,.msg,.gv-item,.bisp-card,.about-card,.contact-card,.panel,.stats div{animation:none!important}
+  .hero-copy > *{animation:none!important}
+  html.js .rv:not(.in){opacity:1!important;translate:none!important}
 }
 
 /* TOAST */
@@ -2278,6 +2273,23 @@ function updateHome() {
   }
 }
 renderHomeGov();
+
+// Scroll reveal: text aur cards scroll par animate hon (upar aur neeche dono taraf)
+document.documentElement.classList.add("js");
+const REVEAL_SEL = ".sec-head,.ht,.home-stats > div,.gov-card,.job-card,.card,.sch-card,.hl-card,.hl-head,.bisp-card,.about-card,.contact-card,.msg,.gv-item,.stats > div,.pp-article,.cm-card,.panel,.info-table,.contact-info,.about-text,.founder,section h2,.pp-back";
+const revealIO = new IntersectionObserver((entries) => {
+  entries.forEach((en) => en.target.classList.toggle("in", en.isIntersecting));
+}, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+function scanReveal() {
+  document.querySelectorAll(REVEAL_SEL).forEach((el) => {
+    if (!el.classList.contains("rv")) {
+      el.classList.add("rv");
+      revealIO.observe(el);
+    }
+  });
+}
+new MutationObserver(() => scanReveal()).observe(document.body, { childList: true, subtree: true });
+scanReveal();
 
 // ---------- START ----------
 route();

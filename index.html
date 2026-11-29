@@ -2279,7 +2279,7 @@ document.documentElement.classList.add("js");
 const REVEAL_SEL = ".sec-head,.ht,.home-stats > div,.gov-card,.job-card,.card,.sch-card,.hl-card,.hl-head,.bisp-card,.about-card,.contact-card,.msg,.gv-item,.stats > div,.pp-article,.cm-card,.panel,.info-table,.contact-info,.about-text,.founder,section h2,.pp-back";
 const revealIO = new IntersectionObserver((entries) => {
   entries.forEach((en) => en.target.classList.toggle("in", en.isIntersecting));
-}, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+}, { threshold: 0, rootMargin: "0px 0px -4% 0px" });
 function scanReveal() {
   document.querySelectorAll(REVEAL_SEL).forEach((el) => {
     if (!el.classList.contains("rv")) {

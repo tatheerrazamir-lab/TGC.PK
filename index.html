@@ -367,6 +367,8 @@ input[type=file]{padding:.5rem}
 .lightbox img{max-width:100%;max-height:92vh;object-fit:contain;border-radius:10px;background:#fff}
 .lb-close{position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:50%;border:none;background:#fff;color:var(--g900);display:grid;place-items:center;cursor:pointer}
 
+.banner-img{display:block;width:100%;height:auto;max-height:none;object-fit:contain;border-radius:14px;margin:1.2rem 0;border:1px solid var(--line);background:#fff}
+
 /* TOAST */
 .toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,140%);background:var(--g900);color:#fff;padding:.8rem 1.3rem;border-radius:12px;box-shadow:var(--shadow-h);transition:transform .35s;z-index:200;max-width:90%}
 .toast.show{transform:translate(-50%,0)}
@@ -601,6 +603,7 @@ input[type=file]{padding:.5rem}
       <article class="pp-article">
         <img id="pp-img" class="pp-img" alt="" hidden />
         <p id="pp-summary" class="pp-summary"></p>
+        <img id="pp-banner" class="banner-img" alt="" hidden />
         <div id="pp-content"></div>
       </article>
       <a href="#posts" class="pp-back">Back to all posts</a>
@@ -808,6 +811,11 @@ input[type=file]{padding:.5rem}
             <input id="image" type="file" accept="image/*" />
           </label>
           <img id="preview" class="preview" alt="" hidden />
+          <input type="hidden" id="current-banner" />
+          <label>Banner image (optional, post ke andar intro ke neeche dikhegi)
+            <input id="banner" type="file" accept="image/*" />
+          </label>
+          <img id="banner-preview" class="preview" alt="" hidden />
 
           <label class="check"><input id="published" type="checkbox" checked /><span>Publish (show on website)</span></label>
 
@@ -1089,6 +1097,7 @@ async function showPost(id) {
   $("pp-content").innerHTML = "";
   $("pp-summary").textContent = "";
   $("pp-img").hidden = true;
+  $("pp-banner").hidden = true;
   $("pp-closed").hidden = true;
   try {
     const snap = await getDoc(doc(db, "posts", id));
@@ -1099,6 +1108,7 @@ async function showPost(id) {
     $("pp-crumb-title").textContent = p.title;
     $("pp-summary").textContent = p.summary || "";
     if (p.image_data) { $("pp-img").src = p.image_data; $("pp-img").hidden = false; }
+    if (p.banner_data) { $("pp-banner").src = p.banner_data; $("pp-banner").hidden = false; }
     $("pp-content").innerHTML = renderContent(p.content);
     $("pp-closed").hidden = p.status !== "closed";
     document.title = `${p.title} | Punjab Portal`;
@@ -1244,6 +1254,10 @@ function fillForm(p) {
   $("image").value = "";
   $("preview").src = p.image_data || "";
   $("preview").hidden = !p.image_data;
+  $("current-banner").value = p.banner_data || "";
+  $("banner").value = "";
+  $("banner-preview").src = p.banner_data || "";
+  $("banner-preview").hidden = !p.banner_data;
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
@@ -1254,6 +1268,8 @@ function resetForm() {
   $("form-title").textContent = "Create a new post";
   $("save-btn").textContent = "Save Post";
   $("preview").hidden = true;
+  $("current-banner").value = "";
+  $("banner-preview").hidden = true;
   $("published").checked = true;
   $("status").value = "open";
 }
@@ -1315,6 +1331,12 @@ $("template-btn").addEventListener("click", () => {
   $("content").value = SAMPLE_TEMPLATE;
 });
 
+$("banner").addEventListener("change", (e) => {
+  const f = e.target.files[0];
+  if (!f) return;
+  $("banner-preview").src = URL.createObjectURL(f);
+  $("banner-preview").hidden = false;
+});
 $("image").addEventListener("change", (e) => {
   const file = e.target.files[0];
   if (!file) return;
@@ -1334,12 +1356,18 @@ $("post-form").addEventListener("submit", async (e) => {
     const file = $("image").files[0];
     if (file) imageData = await imageToDataUrl(file);
 
+    const bannerFile = $("banner").files[0];
+    const bannerData = bannerFile ? await imageToDataUrl(bannerFile) : ($("current-banner").value || null);
+    if ((imageData || "").length + (bannerData || "").length > 950000) {
+      throw new Error("Dono images milakar bahut bari hain. Ek chhoti image rakhein.");
+    }
     const payload = {
       title: $("title").value.trim(),
       category: $("category").value,
       summary: $("summary").value.trim(),
       content: $("content").value.trim(),
       image_data: imageData,
+      banner_data: bannerData,
       published: $("published").checked,
       status: $("status").value,
       updatedAt: serverTimestamp()

@@ -179,6 +179,7 @@ input[type=file]{padding:.6rem;background:#fafafa}
 .job-facts strong{font-size:.92rem}
 details summary{cursor:pointer;color:var(--brand);font-weight:600;margin:.2rem 0}
 .rich{font-size:.95rem;color:var(--ink2);padding-top:.4rem}
+.price-note{background:#fff;border-left:4px solid var(--brand);padding:1rem 1.2rem;border-radius:12px;margin:0 0 2rem;color:var(--ink2);font-size:.95rem}
 .rich h2{font-size:1.1rem;margin:.9rem 0 .3rem;color:var(--ink)}
 .rich h3{font-size:1rem;margin:.7rem 0 .2rem;color:var(--ink)}
 .rich p{margin:.4rem 0}
@@ -350,10 +351,11 @@ html.js .rv:not(.in){opacity:0;translate:0 40px}
 
 <!-- ================= SERVICES ================= -->
 <main id="p-services" class="page" hidden>
-  <div class="phead"><div class="wrap"><h1>Our Services</h1><p>Graphic design, printing and online services. Choose a service and place your order.</p></div></div>
+  <div class="phead"><div class="wrap"><h1>Our Services</h1><p>Online services price list. Choose a service and place your order.</p></div></div>
   <section class="sec">
     <div class="wrap">
-      <div id="svc-chips" class="chips"></div>
+      <p class="price-note">Note: These are basic service charges only. Official application fees, admission fees, examination fees and government challan fees are not included. Larger or custom projects require a separate quotation.</p>
+    <div id="svc-chips" class="chips"></div>
       <div id="svc-grid" class="grid"></div>
     </div>
   </section>
@@ -520,12 +522,7 @@ html.js .rv:not(.in){opacity:0;translate:0 40px}
             <input type="hidden" id="svc-current" />
             <label class="field">Service name *<input id="svc-name" required maxlength="120" /></label>
             <div class="row2">
-              <label class="field">Category<select id="svc-cat"><option>Government Jobs & Forms</option>
-<option>Admissions & Exams</option>
-<option>Office & Typing</option>
-<option>Graphic Design</option>
-<option>Web & App Design</option>
-<option>Other</option></select></label>
+              <label class="field">Category<select id="svc-cat"><option>Job Application Services</option><option>Educational Services</option><option>Computer & Document Services</option><option>Graphic Designing Services</option><option>Other Digital Services</option><option>Online Computer & Designing Classes</option></select></label>
               <label class="field">Price (text)<input id="svc-price" maxlength="60" placeholder="e.g. Rs. 1,500 onwards" /></label>
             </div>
             <label class="field">Details<textarea id="svc-desc" rows="4" maxlength="600"></textarea></label>
@@ -538,7 +535,7 @@ html.js .rv:not(.in){opacity:0;translate:0 40px}
             <div style="display:flex;gap:.6rem"><button class="btn btn-main" id="svc-save" type="submit">Save service</button><button class="btn btn-ghost" id="svc-clear" type="button">Clear</button></div>
           </form>
           <div class="panel"><h2 class="form-h">Services list</h2>
-          <button class="btn btn-ghost btn-sm" id="svc-import" type="button" style="margin-bottom:.8rem">Add all 41 listed services</button><div id="svc-list" class="list"></div></div>
+          <button class="btn btn-ghost btn-sm" id="svc-import" type="button" style="margin-bottom:.8rem">Apply price list</button><div id="svc-list" class="list"></div></div>
         </section>
 
         <!-- Portfolio -->
@@ -781,8 +778,8 @@ const DEFAULT_SERVICES = [
  {
   "id": "d1",
   "title": "Government Jobs Online Apply",
-  "category": "Government Jobs & Forms",
-  "price": "Contact for price",
+  "category": "Job Application Services",
+  "price": "Rs. 400",
   "desc": "",
   "order": 1,
   "active": true
@@ -790,8 +787,8 @@ const DEFAULT_SERVICES = [
  {
   "id": "d2",
   "title": "Private Jobs Online Apply",
-  "category": "Government Jobs & Forms",
-  "price": "Contact for price",
+  "category": "Job Application Services",
+  "price": "Rs. 300",
   "desc": "",
   "order": 2,
   "active": true
@@ -799,8 +796,8 @@ const DEFAULT_SERVICES = [
  {
   "id": "d3",
   "title": "Police Jobs Online Apply",
-  "category": "Government Jobs & Forms",
-  "price": "Contact for price",
+  "category": "Job Application Services",
+  "price": "Rs. 400",
   "desc": "",
   "order": 3,
   "active": true
@@ -808,8 +805,8 @@ const DEFAULT_SERVICES = [
  {
   "id": "d4",
   "title": "Army, Navy & Air Force Jobs Apply",
-  "category": "Government Jobs & Forms",
-  "price": "Contact for price",
+  "category": "Job Application Services",
+  "price": "Rs. 400",
   "desc": "",
   "order": 4,
   "active": true
@@ -817,334 +814,442 @@ const DEFAULT_SERVICES = [
  {
   "id": "d5",
   "title": "NTS, PTS, FPSC & PPSC Jobs Apply",
-  "category": "Government Jobs & Forms",
-  "price": "Contact for price",
+  "category": "Job Application Services",
+  "price": "Rs. 400",
   "desc": "",
   "order": 5,
   "active": true
  },
  {
   "id": "d6",
-  "title": "AIOU Online Admissions",
-  "category": "Admissions & Exams",
-  "price": "Contact for price",
+  "title": "AIOU Fresh Admission Assistance",
+  "category": "Educational Services",
+  "price": "Rs. 400",
   "desc": "",
   "order": 6,
   "active": true
  },
  {
   "id": "d7",
-  "title": "Virtual University Admissions",
-  "category": "Admissions & Exams",
-  "price": "Contact for price",
+  "title": "AIOU Continuing Admission Assistance",
+  "category": "Educational Services",
+  "price": "Rs. 300",
   "desc": "",
   "order": 7,
   "active": true
  },
  {
   "id": "d8",
-  "title": "All Universities Online Admissions",
-  "category": "Admissions & Exams",
-  "price": "Contact for price",
+  "title": "Virtual University Admissions",
+  "category": "Educational Services",
+  "price": "Rs. 400",
   "desc": "",
   "order": 8,
   "active": true
  },
  {
   "id": "d9",
-  "title": "College & School Admissions",
-  "category": "Admissions & Exams",
-  "price": "Contact for price",
+  "title": "All Universities Online Admissions",
+  "category": "Educational Services",
+  "price": "Rs. 500",
   "desc": "",
   "order": 9,
   "active": true
  },
  {
   "id": "d10",
-  "title": "Scholarship Applications",
-  "category": "Admissions & Exams",
-  "price": "Contact for price",
+  "title": "College & School Admissions",
+  "category": "Educational Services",
+  "price": "Rs. 300",
   "desc": "",
   "order": 10,
   "active": true
  },
  {
   "id": "d11",
-  "title": "Online Examination Forms",
-  "category": "Admissions & Exams",
-  "price": "Contact for price",
+  "title": "Scholarship Applications",
+  "category": "Educational Services",
+  "price": "Rs. 400",
   "desc": "",
   "order": 11,
   "active": true
  },
  {
   "id": "d12",
-  "title": "Online Registration",
-  "category": "Admissions & Exams",
-  "price": "Contact for price",
+  "title": "Online Examination Forms",
+  "category": "Educational Services",
+  "price": "Rs. 300",
   "desc": "",
   "order": 12,
   "active": true
  },
  {
   "id": "d13",
-  "title": "Roll Number Slip Download",
-  "category": "Admissions & Exams",
-  "price": "Contact for price",
+  "title": "Online Registration",
+  "category": "Educational Services",
+  "price": "Rs. 300",
   "desc": "",
   "order": 13,
   "active": true
  },
  {
   "id": "d14",
-  "title": "Online Result Checking",
-  "category": "Admissions & Exams",
-  "price": "Contact for price",
+  "title": "Online Form Filling",
+  "category": "Educational Services",
+  "price": "Rs. 300",
   "desc": "",
   "order": 14,
   "active": true
  },
  {
   "id": "d15",
-  "title": "Professional CV & Resume Designing",
-  "category": "Office & Typing",
-  "price": "Contact for price",
+  "title": "Roll Number Slip Download",
+  "category": "Educational Services",
+  "price": "Rs. 100",
   "desc": "",
   "order": 15,
   "active": true
  },
  {
   "id": "d16",
-  "title": "Urdu & English Typing",
-  "category": "Office & Typing",
-  "price": "Contact for price",
+  "title": "Online Result Checking",
+  "category": "Educational Services",
+  "price": "Rs. 100",
   "desc": "",
   "order": 16,
   "active": true
  },
  {
   "id": "d17",
-  "title": "Application Writing",
-  "category": "Office & Typing",
-  "price": "Contact for price",
+  "title": "Professional CV & Resume Designing",
+  "category": "Computer & Document Services",
+  "price": "Rs. 400",
   "desc": "",
   "order": 17,
   "active": true
  },
  {
   "id": "d18",
-  "title": "MS Word Services",
-  "category": "Office & Typing",
-  "price": "Contact for price",
+  "title": "Urdu & English Typing",
+  "category": "Computer & Document Services",
+  "price": "Rs. 100 per page",
   "desc": "",
   "order": 18,
   "active": true
  },
  {
   "id": "d19",
-  "title": "MS Excel Services",
-  "category": "Office & Typing",
-  "price": "Contact for price",
+  "title": "Application Writing",
+  "category": "Computer & Document Services",
+  "price": "Rs. 200",
   "desc": "",
   "order": 19,
   "active": true
  },
  {
   "id": "d20",
-  "title": "Data Entry Services",
-  "category": "Office & Typing",
-  "price": "Contact for price",
+  "title": "MS Word Services",
+  "category": "Computer & Document Services",
+  "price": "Rs. 200",
   "desc": "",
   "order": 20,
   "active": true
  },
  {
   "id": "d21",
-  "title": "PowerPoint Presentations",
-  "category": "Office & Typing",
-  "price": "Contact for price",
+  "title": "MS Excel Services",
+  "category": "Computer & Document Services",
+  "price": "Rs. 300",
   "desc": "",
   "order": 21,
   "active": true
  },
  {
   "id": "d22",
-  "title": "PDF to Word Conversion",
-  "category": "Office & Typing",
-  "price": "Contact for price",
+  "title": "Data Entry Services",
+  "category": "Computer & Document Services",
+  "price": "Rs. 300",
   "desc": "",
   "order": 22,
   "active": true
  },
  {
   "id": "d23",
-  "title": "Word to PDF Conversion",
-  "category": "Office & Typing",
-  "price": "Contact for price",
+  "title": "PowerPoint Presentations",
+  "category": "Computer & Document Services",
+  "price": "Rs. 500",
   "desc": "",
   "order": 23,
   "active": true
  },
  {
   "id": "d24",
-  "title": "Document Formatting",
-  "category": "Office & Typing",
-  "price": "Contact for price",
+  "title": "PDF to Word Conversion",
+  "category": "Computer & Document Services",
+  "price": "Rs. 200",
   "desc": "",
   "order": 24,
   "active": true
  },
  {
   "id": "d25",
-  "title": "Online Form Filling",
-  "category": "Office & Typing",
-  "price": "Contact for price",
+  "title": "Word to PDF Conversion",
+  "category": "Computer & Document Services",
+  "price": "Rs. 100",
   "desc": "",
   "order": 25,
   "active": true
  },
  {
   "id": "d26",
-  "title": "Logo Designing",
-  "category": "Graphic Design",
-  "price": "Contact for price",
+  "title": "Document Formatting",
+  "category": "Computer & Document Services",
+  "price": "Rs. 300",
   "desc": "",
   "order": 26,
   "active": true
  },
  {
   "id": "d27",
-  "title": "Panaflex Designing",
-  "category": "Graphic Design",
-  "price": "Contact for price",
+  "title": "Logo Designing",
+  "category": "Graphic Designing Services",
+  "price": "Rs. 500",
   "desc": "",
   "order": 27,
   "active": true
  },
  {
   "id": "d28",
-  "title": "Business & Visiting Card Designing",
-  "category": "Graphic Design",
-  "price": "Contact for price",
+  "title": "Panaflex Designing",
+  "category": "Graphic Designing Services",
+  "price": "Rs. 400",
   "desc": "",
   "order": 28,
   "active": true
  },
  {
   "id": "d29",
-  "title": "Wedding Card Designing",
-  "category": "Graphic Design",
-  "price": "Contact for price",
+  "title": "Business & Visiting Card Designing",
+  "category": "Graphic Designing Services",
+  "price": "Rs. 300",
   "desc": "",
   "order": 29,
   "active": true
  },
  {
   "id": "d30",
-  "title": "Social Media Post Designing",
-  "category": "Graphic Design",
-  "price": "Contact for price",
+  "title": "Wedding Card Designing",
+  "category": "Graphic Designing Services",
+  "price": "Rs. 500",
   "desc": "",
   "order": 30,
   "active": true
  },
  {
   "id": "d31",
-  "title": "YouTube Thumbnail Designing",
-  "category": "Graphic Design",
-  "price": "Contact for price",
+  "title": "Social Media Post Designing",
+  "category": "Graphic Designing Services",
+  "price": "Rs. 300",
   "desc": "",
   "order": 31,
   "active": true
  },
  {
   "id": "d32",
-  "title": "Facebook Cover Designing",
-  "category": "Graphic Design",
-  "price": "Contact for price",
+  "title": "YouTube Thumbnail Designing",
+  "category": "Graphic Designing Services",
+  "price": "Rs. 300",
   "desc": "",
   "order": 32,
   "active": true
  },
  {
   "id": "d33",
-  "title": "Poster & Banner Designing",
-  "category": "Graphic Design",
-  "price": "Contact for price",
+  "title": "Facebook Cover Designing",
+  "category": "Graphic Designing Services",
+  "price": "Rs. 300",
   "desc": "",
   "order": 33,
   "active": true
  },
  {
   "id": "d34",
-  "title": "Certificate Designing",
-  "category": "Graphic Design",
-  "price": "Contact for price",
+  "title": "Poster & Banner Designing",
+  "category": "Graphic Designing Services",
+  "price": "Rs. 400",
   "desc": "",
   "order": 34,
   "active": true
  },
  {
   "id": "d35",
-  "title": "Business Branding",
-  "category": "Graphic Design",
-  "price": "Contact for price",
+  "title": "Certificate Designing",
+  "category": "Graphic Designing Services",
+  "price": "Rs. 300",
   "desc": "",
   "order": 35,
   "active": true
  },
  {
   "id": "d36",
-  "title": "Photo Editing",
-  "category": "Graphic Design",
-  "price": "Contact for price",
+  "title": "Basic Business Branding",
+  "category": "Graphic Designing Services",
+  "price": "Rs. 500",
   "desc": "",
   "order": 36,
   "active": true
  },
  {
   "id": "d37",
-  "title": "Background Removal",
-  "category": "Graphic Design",
-  "price": "Contact for price",
+  "title": "Photo Editing",
+  "category": "Graphic Designing Services",
+  "price": "Rs. 300",
   "desc": "",
   "order": 37,
   "active": true
  },
  {
   "id": "d38",
-  "title": "Website Designing",
-  "category": "Web & App Design",
-  "price": "Contact for price",
+  "title": "Background Removal",
+  "category": "Graphic Designing Services",
+  "price": "Rs. 100",
   "desc": "",
   "order": 38,
   "active": true
  },
  {
   "id": "d39",
-  "title": "UI/UX Designing",
-  "category": "Web & App Design",
-  "price": "Contact for price",
+  "title": "Basic Website Page Designing",
+  "category": "Other Digital Services",
+  "price": "Rs. 500",
   "desc": "",
   "order": 39,
   "active": true
  },
  {
   "id": "d40",
-  "title": "Mobile App UI Designing",
-  "category": "Web & App Design",
-  "price": "Contact for price",
+  "title": "UI/UX Designing (Per Screen)",
+  "category": "Other Digital Services",
+  "price": "Rs. 500",
   "desc": "",
   "order": 40,
   "active": true
  },
  {
   "id": "d41",
-  "title": "Other Online Digital Services",
-  "category": "Other",
-  "price": "Contact for price",
+  "title": "Mobile App UI Designing (Per Screen)",
+  "category": "Other Digital Services",
+  "price": "Rs. 500",
   "desc": "",
   "order": 41,
+  "active": true
+ },
+ {
+  "id": "d42",
+  "title": "Other Online Digital Services",
+  "category": "Other Digital Services",
+  "price": "Rs. 300",
+  "desc": "",
+  "order": 42,
+  "active": true
+ },
+ {
+  "id": "d43",
+  "title": "Graphic Designing Course",
+  "category": "Online Computer & Designing Classes",
+  "price": "Rs. 2,000 / Month",
+  "desc": "",
+  "order": 43,
+  "active": true
+ },
+ {
+  "id": "d44",
+  "title": "Website Designing Course",
+  "category": "Online Computer & Designing Classes",
+  "price": "Rs. 2,500 / Month",
+  "desc": "",
+  "order": 44,
+  "active": true
+ },
+ {
+  "id": "d45",
+  "title": "UI/UX Designing Course",
+  "category": "Online Computer & Designing Classes",
+  "price": "Rs. 2,000 / Month",
+  "desc": "",
+  "order": 45,
+  "active": true
+ },
+ {
+  "id": "d46",
+  "title": "Mobile App UI Designing Course",
+  "category": "Online Computer & Designing Classes",
+  "price": "Rs. 2,000 / Month",
+  "desc": "",
+  "order": 46,
+  "active": true
+ },
+ {
+  "id": "d47",
+  "title": "Basic Computer Course",
+  "category": "Online Computer & Designing Classes",
+  "price": "Rs. 1,000 / Month",
+  "desc": "",
+  "order": 47,
+  "active": true
+ },
+ {
+  "id": "d48",
+  "title": "MS Office Course",
+  "category": "Online Computer & Designing Classes",
+  "price": "Rs. 1,500 / Month",
+  "desc": "",
+  "order": 48,
+  "active": true
+ },
+ {
+  "id": "d49",
+  "title": "Canva Designing Course",
+  "category": "Online Computer & Designing Classes",
+  "price": "Rs. 1,000 / Month",
+  "desc": "",
+  "order": 49,
+  "active": true
+ },
+ {
+  "id": "d50",
+  "title": "Adobe Photoshop Course",
+  "category": "Online Computer & Designing Classes",
+  "price": "Rs. 1,500 / Month",
+  "desc": "",
+  "order": 50,
+  "active": true
+ },
+ {
+  "id": "d51",
+  "title": "Adobe Illustrator Course",
+  "category": "Online Computer & Designing Classes",
+  "price": "Rs. 1,500 / Month",
+  "desc": "",
+  "order": 51,
+  "active": true
+ },
+ {
+  "id": "d52",
+  "title": "CorelDRAW Designing Course",
+  "category": "Online Computer & Designing Classes",
+  "price": "Rs. 1,500 / Month",
+  "desc": "",
+  "order": 52,
+  "active": true
+ },
+ {
+  "id": "d53",
+  "title": "Figma Designing Course",
+  "category": "Online Computer & Designing Classes",
+  "price": "Rs. 1,500 / Month",
+  "desc": "",
+  "order": 53,
   "active": true
  }
 ];
@@ -1169,8 +1274,8 @@ const liveServices = () => {
   return list.filter((s) => s.active !== false).sort((a, b) => (a.order || 99) - (b.order || 99));
 };
 
-const SERVICE_ABBR = {"Government Jobs Online Apply": "GOV", "Private Jobs Online Apply": "PVT", "Police Jobs Online Apply": "POLICE", "Army, Navy & Air Force Jobs Apply": "ARMY", "NTS, PTS, FPSC & PPSC Jobs Apply": "NTS", "AIOU Online Admissions": "AIOU", "Virtual University Admissions": "VU", "All Universities Online Admissions": "UNI", "College & School Admissions": "CLG", "Scholarship Applications": "SCHOL", "Online Examination Forms": "EXAM", "Online Registration": "REG", "Roll Number Slip Download": "ROLL", "Online Result Checking": "RESULT", "Professional CV & Resume Designing": "CV", "Urdu & English Typing": "TYPE", "Application Writing": "APPLY", "MS Word Services": "WORD", "MS Excel Services": "EXCEL", "Data Entry Services": "DATA", "PowerPoint Presentations": "PPT", "PDF to Word Conversion": "PDF", "Word to PDF Conversion": "DOC", "Document Formatting": "FORMAT", "Online Form Filling": "FORM", "Logo Designing": "LOGO", "Panaflex Designing": "PANA", "Business & Visiting Card Designing": "CARD", "Wedding Card Designing": "WEDDING", "Social Media Post Designing": "SOCIAL", "YouTube Thumbnail Designing": "YT", "Facebook Cover Designing": "FB", "Poster & Banner Designing": "POSTER", "Certificate Designing": "CERT", "Business Branding": "BRAND", "Photo Editing": "EDIT", "Background Removal": "BG", "Website Designing": "WEB", "UI/UX Designing": "UX", "Mobile App UI Designing": "MOBILE", "Other Online Digital Services": "DIGITAL"};
-const CAT_COLORS = {"Government Jobs & Forms": ["#6d28d9", "#a855f7"], "Admissions & Exams": ["#0284c7", "#6366f1"], "Office & Typing": ["#059669", "#10b981"], "Graphic Design": ["#ea580c", "#f59e0b"], "Web & App Design": ["#db2777", "#f43f5e"], "Other": ["#475569", "#1e293b"]};
+const SERVICE_ABBR = {"Government Jobs Online Apply": "GOV", "Private Jobs Online Apply": "PVT", "Police Jobs Online Apply": "POLICE", "Army, Navy & Air Force Jobs Apply": "ARMY", "NTS, PTS, FPSC & PPSC Jobs Apply": "NTS", "AIOU Fresh Admission Assistance": "AIOU", "AIOU Continuing Admission Assistance": "AIOU", "Virtual University Admissions": "VU", "All Universities Online Admissions": "UNI", "College & School Admissions": "CLG", "Scholarship Applications": "SCHOL", "Online Examination Forms": "EXAM", "Online Registration": "REG", "Online Form Filling": "FORM", "Roll Number Slip Download": "ROLL", "Online Result Checking": "RESULT", "Professional CV & Resume Designing": "CV", "Urdu & English Typing": "TYPE", "Application Writing": "APPLY", "MS Word Services": "WORD", "MS Excel Services": "EXCEL", "Data Entry Services": "DATA", "PowerPoint Presentations": "PPT", "PDF to Word Conversion": "PDF", "Word to PDF Conversion": "DOC", "Document Formatting": "FORMAT", "Logo Designing": "LOGO", "Panaflex Designing": "PANA", "Business & Visiting Card Designing": "CARD", "Wedding Card Designing": "WEDDING", "Social Media Post Designing": "SOCIAL", "YouTube Thumbnail Designing": "YT", "Facebook Cover Designing": "FB", "Poster & Banner Designing": "POSTER", "Certificate Designing": "CERT", "Basic Business Branding": "BRAND", "Photo Editing": "EDIT", "Background Removal": "BG", "Basic Website Page Designing": "WEB", "UI/UX Designing (Per Screen)": "UX", "Mobile App UI Designing (Per Screen)": "MOBILE", "Other Online Digital Services": "DIGITAL", "Graphic Designing Course": "GRAPHIC", "Website Designing Course": "WEB", "UI/UX Designing Course": "UX", "Mobile App UI Designing Course": "APP", "Basic Computer Course": "PC", "MS Office Course": "OFFICE", "Canva Designing Course": "CANVA", "Adobe Photoshop Course": "PS", "Adobe Illustrator Course": "AI", "CorelDRAW Designing Course": "CDR", "Figma Designing Course": "FIGMA"};
+const CAT_COLORS = {"Job Application Services": ["#6d28d9", "#a855f7"], "Educational Services": ["#0284c7", "#6366f1"], "Computer & Document Services": ["#059669", "#10b981"], "Graphic Designing Services": ["#ea580c", "#f59e0b"], "Other Digital Services": ["#db2777", "#f43f5e"], "Online Computer & Designing Classes": ["#0d9488", "#14b8a6"]};
 function logoTile(s) {
   const abbr = SERVICE_ABBR[s.title] || s.title.split(/\s+/)[0].slice(0, 5).toUpperCase();
   const [c1, c2] = CAT_COLORS[s.category] || ["#6d28d9", "#a855f7"];
@@ -1831,16 +1936,25 @@ document.addEventListener("click", async (e) => {
 
 // import the 41 listed services into the database (existing titles are skipped)
 $("svc-import").addEventListener("click", async () => {
-  if (!confirm("These 41 services will be added to the database (existing ones are skipped). Continue?")) return;
-  const existing = new Set(adminServices.map((s) => s.title));
-  let n = 0;
+  if (!confirm("This applies the price list: existing services get the new price and category, missing ones are added, and services not in the list will be hidden. Continue?")) return;
+  const byTitle = new Map(adminServices.map((s) => [s.title, s]));
+  const names = new Set(DEFAULT_SERVICES.map((s) => s.title));
+  let added = 0, updated = 0, hidden = 0;
   try {
     for (const s of DEFAULT_SERVICES) {
-      if (existing.has(s.title)) continue;
-      await addDoc(collection(db, "services"), { title: s.title, category: s.category, price: s.price, desc: "", order: s.order, active: true, createdAt: serverTimestamp() });
-      n++;
+      const ex = byTitle.get(s.title);
+      if (ex) {
+        await updateDoc(doc(db, "services", ex.id), { category: s.category, price: s.price, order: s.order, active: true });
+        updated++;
+      } else {
+        await addDoc(collection(db, "services"), { title: s.title, category: s.category, price: s.price, desc: "", order: s.order, active: true, createdAt: serverTimestamp() });
+        added++;
+      }
     }
-    toast(`${n} services added`);
+    for (const s of adminServices) {
+      if (!names.has(s.title) && s.active !== false) { await updateDoc(doc(db, "services", s.id), { active: false }); hidden++; }
+    }
+    toast(`Done: ${added} added, ${updated} updated, ${hidden} hidden`);
     loadAdmin();
   } catch (err) { toast(err.message, "err"); }
 });
@@ -1872,7 +1986,7 @@ $("g-signin").addEventListener("click", async () => {
 });
 $("g-out").addEventListener("click", () => signOut(auth));
 
-const I18N = [["Home", "Home"], ["Services", "Services"], ["Portfolio", "Portfolio"], ["Jobs", "Jobs"], ["Schemes", "Schemes"], ["About", "About"], ["Contact", "Contact"], ["Order Now", "Order Now"], ["WhatsApp", "WhatsApp"], ["Sign in", "Sign in"], ["Logout", "Logout"], ["Admin Login", "Admin Login"], ["Graphic design & online services", "Graphic design & online services"], ["Schemes, jobs and news of Pakistan", "Schemes, jobs and news of Pakistan"], ["Place an order", "Place an order"], ["See our work", "See our work"], ["Chat on WhatsApp", "Chat on WhatsApp"], ["What we do", "What we do"], ["Our Services", "Our Services"], ["Everything you need, in one place", "Everything you need, in one place"], ["Pick a service, tell us your requirement, and we will get it done.", "Pick a service, tell us your requirement, and we will get it done."], ["View all services", "View all services"], ["Why us", "Why us"], ["Why customers choose Tatheer", "Why customers choose Tatheer"], ["Fast delivery", "Fast delivery"], ["Quick turnaround so your deadlines are met.", "Quick turnaround so your deadlines are met."], ["Quality work", "Quality work"], ["Clean, professional and print-ready designs.", "Clean, professional and print-ready designs."], ["Fair pricing", "Fair pricing"], ["Affordable rates, with clear prices before you start.", "Affordable rates, with clear prices before you start."], ["Easy support", "Easy support"], ["Talk to us on WhatsApp anytime during business hours.", "Talk to us on WhatsApp anytime during business hours."], ["Recent work", "Recent work"], ["A glimpse of our portfolio", "A glimpse of our portfolio"], ["See full portfolio", "See full portfolio"], ["Ready to start your project?", "Ready to start your project?"], ["Place your order online or send us a message on WhatsApp.", "Place your order online or send us a message on WhatsApp."], ["Order online", "Order online"], ["WhatsApp us", "WhatsApp us"], ["Graphic design, printing and online services. Choose a service and place your order.", "Graphic design, printing and online services. Choose a service and place your order."], ["Some of our recent designs and projects.", "Some of our recent designs and projects."], ["Latest government and private job announcements, with online apply links.", "Latest government and private job announcements, with online apply links."], ["Government Schemes", "Government Schemes"], ["Schemes of the Punjab, Federal, Sindh, KPK and Balochistan governments.", "Schemes of the Punjab, Federal, Sindh, KPK and Balochistan governments."], ["Fill the form below. We will confirm your order and contact you.", "Fill the form below. We will confirm your order and contact you."], ["Your details", "Your details"], ["Submit order", "Submit order"], ["Send files on WhatsApp", "Send files on WhatsApp"], ["Visit us", "Visit us"], ["Call us", "Call us"], ["Working hours", "Working hours"], ["Mon - Sat, 10:00 AM - 8:00 PM", "Mon - Sat, 10:00 AM - 8:00 PM"], ["Shop address", "Shop address"], ["Who we are", "Who we are"], ["Order a service", "Order a service"], ["Contact us", "Contact us"], ["Design", "Design"], ["Printing", "Printing"], ["Online services", "Online services"], ["Computer work", "Computer work"], ["Logos, posters, social posts and brochures.", "Logos, posters, social posts and brochures."], ["Visiting cards, flex, flyers and more.", "Visiting cards, flex, flyers and more."], ["Forms, documents and registrations.", "Forms, documents and registrations."], ["Typing, data entry and computer help.", "Typing, data entry and computer help."], ["Send message", "Send message"], ["Address", "Address"], ["Phone", "Phone"], ["Email", "Email"], ["Quick links", "Quick links"], ["Admin Panel", "Admin Panel"], ["View website", "View website"], ["New orders", "New orders"], ["Total orders", "Total orders"], ["Portfolio items", "Portfolio items"], ["Orders", "Orders"], ["Messages", "Messages"], ["Banner (ads)", "Banner (ads)"], ["Shop settings", "Shop settings"], ["Login", "Login"], ["All orders", "All orders"], ["Services list", "Services list"], ["Add all 41 listed services", "Add all 41 listed services"], ["Contact messages", "Contact messages"], ["Header banner (ads)", "Header banner (ads)"], ["Show banner", "Show banner"], ["All jobs", "All jobs"], ["All schemes", "All schemes"], ["Save settings", "Save settings"], ["Save job", "Save job"], ["Save scheme", "Save scheme"], ["Save banner", "Save banner"], ["Save item", "Save item"], ["Save service", "Save service"], ["Publish on website", "Publish on website"], ["Add a job", "Add a job"], ["Edit job", "Edit job"], ["Add a scheme", "Add a scheme"], ["Edit scheme", "Edit scheme"], ["Add a service", "Add a service"], ["Edit service", "Edit service"], ["Add portfolio item", "Add portfolio item"], ["Edit portfolio item", "Edit portfolio item"], ["Shop name", "Shop name"], ["Tagline", "Tagline"], ["Hero title", "Hero title"], ["Hero text", "Hero text"], ["Details & advantages", "Details & advantages"], ["Apply online", "Apply online"], ["Read full details", "Read full details"], ["No jobs posted yet.", "No jobs posted yet."], ["No schemes added yet.", "No schemes added yet."], ["No messages yet.", "No messages yet."], ["Delete", "Delete"], ["Edit", "Edit"], ["Clear", "Clear"], ["Total posts", "Total posts"], ["Location", "Location"], ["Qualification", "Qualification"], ["Last date", "Last date"], ["Yes", "Yes"], ["No", "No"], ["Live", "Live"], ["Draft", "Draft"], ["Publish", "Publish"], ["Unpublish", "Unpublish"], ["Hidden", "Hidden"], ["Open", "Open"], ["Closed", "Closed"], ["New", "New"], ["In progress", "In progress"], ["Completed", "Completed"], ["Cancelled", "Cancelled"], ["Full name *", "Full name *"], ["Phone / WhatsApp *", "Phone / WhatsApp *"], ["Email (optional)", "Email (optional)"], ["Service *", "Service *"], ["Deadline (optional)", "Deadline (optional)"], ["Quantity (optional)", "Quantity (optional)"], ["Details of your requirement *", "Details of your requirement *"], ["Size, colours, text, references...", "Size, colours, text, references..."], ["Thank you! Your order has been received.", "Thank you! Your order has been received."], ["We will contact you soon. For faster reply, send your files on WhatsApp.", "We will contact you soon. For faster reply, send your files on WhatsApp."], ["Choose a service", "Choose a service"], ["Other / not listed", "Other / not listed"], ["Your shop address here", "Your shop address here"], ["Design that sells, services that save your time", "Design that sells, services that save your time"], ["<span>sells</span> Design that, services that save your time", "<span>sells</span> Design that, services that save your time"], ["Design that sells, services that save your time", "Design that sells, services that save your time"], ["sells", "sells"], ["Job title *", "Job title *"], ["Organization *", "Organization *"], ["Age limit", "Age limit"], ["Online apply link", "Online apply link"], ["Advantages (one per line)", "Advantages (one per line)"], ["Title *", "Title *"], ["Image *", "Image *"], ["Image (optional)", "Image (optional)"], ["Sort order (small first)", "Sort order (small first)"], ["Price (text)", "Price (text)"], ["Service name *", "Service name *"], ["Category", "Category"], ["Description", "Description"], ["Show on website", "Show on website"], ["Background image (optional)", "Background image (optional)"], ["Button text", "Button text"], ["Button link", "Button link"], ["Scheme title *", "Scheme title *"], ["Short summary", "Short summary"], ["Full details (## heading, - bullet, **bold**, [text](link))", "Full details (## heading, - bullet, **bold**, [text](link))"], ["Government *", "Government *"], ["WhatsApp number (with 92)", "WhatsApp number (with 92)"], ["About text", "About text"], ["Scheme title", "Scheme title"], ["Full post content", "Full post content"], ["Status", "Status"], ["Short intro", "Short intro"], ["App", "App"], ["Working hours<input", "Working hours<input"], ["Email<input", "Email<input"], ["Phone<input", "Phone<input"], ["Address<input", "Address<input"], ["Text<input", "Text<input"], ["Location<input", "Location<input"], ["Qualification<input", "Qualification<input"], ["Age limit<input", "Age limit<input"], ["Last date *<input", "Last date *<input"], ["Details<textarea", "Details<textarea"], ["Total posts<input", "Total posts<input"], ["Category<select", "Category<select"], ["Details<textarea", "Description<textarea"], ["Show on website<select", "Show on website<select"], ["Status<select", "Status<select"], ["Password", "Password"], ["Email<input type", "Email<input type"], ["Tatheer Graphic admin panel", "Tatheer Graphic admin panel"], ["This info will be shown across the whole website.", "This info will be shown across the whole website."], ["Changing phone, WhatsApp and address updates the header, contact and footer.", "Changing phone, WhatsApp and address updates the header, contact and footer."], ["This banner shows at the top of every page. Button link can be #jobs, #schemes, #services or a full https:// link.", "This banner shows at the top of every page. Button link can be #jobs, #schemes, #services or a full https:// link."], ["Change order status: New, In progress, Completed or Cancelled. Use the WhatsApp button to message the customer directly.", "Change order status: New, In progress, Completed or Cancelled. Use the WhatsApp button to message the customer directly."], ["No services yet. The website will show default services.", "No services yet. The website will show default services."], ["No items yet.", "No items yet."], ["No services yet.", "No services yet."], ["Portfolio coming soon.", "Portfolio coming soon."], ["Contact for price", "Contact for price"], ["Please wait a few seconds before sending again.", "Please wait a few seconds before sending again."], ["Thank you! Your message has been sent.", "Thank you! Your message has been sent."], ["Message could not be sent: ", "Message could not be sent: "], ["Order could not be submitted: ", "Order could not be submitted: "], ["Login failed. Check your email or password.", "Login failed. Check your email or password."], ["This account is not an admin.", "This account is not an admin."], ["Something went wrong", "Something went wrong"], ["Choose an image", "Choose an image"], ["Status updated", "Status updated"], ["Deleted", "Deleted"], ["Service updated", "Service updated"], ["Service saved", "Service saved"], ["Item updated", "Item updated"], ["Item saved", "Item saved"], ["Settings saved", "Settings saved"], ["Banner saved", "Banner saved"], ["Job saved", "Job saved"], ["Scheme saved", "Scheme saved"], ["Job deleted", "Job deleted"], ["Scheme deleted", "Scheme deleted"], ["Updated", "Updated"], ["Delete?", "Delete?"], ["Delete this job?", "Delete this job?"], ["Delete this scheme?", "Delete this scheme?"], ["These 41 services will be added to the database (existing ones are skipped). Continue?", "These 41 services will be added to the database (existing ones are skipped). Continue?"], ["services added", "services added"], ["Sending…", "Sending…"], ["Saving…", "Saving…"], ["Submitting…", "Submitting…"], ["Signed in", "Signed in"], ["Sign-in failed: ", "Sign-in failed: "], ["Hello, I would like to know more about your services.", "Hello, I would like to know more about your services."], ["About scheme", "About scheme"], ["Job announcement.", "Job announcement."], ["We are a graphic designing studio and computer service center.", "We are a graphic designing studio and computer service center."], ["We are a graphic designing studio and computer service center. We design logos, social media posts, posters, brochures and visiting cards, and we also provide printing and online form services for our customers.", "We are a graphic designing studio and computer service center. We design logos, social media posts, posters, brochures and visiting cards, and we also provide printing and online form services for our customers."], ["Logos, social media posts, printing, and online form services. Order in a few clicks and get your work done fast and professionally.", "Logos, social media posts, printing, and online form services. Order in a few clicks and get your work done fast and professionally."], ["Graphic designing, printing and online services.", "Graphic designing, printing and online services."], ["Graphic design & online services", "Graphic design & online services"], ["Mon - Sat", "Mon - Sat"], ["Mon - Sat, 10:00 AM - 8:00 PM", "Mon - Sat, 10:00 AM - 8:00 PM"], ["Our services", "Our services"], ["Logo, poster and brochure design", "Logo, poster and brochure design"], ["Social media posts and banners", "Social media posts and banners"], ["Printing and visiting cards", "Printing and visiting cards"], ["Online forms and document services", "Online forms and document services"]];
+const I18N = [["Home", "Home"], ["Services", "Services"], ["Portfolio", "Portfolio"], ["Jobs", "Jobs"], ["Schemes", "Schemes"], ["About", "About"], ["Contact", "Contact"], ["Order Now", "Order Now"], ["WhatsApp", "WhatsApp"], ["Sign in", "Sign in"], ["Logout", "Logout"], ["Admin Login", "Admin Login"], ["Graphic design & online services", "Graphic design & online services"], ["Schemes, jobs and news of Pakistan", "Schemes, jobs and news of Pakistan"], ["Place an order", "Place an order"], ["See our work", "See our work"], ["Chat on WhatsApp", "Chat on WhatsApp"], ["What we do", "What we do"], ["Our Services", "Our Services"], ["Everything you need, in one place", "Everything you need, in one place"], ["Pick a service, tell us your requirement, and we will get it done.", "Pick a service, tell us your requirement, and we will get it done."], ["View all services", "View all services"], ["Why us", "Why us"], ["Why customers choose Tatheer", "Why customers choose Tatheer"], ["Fast delivery", "Fast delivery"], ["Quick turnaround so your deadlines are met.", "Quick turnaround so your deadlines are met."], ["Quality work", "Quality work"], ["Clean, professional and print-ready designs.", "Clean, professional and print-ready designs."], ["Fair pricing", "Fair pricing"], ["Affordable rates, with clear prices before you start.", "Affordable rates, with clear prices before you start."], ["Easy support", "Easy support"], ["Talk to us on WhatsApp anytime during business hours.", "Talk to us on WhatsApp anytime during business hours."], ["Recent work", "Recent work"], ["A glimpse of our portfolio", "A glimpse of our portfolio"], ["See full portfolio", "See full portfolio"], ["Ready to start your project?", "Ready to start your project?"], ["Place your order online or send us a message on WhatsApp.", "Place your order online or send us a message on WhatsApp."], ["Order online", "Order online"], ["WhatsApp us", "WhatsApp us"], ["Online services price list. Choose a service and place your order.", "Online services price list. Choose a service and place your order."], ["Some of our recent designs and projects.", "Some of our recent designs and projects."], ["Latest government and private job announcements, with online apply links.", "Latest government and private job announcements, with online apply links."], ["Government Schemes", "Government Schemes"], ["Schemes of the Punjab, Federal, Sindh, KPK and Balochistan governments.", "Schemes of the Punjab, Federal, Sindh, KPK and Balochistan governments."], ["Fill the form below. We will confirm your order and contact you.", "Fill the form below. We will confirm your order and contact you."], ["Your details", "Your details"], ["Submit order", "Submit order"], ["Send files on WhatsApp", "Send files on WhatsApp"], ["Visit us", "Visit us"], ["Call us", "Call us"], ["Working hours", "Working hours"], ["Mon - Sat, 10:00 AM - 8:00 PM", "Mon - Sat, 10:00 AM - 8:00 PM"], ["Shop address", "Shop address"], ["Who we are", "Who we are"], ["Order a service", "Order a service"], ["Contact us", "Contact us"], ["Design", "Design"], ["Printing", "Printing"], ["Online services", "Online services"], ["Computer work", "Computer work"], ["Logos, posters, social posts and brochures.", "Logos, posters, social posts and brochures."], ["Visiting cards, flex, flyers and more.", "Visiting cards, flex, flyers and more."], ["Forms, documents and registrations.", "Forms, documents and registrations."], ["Typing, data entry and computer help.", "Typing, data entry and computer help."], ["Send message", "Send message"], ["Address", "Address"], ["Phone", "Phone"], ["Email", "Email"], ["Quick links", "Quick links"], ["Admin Panel", "Admin Panel"], ["View website", "View website"], ["New orders", "New orders"], ["Total orders", "Total orders"], ["Portfolio items", "Portfolio items"], ["Orders", "Orders"], ["Messages", "Messages"], ["Banner (ads)", "Banner (ads)"], ["Shop settings", "Shop settings"], ["Login", "Login"], ["All orders", "All orders"], ["Services list", "Services list"], ["Apply price list", "Apply price list"], ["Contact messages", "Contact messages"], ["Header banner (ads)", "Header banner (ads)"], ["Show banner", "Show banner"], ["All jobs", "All jobs"], ["All schemes", "All schemes"], ["Save settings", "Save settings"], ["Save job", "Save job"], ["Save scheme", "Save scheme"], ["Save banner", "Save banner"], ["Save item", "Save item"], ["Save service", "Save service"], ["Publish on website", "Publish on website"], ["Add a job", "Add a job"], ["Edit job", "Edit job"], ["Add a scheme", "Add a scheme"], ["Edit scheme", "Edit scheme"], ["Add a service", "Add a service"], ["Edit service", "Edit service"], ["Add portfolio item", "Add portfolio item"], ["Edit portfolio item", "Edit portfolio item"], ["Shop name", "Shop name"], ["Tagline", "Tagline"], ["Hero title", "Hero title"], ["Hero text", "Hero text"], ["Details & advantages", "Details & advantages"], ["Apply online", "Apply online"], ["Read full details", "Read full details"], ["No jobs posted yet.", "No jobs posted yet."], ["No schemes added yet.", "No schemes added yet."], ["No messages yet.", "No messages yet."], ["Delete", "Delete"], ["Edit", "Edit"], ["Clear", "Clear"], ["Total posts", "Total posts"], ["Location", "Location"], ["Qualification", "Qualification"], ["Last date", "Last date"], ["Yes", "Yes"], ["No", "No"], ["Live", "Live"], ["Draft", "Draft"], ["Publish", "Publish"], ["Unpublish", "Unpublish"], ["Hidden", "Hidden"], ["Open", "Open"], ["Closed", "Closed"], ["New", "New"], ["In progress", "In progress"], ["Completed", "Completed"], ["Cancelled", "Cancelled"], ["Full name *", "Full name *"], ["Phone / WhatsApp *", "Phone / WhatsApp *"], ["Email (optional)", "Email (optional)"], ["Service *", "Service *"], ["Deadline (optional)", "Deadline (optional)"], ["Quantity (optional)", "Quantity (optional)"], ["Details of your requirement *", "Details of your requirement *"], ["Size, colours, text, references...", "Size, colours, text, references..."], ["Thank you! Your order has been received.", "Thank you! Your order has been received."], ["We will contact you soon. For faster reply, send your files on WhatsApp.", "We will contact you soon. For faster reply, send your files on WhatsApp."], ["Choose a service", "Choose a service"], ["Other / not listed", "Other / not listed"], ["Your shop address here", "Your shop address here"], ["Design that sells, services that save your time", "Design that sells, services that save your time"], ["<span>sells</span> Design that, services that save your time", "<span>sells</span> Design that, services that save your time"], ["Design that sells, services that save your time", "Design that sells, services that save your time"], ["sells", "sells"], ["Job title *", "Job title *"], ["Organization *", "Organization *"], ["Age limit", "Age limit"], ["Online apply link", "Online apply link"], ["Advantages (one per line)", "Advantages (one per line)"], ["Title *", "Title *"], ["Image *", "Image *"], ["Image (optional)", "Image (optional)"], ["Sort order (small first)", "Sort order (small first)"], ["Price (text)", "Price (text)"], ["Service name *", "Service name *"], ["Category", "Category"], ["Description", "Description"], ["Show on website", "Show on website"], ["Background image (optional)", "Background image (optional)"], ["Button text", "Button text"], ["Button link", "Button link"], ["Scheme title *", "Scheme title *"], ["Short summary", "Short summary"], ["Full details (## heading, - bullet, **bold**, [text](link))", "Full details (## heading, - bullet, **bold**, [text](link))"], ["Government *", "Government *"], ["WhatsApp number (with 92)", "WhatsApp number (with 92)"], ["About text", "About text"], ["Scheme title", "Scheme title"], ["Full post content", "Full post content"], ["Status", "Status"], ["Short intro", "Short intro"], ["App", "App"], ["Working hours<input", "Working hours<input"], ["Email<input", "Email<input"], ["Phone<input", "Phone<input"], ["Address<input", "Address<input"], ["Text<input", "Text<input"], ["Location<input", "Location<input"], ["Qualification<input", "Qualification<input"], ["Age limit<input", "Age limit<input"], ["Last date *<input", "Last date *<input"], ["Details<textarea", "Details<textarea"], ["Total posts<input", "Total posts<input"], ["Category<select", "Category<select"], ["Details<textarea", "Description<textarea"], ["Show on website<select", "Show on website<select"], ["Status<select", "Status<select"], ["Password", "Password"], ["Email<input type", "Email<input type"], ["Tatheer Graphic admin panel", "Tatheer Graphic admin panel"], ["This info will be shown across the whole website.", "This info will be shown across the whole website."], ["Changing phone, WhatsApp and address updates the header, contact and footer.", "Changing phone, WhatsApp and address updates the header, contact and footer."], ["This banner shows at the top of every page. Button link can be #jobs, #schemes, #services or a full https:// link.", "This banner shows at the top of every page. Button link can be #jobs, #schemes, #services or a full https:// link."], ["Change order status: New, In progress, Completed or Cancelled. Use the WhatsApp button to message the customer directly.", "Change order status: New, In progress, Completed or Cancelled. Use the WhatsApp button to message the customer directly."], ["No services yet. The website will show default services.", "No services yet. The website will show default services."], ["No items yet.", "No items yet."], ["No services yet.", "No services yet."], ["Portfolio coming soon.", "Portfolio coming soon."], ["Contact for price", "Contact for price"], ["Please wait a few seconds before sending again.", "Please wait a few seconds before sending again."], ["Thank you! Your message has been sent.", "Thank you! Your message has been sent."], ["Message could not be sent: ", "Message could not be sent: "], ["Order could not be submitted: ", "Order could not be submitted: "], ["Login failed. Check your email or password.", "Login failed. Check your email or password."], ["This account is not an admin.", "This account is not an admin."], ["Something went wrong", "Something went wrong"], ["Choose an image", "Choose an image"], ["Status updated", "Status updated"], ["Deleted", "Deleted"], ["Service updated", "Service updated"], ["Service saved", "Service saved"], ["Item updated", "Item updated"], ["Item saved", "Item saved"], ["Settings saved", "Settings saved"], ["Banner saved", "Banner saved"], ["Job saved", "Job saved"], ["Scheme saved", "Scheme saved"], ["Job deleted", "Job deleted"], ["Scheme deleted", "Scheme deleted"], ["Updated", "Updated"], ["Delete?", "Delete?"], ["Delete this job?", "Delete this job?"], ["Delete this scheme?", "Delete this scheme?"], ["This applies the price list: existing services get the new price and category, missing ones are added, and services not in the list will be hidden. Continue?", "This applies the price list: existing services get the new price and category, missing ones are added, and services not in the list will be hidden. Continue?"], ["services added", "services added"], ["Sending…", "Sending…"], ["Saving…", "Saving…"], ["Submitting…", "Submitting…"], ["Signed in", "Signed in"], ["Sign-in failed: ", "Sign-in failed: "], ["Hello, I would like to know more about your services.", "Hello, I would like to know more about your services."], ["About scheme", "About scheme"], ["Job announcement.", "Job announcement."], ["We are a graphic designing studio and computer service center.", "We are a graphic designing studio and computer service center."], ["We are a graphic designing studio and computer service center. We design logos, social media posts, posters, brochures and visiting cards, and we also provide printing and online form services for our customers.", "We are a graphic designing studio and computer service center. We design logos, social media posts, posters, brochures and visiting cards, and we also provide printing and online form services for our customers."], ["Logos, social media posts, printing, and online form services. Order in a few clicks and get your work done fast and professionally.", "Logos, social media posts, printing, and online form services. Order in a few clicks and get your work done fast and professionally."], ["Graphic designing, printing and online services.", "Graphic designing, printing and online services."], ["Graphic design & online services", "Graphic design & online services"], ["Mon - Sat", "Mon - Sat"], ["Mon - Sat, 10:00 AM - 8:00 PM", "Mon - Sat, 10:00 AM - 8:00 PM"], ["Our services", "Our services"], ["Logo, poster and brochure design", "Logo, poster and brochure design"], ["Social media posts and banners", "Social media posts and banners"], ["Printing and visiting cards", "Printing and visiting cards"], ["Online forms and document services", "Online forms and document services"]];
 // ---------- LANGUAGE ----------
 function mkMap(pairs) {
   return pairs.map(([a, b]) => {

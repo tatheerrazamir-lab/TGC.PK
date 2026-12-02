@@ -189,6 +189,12 @@ details summary{cursor:pointer;color:var(--brand);font-weight:600;margin:.2rem 0
 .gov-block .grid{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
 .gov-block .card .thumb{height:170px}
 
+.card .thumb{position:relative;overflow:hidden}
+.logo-tile{position:relative;width:100%;height:100%;display:grid;place-items:center;overflow:hidden;color:#fff}
+.logo-tile span{position:relative;z-index:1;font-size:2.4rem;font-weight:800;letter-spacing:1.5px;text-shadow:0 6px 18px rgba(0,0,0,.25);padding:0 .6rem;text-align:center;line-height:1.1}
+.logo-tile::before{content:"";position:absolute;width:190px;height:190px;border-radius:50%;background:rgba(255,255,255,.14);top:-70px;right:-60px}
+.logo-tile::after{content:"";position:absolute;width:120px;height:120px;border-radius:30px;background:rgba(255,255,255,.1);bottom:-44px;left:-30px;transform:rotate(22deg)}
+
 /* ---------- ANIMATION ---------- */
 html.js .rv:not(.in){opacity:0;translate:0 40px}
 .rv{transition:opacity .8s ease,translate .8s cubic-bezier(.2,.7,.2,1),transform .3s,box-shadow .3s}
@@ -1131,11 +1137,18 @@ const liveServices = () => {
   return list.filter((s) => s.active !== false).sort((a, b) => (a.order || 99) - (b.order || 99));
 };
 
+const SERVICE_ABBR = {"Government Jobs Online Apply": "GOV", "Private Jobs Online Apply": "PVT", "Police Jobs Online Apply": "POLICE", "Army, Navy & Air Force Jobs Apply": "ARMY", "NTS, PTS, FPSC & PPSC Jobs Apply": "NTS", "AIOU Online Admissions": "AIOU", "Virtual University Admissions": "VU", "All Universities Online Admissions": "UNI", "College & School Admissions": "CLG", "Scholarship Applications": "SCHOL", "Online Examination Forms": "EXAM", "Online Registration": "REG", "Roll Number Slip Download": "ROLL", "Online Result Checking": "RESULT", "Professional CV & Resume Designing": "CV", "Urdu & English Typing": "TYPE", "Application Writing": "APPLY", "MS Word Services": "WORD", "MS Excel Services": "EXCEL", "Data Entry Services": "DATA", "PowerPoint Presentations": "PPT", "PDF to Word Conversion": "PDF", "Word to PDF Conversion": "DOC", "Document Formatting": "FORMAT", "Online Form Filling": "FORM", "Logo Designing": "LOGO", "Panaflex Designing": "PANA", "Business & Visiting Card Designing": "CARD", "Wedding Card Designing": "WEDDING", "Social Media Post Designing": "SOCIAL", "YouTube Thumbnail Designing": "YT", "Facebook Cover Designing": "FB", "Poster & Banner Designing": "POSTER", "Certificate Designing": "CERT", "Business Branding": "BRAND", "Photo Editing": "EDIT", "Background Removal": "BG", "Website Designing": "WEB", "UI/UX Designing": "UX", "Mobile App UI Designing": "MOBILE", "Other Online Digital Services": "DIGITAL"};
+const CAT_COLORS = {"Government Jobs & Forms": ["#6d28d9", "#a855f7"], "Admissions & Exams": ["#0284c7", "#6366f1"], "Office & Typing": ["#059669", "#10b981"], "Graphic Design": ["#ea580c", "#f59e0b"], "Web & App Design": ["#db2777", "#f43f5e"], "Other": ["#475569", "#1e293b"]};
+function logoTile(s) {
+  const abbr = SERVICE_ABBR[s.title] || s.title.split(/\s+/)[0].slice(0, 5).toUpperCase();
+  const [c1, c2] = CAT_COLORS[s.category] || ["#6d28d9", "#a855f7"];
+  return `<div class="logo-tile" style="background:linear-gradient(135deg,${c1},${c2})"><span>${esc(abbr)}</span></div>`;
+}
 function serviceCard(s) {
   const img = s.image ? `background-image:url('${esc(s.image)}')` : "";
   return `
   <article class="card rv">
-    <div class="thumb" style="${img}"></div>
+    ${s.image ? `<div class="thumb" style="background-image:url('${esc(s.image)}')"></div>` : `<div class="thumb">${logoTile(s)}</div>`}
     <div class="body">
       <span class="tag">${esc(s.category)}</span>
       <h3>${esc(s.title)}</h3>

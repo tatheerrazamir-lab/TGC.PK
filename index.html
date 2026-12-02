@@ -1,18 +1,18 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ur" dir="rtl">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Tatheer Graphic & Computer</title>
-<meta name="description" content="Graphic designing, printing and online services. Order online or on WhatsApp." />
+<meta name="description" content="گرافک ڈیزائننگ، پرنٹنگ اور آن لائن سروسز۔ آرڈر online or on WhatsApp." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap" rel="stylesheet" />
 <style>
 :root{--ink:#0f172a;--ink2:#334155;--muted:#64748b;--line:#e2e8f0;--bg:#f8fafc;--card:#fff;--brand:#6d28d9;--brand2:#4c1d95;--accent:#f59e0b;--ok:#16a34a;--danger:#dc2626;--r:18px;--shadow:0 12px 32px -14px rgba(15,23,42,.22);--shadow-h:0 22px 44px -16px rgba(109,40,217,.35)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:"Poppins","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+body{margin:0;font-family:"Jameel Noori Nastaleeq","Noto Nastaliq Urdu",serif;background:var(--bg);color:var(--ink);line-height:1.6}
 a{color:inherit;text-decoration:none}
 img{max-width:100%;display:block}
 [hidden]{display:none!important}
@@ -195,6 +195,34 @@ details summary{cursor:pointer;color:var(--brand);font-weight:600;margin:.2rem 0
 .logo-tile::before{content:"";position:absolute;width:190px;height:190px;border-radius:50%;background:rgba(255,255,255,.14);top:-70px;right:-60px}
 .logo-tile::after{content:"";position:absolute;width:120px;height:120px;border-radius:30px;background:rgba(255,255,255,.1);bottom:-44px;left:-30px;transform:rotate(22deg)}
 
+/* ---------- GLASS UI + URDU ---------- */
+body{background:linear-gradient(135deg,#e0e7ff 0%,#fae8ff 45%,#dbeafe 100%);background-attachment:fixed;min-height:100vh;line-height:2.1}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(40% 35% at 15% 20%,rgba(168,85,247,.35),transparent 70%),radial-gradient(38% 35% at 85% 30%,rgba(59,130,246,.3),transparent 70%),radial-gradient(40% 40% at 50% 95%,rgba(245,158,11,.25),transparent 70%)}
+h1,h2,h3{line-height:1.7}
+.nav{background:rgba(255,255,255,.35)!important;backdrop-filter:blur(18px) saturate(180%);-webkit-backdrop-filter:blur(18px) saturate(180%);border-bottom:1px solid rgba(255,255,255,.55)!important;box-shadow:0 8px 32px -12px rgba(15,23,42,.18)}
+.card,.feat,.info,.panel,.item,.stat,.job-card,.sch-card,.ht,.login,.theme-card,.cta-glass{background:rgba(255,255,255,.42)!important;backdrop-filter:blur(16px) saturate(170%);-webkit-backdrop-filter:blur(16px) saturate(170%);border:1px solid rgba(255,255,255,.7)!important;box-shadow:0 20px 45px -22px rgba(15,23,42,.28),inset 0 1px 0 rgba(255,255,255,.7)!important}
+.card:hover,.feat:hover,.job-card:hover{background:rgba(255,255,255,.6)!important}
+.sec.alt{background:rgba(255,255,255,.22)!important;backdrop-filter:blur(8px)}
+.phead{background:linear-gradient(135deg,rgba(76,29,149,.82),rgba(109,40,217,.7))!important;backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.3)}
+.hero{background:linear-gradient(135deg,rgba(76,29,149,.85),rgba(109,40,217,.75) 55%,rgba(124,58,237,.7))!important;backdrop-filter:blur(6px)}
+.cta{background:rgba(15,23,42,.55)!important;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.22)}
+.footer{background:rgba(15,23,42,.72)!important;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid rgba(255,255,255,.12)}
+.promo{background:rgba(15,23,42,.55)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.15)}
+.btn-main{box-shadow:0 14px 30px -12px rgba(109,40,217,.65),inset 0 1px 0 rgba(255,255,255,.35)}
+.btn-ghost{background:rgba(255,255,255,.45)!important;backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.7)!important}
+input,textarea,select{background:rgba(255,255,255,.7)!important;backdrop-filter:blur(6px)}
+.adm-wrap{background:transparent!important}
+.tab,.chip{background:rgba(255,255,255,.5)!important;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.hero-card{background:rgba(255,255,255,.14)!important;backdrop-filter:blur(16px)}
+.u-box{display:inline-flex;align-items:center;gap:.5rem;font-weight:600;color:var(--ink2)}
+.u-box #u-name{max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.links a{font-size:1rem}
+.logo-tile span{font-family:"Poppins",system-ui,sans-serif;letter-spacing:1px;direction:ltr}
+
+body.en{font-family:"Poppins",system-ui,sans-serif;line-height:1.6}
+body.en .hero h1{font-weight:800;letter-spacing:-1px}
+body.en .sec-head h2{font-weight:800}
+
 /* ---------- ANIMATION ---------- */
 html.js .rv:not(.in){opacity:0;translate:0 40px}
 .rv{transition:opacity .8s ease,translate .8s cubic-bezier(.2,.7,.2,1),transform .3s,box-shadow .3s}
@@ -226,20 +254,24 @@ html.js .rv:not(.in){opacity:0;translate:0 40px}
   <div class="wrap nav-in">
     <a href="#home" class="brand">
       <span class="logo">TG</span>
-      <span><strong data-s="shopName">Tatheer Graphic & Computer</strong><small data-s="tagline">Graphic design & online services</small></span>
+      <span><strong data-s="shopName">Tatheer Graphic & Computer</strong><small data-s="tagline">گرافک ڈیزائن اور آن لائن سروسز</small></span>
     </a>
     <nav id="links" class="links">
-      <a href="#home" data-page="home">Home</a>
-      <a href="#services" data-page="services">Services</a>
-      <a href="#portfolio" data-page="portfolio">Portfolio</a>
-      <a href="#jobs" data-page="jobs">Jobs</a>
-      <a href="#schemes" data-page="schemes">Schemes</a>
-      <a href="#about" data-page="about">About</a>
-      <a href="#contact" data-page="contact">Contact</a>
-      <a href="#order" data-page="order" class="btn btn-main btn-sm" style="color:#fff">Order Now</a>
+      <a href="#home" data-page="home">ہوم</a>
+      <a href="#services" data-page="services">سروسز</a>
+      <a href="#portfolio" data-page="portfolio">پورٹ فولیو</a>
+      <a href="#jobs" data-page="jobs">نوکریاں</a>
+      <a href="#schemes" data-page="schemes">اسکیمیں</a>
+      <a href="#about" data-page="about">ہمارے بارے میں</a>
+      <a href="#contact" data-page="contact">رابطہ</a>
+      <a href="#order" data-page="order" class="btn btn-main btn-sm" style="color:#fff">ابھی آرڈر کریں</a>
     </nav>
     <div style="display:flex;gap:.6rem;align-items:center">
-      <a class="btn btn-wa btn-sm nav-wa" data-wa="" href="#">WhatsApp</a>
+      <button id="lang-btn" class="btn btn-ghost btn-sm" type="button" data-no-i18n>English</button>
+      <button id="g-signin" class="btn btn-ghost btn-sm" type="button">سائن ان</button>
+      <span id="u-box" class="u-box" hidden><span id="u-name"></span><button id="g-out" class="btn btn-ghost btn-sm" type="button">لاگ آؤٹ</button></span>
+      <a href="#admin" class="btn btn-ghost btn-sm">ایڈمن لاگ ان</a>
+      <a class="btn btn-wa btn-sm nav-wa" data-wa="" href="#">واٹس ایپ</a>
       <button id="menu" class="menu" aria-label="Menu"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
   </div>
@@ -258,16 +290,16 @@ html.js .rv:not(.in){opacity:0;translate:0 40px}
     <div class="wrap hero-in">
       <div>
         <span class="pill">✦ <span data-s="shopName">Tatheer Graphic & Computer</span></span>
-        <h1 data-s="heroTitle">Design that <span>sells</span>, services that save your time</h1>
-        <p class="lead" data-s="heroText">Logos, social media posts, printing, and online form services. Order in a few clicks and get your work done fast and professionally.</p>
+        <h1 data-s="heroTitle"><span>بکنے والا</span> ڈیزائن، وقت بچانے والی سروسز</h1>
+        <p class="lead" data-s="heroText">لوگو، سوشل میڈیا پوسٹ، پرنٹنگ اور آن لائن فارم کی سروسز۔ چند کلکس میں آرڈر دیں اور اپنا کام تیزی اور پیشہ ورانہ انداز میں مکمل کروائیں۔</p>
         <div class="hero-btns">
-          <a class="btn btn-main" href="#order">Place an order</a>
-          <a class="btn btn-ghost" href="#portfolio">See our work</a>
-          <a class="btn btn-wa" data-wa="" href="#">Chat on WhatsApp</a>
+          <a class="btn btn-main" href="#order">آرڈر دیں</a>
+          <a class="btn btn-ghost" href="#portfolio">ہمارا کام دیکھیں</a>
+          <a class="btn btn-wa" data-wa="" href="#">واٹس ایپ پر بات کریں</a>
         </div>
       </div>
       <div class="hero-card">
-        <h3>What we do</h3>
+        <h3>ہم کیا کرتے ہیں</h3>
         <ul>
           <li><i>✓</i> Logo, poster and brochure design</li>
           <li><i>✓</i> Social media posts and banners</li>
@@ -280,37 +312,37 @@ html.js .rv:not(.in){opacity:0;translate:0 40px}
 
   <section class="sec">
     <div class="wrap">
-      <div class="sec-head rv"><span class="kicker">Our services</span><h2>Everything you need, in one place</h2><p>Pick a service, tell us your requirement, and we will get it done.</p></div>
+      <div class="sec-head rv"><span class="kicker">ہماری سروسز</span><h2>آپ کی ہر ضرورت، ایک ہی جگہ</h2><p>سروس چنیں، اپنی ضرورت بتائیں، ہم کام مکمل کر دیں گے۔</p></div>
       <div id="home-services" class="grid"></div>
-      <div style="text-align:center;margin-top:2.4rem"><a class="btn btn-ghost" href="#services">View all services</a></div>
+      <div style="text-align:center;margin-top:2.4rem"><a class="btn btn-ghost" href="#services">تمام سروسز دیکھیں</a></div>
     </div>
   </section>
 
   <section class="sec alt">
     <div class="wrap">
-      <div class="sec-head rv"><span class="kicker">Why us</span><h2>Why customers choose Tatheer</h2></div>
+      <div class="sec-head rv"><span class="kicker">ہم کیوں</span><h2>گاہک ہمیں کیوں چنتے ہیں</h2></div>
       <div class="feats">
-        <div class="feat rv"><div class="ico"><svg class="ic" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div><h3>Fast delivery</h3><p>Quick turnaround so your deadlines are met.</p></div>
-        <div class="feat rv"><div class="ico"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg></div><h3>Quality work</h3><p>Clean, professional and print-ready designs.</p></div>
-        <div class="feat rv"><div class="ico"><svg class="ic" viewBox="0 0 24 24"><path d="M12 2v20M17 6H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div><h3>Fair pricing</h3><p>Affordable rates, with clear prices before you start.</p></div>
-        <div class="feat rv"><div class="ico"><svg class="ic" viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div><h3>Easy support</h3><p>Talk to us on WhatsApp anytime during business hours.</p></div>
+        <div class="feat rv"><div class="ico"><svg class="ic" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div><h3>تیز ڈیلیوری</h3><p>جلد مکمل کام تاکہ آپ کی ڈیڈ لائن پوری ہو۔</p></div>
+        <div class="feat rv"><div class="ico"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg></div><h3>معیاری کام</h3><p>صاف، پیشہ ورانہ اور پرنٹ کے لیے تیار ڈیزائن۔</p></div>
+        <div class="feat rv"><div class="ico"><svg class="ic" viewBox="0 0 24 24"><path d="M12 2v20M17 6H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div><h3>مناسب قیمت</h3><p>کم ریٹ، کام شروع کرنے سے پہلے واضح قیمت۔</p></div>
+        <div class="feat rv"><div class="ico"><svg class="ic" viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div><h3>آسان سپورٹ</h3><p>کاروباری اوقات میں واٹس ایپ پر ہم سے بات کریں۔</p></div>
       </div>
     </div>
   </section>
 
   <section class="sec">
     <div class="wrap">
-      <div class="sec-head rv"><span class="kicker">Recent work</span><h2>A glimpse of our portfolio</h2></div>
+      <div class="sec-head rv"><span class="kicker">حالیہ کام</span><h2>ہمارے پورٹ فولیو کی ایک جھلک</h2></div>
       <div id="home-portfolio" class="grid"></div>
-      <div style="text-align:center;margin-top:2.4rem"><a class="btn btn-ghost" href="#portfolio">See full portfolio</a></div>
+      <div style="text-align:center;margin-top:2.4rem"><a class="btn btn-ghost" href="#portfolio">پورا پورٹ فولیو دیکھیں</a></div>
     </div>
   </section>
 
   <section class="sec" style="padding-top:0">
     <div class="wrap">
       <div class="cta rv">
-        <div><h2>Ready to start your project?</h2><p>Place your order online or send us a message on WhatsApp.</p></div>
-        <div class="hero-btns"><a class="btn btn-main" href="#order">Order online</a><a class="btn btn-wa" data-wa="" href="#">WhatsApp us</a></div>
+        <div><h2>کیا آپ اپنا پروجیکٹ شروع کرنے کے لیے تیار ہیں؟</h2><p>آن لائن آرڈر دیں یا واٹس ایپ پر پیغام بھیجیں۔</p></div>
+        <div class="hero-btns"><a class="btn btn-main" href="#order">آن لائن آرڈر</a><a class="btn btn-wa" data-wa="" href="#">واٹس ایپ کریں</a></div>
       </div>
     </div>
   </section>
@@ -318,7 +350,7 @@ html.js .rv:not(.in){opacity:0;translate:0 40px}
 
 <!-- ================= SERVICES ================= -->
 <main id="p-services" class="page" hidden>
-  <div class="phead"><div class="wrap"><h1>Our Services</h1><p>Graphic design, printing and online services. Choose a service and place your order.</p></div></div>
+  <div class="phead"><div class="wrap"><h1>ہماری سروسز</h1><p>گرافک ڈیزائن، پرنٹنگ اور آن لائن سروسز۔ سروس چنیں اور آرڈر دیں۔</p></div></div>
   <section class="sec">
     <div class="wrap">
       <div id="svc-chips" class="chips"></div>
@@ -329,7 +361,7 @@ html.js .rv:not(.in){opacity:0;translate:0 40px}
 
 <!-- ================= PORTFOLIO ================= -->
 <main id="p-portfolio" class="page" hidden>
-  <div class="phead"><div class="wrap"><h1>Portfolio</h1><p>Some of our recent designs and projects.</p></div></div>
+  <div class="phead"><div class="wrap"><h1>پورٹ فولیو</h1><p>ہمارے حالیہ ڈیزائن اور پروجیکٹس۔</p></div></div>
   <section class="sec">
     <div class="wrap">
       <div id="pf-chips" class="chips"></div>
@@ -340,7 +372,7 @@ html.js .rv:not(.in){opacity:0;translate:0 40px}
 
 <!-- ================= JOBS ================= -->
 <main id="p-jobs" class="page" hidden>
-  <div class="phead"><div class="wrap"><h1>Jobs</h1><p>Latest government and private job announcements, with online apply links.</p></div></div>
+  <div class="phead"><div class="wrap"><h1>نوکریاں</h1><p>سرکاری اور نجی نوکریوں کے تازہ اعلانات، آن لائن اپلائی لنک کے ساتھ۔</p></div></div>
   <section class="sec">
     <div class="wrap"><div id="jobs-list" class="jobs-list"></div></div>
   </section>
@@ -348,7 +380,7 @@ html.js .rv:not(.in){opacity:0;translate:0 40px}
 
 <!-- ================= SCHEMES ================= -->
 <main id="p-schemes" class="page" hidden>
-  <div class="phead"><div class="wrap"><h1>Government Schemes</h1><p>Schemes of the Punjab, Federal, Sindh, KPK and Balochistan governments.</p></div></div>
+  <div class="phead"><div class="wrap"><h1>سرکاری اسکیمیں</h1><p>پنجاب، وفاقی، سندھ، خیبر پختونخوا اور بلوچستان حکومت کی اسکیمیں۔</p></div></div>
   <section class="sec">
     <div class="wrap"><div id="schemes-list"></div></div>
   </section>
@@ -356,37 +388,37 @@ html.js .rv:not(.in){opacity:0;translate:0 40px}
 
 <!-- ================= ORDER ================= -->
 <main id="p-order" class="page" hidden>
-  <div class="phead"><div class="wrap"><h1>Place an Order</h1><p>Fill the form below. We will confirm your order and contact you.</p></div></div>
+  <div class="phead"><div class="wrap"><h1>آرڈر دیں</h1><p>نیچے فارم بھریں۔ ہم آپ کا آرڈر تصدیق کر کے رابطہ کریں گے۔</p></div></div>
   <section class="sec">
     <div class="wrap two">
       <form id="order-form" class="panel">
-        <h2 class="form-h">Your details</h2>
+        <h2 class="form-h">آپ کی تفصیل</h2>
         <div class="row2">
-          <label class="field">Full name *<input id="o-name" required maxlength="100" /></label>
-          <label class="field">Phone / WhatsApp *<input id="o-phone" required maxlength="25" placeholder="03xx-xxxxxxx" /></label>
+          <label class="field">پورا نام *<input id="o-name" required maxlength="100" /></label>
+          <label class="field">فون / واٹس ایپ *<input id="o-phone" required maxlength="25" placeholder="03xx-xxxxxxx" /></label>
         </div>
-        <label class="field">Email (optional)<input id="o-email" type="email" maxlength="120" /></label>
-        <label class="field">Service *
+        <label class="field">ای میل (اختیاری)<input id="o-email" type="email" maxlength="120" /></label>
+        <label class="field">سروس *
           <select id="o-service" required></select>
         </label>
         <div class="row2">
-          <label class="field">Deadline (optional)<input id="o-deadline" type="date" /></label>
-          <label class="field">Quantity (optional)<input id="o-qty" maxlength="20" placeholder="e.g. 100" /></label>
+          <label class="field">آخری تاریخ (اختیاری)<input id="o-deadline" type="date" /></label>
+          <label class="field">مقدار (اختیاری)<input id="o-qty" maxlength="20" placeholder="e.g. 100" /></label>
         </div>
-        <label class="field">Details of your requirement *<textarea id="o-details" rows="5" required maxlength="1500" placeholder="Size, colours, text, references..."></textarea></label>
-        <button id="o-submit" class="btn btn-main" type="submit" style="width:100%">Submit order</button>
+        <label class="field">آپ کی ضرورت کی تفصیل *<textarea id="o-details" rows="5" required maxlength="1500" placeholder="سائز، رنگ، متن، حوالہ جات…"></textarea></label>
+        <button id="o-submit" class="btn btn-main" type="submit" style="width:100%">آرڈر بھیجیں</button>
         <p id="o-err" class="err"></p>
         <div id="o-done" class="success" hidden>
-          <strong>Thank you! Your order has been received.</strong>
-          <p style="margin:.4rem 0 0">We will contact you soon. For faster reply, send your files on WhatsApp.</p>
-          <a class="btn btn-wa" data-wa="" href="#">Send files on WhatsApp</a>
+          <strong>شکریہ! آپ کا آرڈر موصول ہو گیا ہے۔</strong>
+          <p style="margin:.4rem 0 0">ہم جلد آپ سے رابطہ کریں گے۔ جلد جواب کے لیے فائلیں واٹس ایپ پر بھیجیں۔</p>
+          <a class="btn btn-wa" data-wa="" href="#">فائلیں واٹس ایپ پر بھیجیں</a>
         </div>
       </form>
       <div class="info-list">
-        <div class="info"><div class="ico"><svg class="ic" viewBox="0 0 24 24"><path d="M12 2a7 7 0 00-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 00-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg></div><div><strong>Visit us</strong><span data-s="address">Shop address</span></div></div>
-        <div class="info"><div class="ico"><svg class="ic" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8 9.9a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.8.7a2 2 0 011.7 2z"/></svg></div><div><strong>Call us</strong><span data-s="phone">0300-0000000</span></div></div>
-        <div class="info"><div class="ico"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div><strong>Working hours</strong><span data-s="hours">Mon - Sat, 10:00 AM - 8:00 PM</span></div></div>
-        <a class="btn btn-wa" data-wa="" href="#" style="width:100%">Chat with us on WhatsApp</a>
+        <div class="info"><div class="ico"><svg class="ic" viewBox="0 0 24 24"><path d="M12 2a7 7 0 00-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 00-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg></div><div><strong>ہمارا پتہ</strong><span data-s="address">دکان کا پتہ</span></div></div>
+        <div class="info"><div class="ico"><svg class="ic" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8 9.9a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.8.7a2 2 0 011.7 2z"/></svg></div><div><strong>ہمیں کال کریں</strong><span data-s="phone">0300-0000000</span></div></div>
+        <div class="info"><div class="ico"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div><strong>کام کے اوقات</strong><span data-s="hours">پیر تا ہفتہ، صبح 10 بجے تا شام 8 بجے</span></div></div>
+        <a class="btn btn-wa" data-wa="" href="#" style="width:100%">واٹس ایپ پر بات کریں</a>
       </div>
     </div>
   </section>
@@ -394,20 +426,20 @@ html.js .rv:not(.in){opacity:0;translate:0 40px}
 
 <!-- ================= ABOUT ================= -->
 <main id="p-about" class="page" hidden>
-  <div class="phead"><div class="wrap"><h1>About Us</h1><p data-s="tagline">Graphic design & online services</p></div></div>
+  <div class="phead"><div class="wrap"><h1>ہمارے بارے میں</h1><p data-s="tagline">گرافک ڈیزائن اور آن لائن سروسز</p></div></div>
   <section class="sec">
     <div class="wrap two">
       <div>
-        <span class="kicker">Who we are</span>
+        <span class="kicker">ہم کون ہیں</span>
         <h2 style="font-size:2rem;margin:.4rem 0 1rem;line-height:1.2">Tatheer Graphic & Computer</h2>
-        <p class="muted" data-s="about" style="font-size:1.02rem">We are a graphic designing studio and computer service center. We design logos, social media posts, posters, brochures and visiting cards, and we also provide printing and online form services for our customers.</p>
-        <div class="hero-btns" style="margin-top:1.6rem"><a class="btn btn-main" href="#order">Order a service</a><a class="btn btn-ghost" href="#contact">Contact us</a></div>
+        <p class="muted" data-s="about" style="font-size:1.02rem">ہم ایک گرافک ڈیزائننگ اسٹوڈیو اور کمپیوٹر سروس سینٹر ہیں۔ ہم لوگو، سوشل میڈیا پوسٹ، پوسٹر، بروشر اور وزیٹنگ کارڈ ڈیزائن کرتے ہیں، اور اپنے گاہکوں کے لیے پرنٹنگ اور آن لائن فارم کی سروسز بھی فراہم کرتے ہیں۔</p>
+        <div class="hero-btns" style="margin-top:1.6rem"><a class="btn btn-main" href="#order">سروس کا آرڈر دیں</a><a class="btn btn-ghost" href="#contact">رابطہ کریں</a></div>
       </div>
       <div class="feats" style="grid-template-columns:1fr 1fr">
-        <div class="feat"><h3>Design</h3><p>Logos, posters, social posts and brochures.</p></div>
-        <div class="feat"><h3>Printing</h3><p>Visiting cards, flex, flyers and more.</p></div>
-        <div class="feat"><h3>Online services</h3><p>Forms, documents and registrations.</p></div>
-        <div class="feat"><h3>Computer work</h3><p>Typing, data entry and computer help.</p></div>
+        <div class="feat"><h3>ڈیزائن</h3><p>لوگو، پوسٹر، سوشل پوسٹ اور بروشر۔</p></div>
+        <div class="feat"><h3>پرنٹنگ</h3><p>وزیٹنگ کارڈ، فلیکس، فلائرز وغیرہ۔</p></div>
+        <div class="feat"><h3>آن لائن سروسز</h3><p>فارم، دستاویزات اور رجسٹریشن۔</p></div>
+        <div class="feat"><h3>کمپیوٹر ورک</h3><p>ٹائپنگ، ڈیٹا انٹری اور کمپیوٹر مدد۔</p></div>
       </div>
     </div>
   </section>
@@ -415,25 +447,25 @@ html.js .rv:not(.in){opacity:0;translate:0 40px}
 
 <!-- ================= CONTACT ================= -->
 <main id="p-contact" class="page" hidden>
-  <div class="phead"><div class="wrap"><h1>Contact Us</h1><p>Send us a message or visit our shop. We are happy to help.</p></div></div>
+  <div class="phead"><div class="wrap"><h1>رابطہ کریں</h1><p>Send us a message or visit our shop. We are happy to help.</p></div></div>
   <section class="sec">
     <div class="wrap two">
       <form id="contact-form" class="panel">
-        <h2 class="form-h">Send a message</h2>
-        <label class="field">Name *<input id="c-name" required maxlength="100" /></label>
-        <label class="field">Phone *<input id="c-phone" required maxlength="25" /></label>
-        <label class="field">Email (optional)<input id="c-email" type="email" maxlength="120" /></label>
-        <label class="field">Message *<textarea id="c-msg" rows="5" required maxlength="1000"></textarea></label>
+        <h2 class="form-h">پیغام بھیجیں</h2>
+        <label class="field">نام *<input id="c-name" required maxlength="100" /></label>
+        <label class="field">فون *<input id="c-phone" required maxlength="25" /></label>
+        <label class="field">ای میل (اختیاری)<input id="c-email" type="email" maxlength="120" /></label>
+        <label class="field">پیغام *<textarea id="c-msg" rows="5" required maxlength="1000"></textarea></label>
         <input id="c-hp" type="text" tabindex="-1" autocomplete="off" style="display:none" />
-        <button id="c-send" class="btn btn-main" type="submit" style="width:100%">Send message</button>
+        <button id="c-send" class="btn btn-main" type="submit" style="width:100%">پیغام بھیجیں</button>
         <p id="c-status" class="muted" style="margin:.8rem 0 0"></p>
       </form>
       <div class="info-list">
-        <div class="info"><div class="ico"><svg class="ic" viewBox="0 0 24 24"><path d="M12 2a7 7 0 00-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 00-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg></div><div><strong>Address</strong><span data-s="address">Shop address</span></div></div>
-        <div class="info"><div class="ico"><svg class="ic" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8 9.9a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.8.7a2 2 0 011.7 2z"/></svg></div><div><strong>Phone</strong><span data-s="phone">0300-0000000</span></div></div>
-        <div class="info"><div class="ico"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div><div><strong>Email</strong><span data-s="email">info@example.com</span></div></div>
-        <div class="info"><div class="ico"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div><strong>Working hours</strong><span data-s="hours">Mon - Sat, 10:00 AM - 8:00 PM</span></div></div>
-        <a class="btn btn-wa" data-wa="" href="#" style="width:100%">Chat on WhatsApp</a>
+        <div class="info"><div class="ico"><svg class="ic" viewBox="0 0 24 24"><path d="M12 2a7 7 0 00-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 00-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg></div><div><strong>پتہ</strong><span data-s="address">دکان کا پتہ</span></div></div>
+        <div class="info"><div class="ico"><svg class="ic" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8 9.9a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.8.7a2 2 0 011.7 2z"/></svg></div><div><strong>فون</strong><span data-s="phone">0300-0000000</span></div></div>
+        <div class="info"><div class="ico"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div><div><strong>ای میل</strong><span data-s="email">info@example.com</span></div></div>
+        <div class="info"><div class="ico"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div><strong>کام کے اوقات</strong><span data-s="hours">پیر تا ہفتہ، صبح 10 بجے تا شام 8 بجے</span></div></div>
+        <a class="btn btn-wa" data-wa="" href="#" style="width:100%">واٹس ایپ پر بات کریں</a>
       </div>
     </div>
   </section>
@@ -444,106 +476,106 @@ html.js .rv:not(.in){opacity:0;translate:0 40px}
   <div id="login-view" class="login" hidden>
     <form id="login-form">
       <div class="logo">TG</div>
-      <h2>Admin Login</h2>
-      <p class="muted" style="text-align:center;margin:0 0 1.4rem">Tatheer Graphic admin panel</p>
-      <label class="field">Email<input id="email" type="email" required autocomplete="username" /></label>
-      <label class="field">Password<input id="password" type="password" required autocomplete="current-password" /></label>
+      <h2>ایڈمن لاگ ان</h2>
+      <p class="muted" style="text-align:center;margin:0 0 1.4rem">ٹیتھیر گرافک ایڈمن پینل</p>
+      <label class="field">ای میل<input id="email" type="email" required autocomplete="username" /></label>
+      <label class="field">پاس ورڈ<input id="password" type="password" required autocomplete="current-password" /></label>
       <p id="login-error" class="err"></p>
-      <button class="btn btn-main" type="submit" style="width:100%">Login</button>
+      <button class="btn btn-main" type="submit" style="width:100%">لاگ ان</button>
     </form>
   </div>
 
   <div id="dash-view" hidden>
-    <div class="adm-top"><div class="wrap"><div><strong>Admin Panel</strong> <span class="muted" style="color:#cbd5e1" id="who"></span></div><div style="display:flex;gap:.6rem"><a class="btn btn-ghost btn-sm" href="#home">View website</a><button id="logout" class="btn btn-del btn-sm">Logout</button></div></div></div>
+    <div class="adm-top"><div class="wrap"><div><strong>ایڈمن پینل</strong> <span class="muted" style="color:#cbd5e1" id="who"></span></div><div style="display:flex;gap:.6rem"><a class="btn btn-ghost btn-sm" href="#home">ویب سائٹ دیکھیں</a><button id="logout" class="btn btn-del btn-sm">لاگ آؤٹ</button></div></div></div>
     <div class="adm-wrap">
       <div class="wrap">
         <div class="stats">
-          <div class="stat"><span>New orders</span><strong id="st-new">0</strong></div>
-          <div class="stat"><span>Total orders</span><strong id="st-orders">0</strong></div>
-          <div class="stat"><span>Services</span><strong id="st-svc">0</strong></div>
-          <div class="stat"><span>Portfolio items</span><strong id="st-pf">0</strong></div>
+          <div class="stat"><span>نئے آرڈرز</span><strong id="st-new">0</strong></div>
+          <div class="stat"><span>کل آرڈرز</span><strong id="st-orders">0</strong></div>
+          <div class="stat"><span>سروسز</span><strong id="st-svc">0</strong></div>
+          <div class="stat"><span>پورٹ فولیو آئٹمز</span><strong id="st-pf">0</strong></div>
         </div>
         <div class="tabs">
-          <button class="tab on" data-tab="orders">Orders</button>
-          <button class="tab" data-tab="services">Services</button>
-          <button class="tab" data-tab="portfolio">Portfolio</button>
-          <button class="tab" data-tab="messages">Messages</button>
-          <button class="tab" data-tab="banner">Banner (ads)</button>
-          <button class="tab" data-tab="jobs">Jobs</button>
-          <button class="tab" data-tab="schemes">Schemes</button>
-          <button class="tab" data-tab="settings">Shop settings</button>
+          <button class="tab on" data-tab="orders">آرڈرز</button>
+          <button class="tab" data-tab="services">سروسز</button>
+          <button class="tab" data-tab="portfolio">پورٹ فولیو</button>
+          <button class="tab" data-tab="messages">پیغامات</button>
+          <button class="tab" data-tab="banner">بینر (اشتہار)</button>
+          <button class="tab" data-tab="jobs">نوکریاں</button>
+          <button class="tab" data-tab="schemes">اسکیمیں</button>
+          <button class="tab" data-tab="settings">دکان کی سیٹنگز</button>
         </div>
 
-        <!-- Orders -->
+        <!-- آرڈرs -->
         <section data-panel="orders" class="adm-grid">
-          <div class="panel"><h2 class="form-h">All orders</h2><div id="ord-list" class="list"></div></div>
-          <div class="panel"><p class="muted" style="margin:0">Order par status badal sakte hain: New, In progress, Completed ya Cancelled. WhatsApp button se customer ko seedha message bhej sakte hain.</p></div>
+          <div class="panel"><h2 class="form-h">تمام آرڈرز</h2><div id="ord-list" class="list"></div></div>
+          <div class="panel"><p class="muted" style="margin:0">آرڈر پر اسٹیٹس بدل سکتے ہیں: نیا، جاری، مکمل یا منسوخ۔ واٹس ایپ بٹن سے گاہک کو براہِ راست پیغام بھیج سکتے ہیں۔</p></div>
         </section>
 
         <!-- Services -->
         <section data-panel="services" class="adm-grid" hidden>
           <form id="svc-form" class="panel">
-            <h2 class="form-h" id="svc-title">Add a service</h2>
+            <h2 class="form-h" id="svc-title">سروس شامل کریں</h2>
             <input type="hidden" id="svc-id" />
             <input type="hidden" id="svc-current" />
-            <label class="field">Service name *<input id="svc-name" required maxlength="120" /></label>
+            <label class="field">سروس کا نام *<input id="svc-name" required maxlength="120" /></label>
             <div class="row2">
-              <label class="field">Category<select id="svc-cat"><option>Government Jobs & Forms</option>
+              <label class="field">کیٹیگری<select id="svc-cat"><option>Government Jobs & Forms</option>
 <option>Admissions & Exams</option>
 <option>Office & Typing</option>
 <option>Graphic Design</option>
 <option>Web & App Design</option>
 <option>Other</option></select></label>
-              <label class="field">Price (text)<input id="svc-price" maxlength="60" placeholder="e.g. Rs. 1,500 onwards" /></label>
+              <label class="field">قیمت (متن)<input id="svc-price" maxlength="60" placeholder="e.g. Rs. 1,500 onwards" /></label>
             </div>
-            <label class="field">Description<textarea id="svc-desc" rows="4" maxlength="600"></textarea></label>
+            <label class="field">تفصیل<textarea id="svc-desc" rows="4" maxlength="600"></textarea></label>
             <div class="row2">
-              <label class="field">Sort order (small first)<input id="svc-order" type="number" value="10" /></label>
-              <label class="field">Show on website<select id="svc-active"><option value="true">Yes</option><option value="false">No (hidden)</option></select></label>
+              <label class="field">ترتیب (چھوٹا پہلے)<input id="svc-order" type="number" value="10" /></label>
+              <label class="field">ویب سائٹ پر دکھائیں<select id="svc-active"><option value="true">ہاں</option><option value="false">No (hidden)</option></select></label>
             </div>
-            <label class="field">Image (optional)<input id="svc-image" type="file" accept="image/*" /></label>
+            <label class="field">تصویر (اختیاری)<input id="svc-image" type="file" accept="image/*" /></label>
             <img id="svc-preview" alt="" hidden style="width:100%;height:150px;object-fit:cover;border-radius:12px;margin-bottom:1rem" />
-            <div style="display:flex;gap:.6rem"><button class="btn btn-main" id="svc-save" type="submit">Save service</button><button class="btn btn-ghost" id="svc-clear" type="button">Clear</button></div>
+            <div style="display:flex;gap:.6rem"><button class="btn btn-main" id="svc-save" type="submit">سروس محفوظ کریں</button><button class="btn btn-ghost" id="svc-clear" type="button">صاف کریں</button></div>
           </form>
-          <div class="panel"><h2 class="form-h">Services list</h2>
-          <button class="btn btn-ghost btn-sm" id="svc-import" type="button" style="margin-bottom:.8rem">Add all 41 listed services</button><div id="svc-list" class="list"></div></div>
+          <div class="panel"><h2 class="form-h">سروسز کی فہرست</h2>
+          <button class="btn btn-ghost btn-sm" id="svc-import" type="button" style="margin-bottom:.8rem">تمام 41 سروسز شامل کریں</button><div id="svc-list" class="list"></div></div>
         </section>
 
         <!-- Portfolio -->
         <section data-panel="portfolio" class="adm-grid" hidden>
           <form id="pf-form" class="panel">
-            <h2 class="form-h" id="pf-title">Add portfolio item</h2>
+            <h2 class="form-h" id="pf-title">پورٹ فولیو آئٹم شامل کریں</h2>
             <input type="hidden" id="pf-id" />
             <input type="hidden" id="pf-current" />
-            <label class="field">Title *<input id="pf-name" required maxlength="120" /></label>
-            <label class="field">Category<select id="pf-cat"><option>Logo</option><option>Social Media</option><option>Poster</option><option>Brochure</option><option>Visiting Card</option><option>Printing</option><option>Other</option></select></label>
-            <label class="field">Image *<input id="pf-image" type="file" accept="image/*" /></label>
+            <label class="field">عنوان *<input id="pf-name" required maxlength="120" /></label>
+            <label class="field">کیٹیگری<select id="pf-cat"><option>Logo</option><option>Social Media</option><option>Poster</option><option>Brochure</option><option>Visiting Card</option><option>پرنٹنگ</option><option>Other</option></select></label>
+            <label class="field">تصویر *<input id="pf-image" type="file" accept="image/*" /></label>
             <img id="pf-preview" alt="" hidden style="width:100%;height:170px;object-fit:cover;border-radius:12px;margin-bottom:1rem" />
-            <div style="display:flex;gap:.6rem"><button class="btn btn-main" id="pf-save" type="submit">Save item</button><button class="btn btn-ghost" id="pf-clear" type="button">Clear</button></div>
+            <div style="display:flex;gap:.6rem"><button class="btn btn-main" id="pf-save" type="submit">آئٹم محفوظ کریں</button><button class="btn btn-ghost" id="pf-clear" type="button">صاف کریں</button></div>
           </form>
-          <div class="panel"><h2 class="form-h">Portfolio items</h2><div id="pf-list" class="list"></div></div>
+          <div class="panel"><h2 class="form-h">پورٹ فولیو آئٹمز</h2><div id="pf-list" class="list"></div></div>
         </section>
 
         <!-- Messages -->
         <section data-panel="messages" class="adm-grid" hidden>
-          <div class="panel" style="grid-column:1/-1"><h2 class="form-h">Contact messages</h2><div id="msg-list" class="list"></div></div>
+          <div class="panel" style="grid-column:1/-1"><h2 class="form-h">رابطہ پیغامات</h2><div id="msg-list" class="list"></div></div>
         </section>
 
         <!-- Banner -->
         <section data-panel="banner" class="adm-grid" hidden>
           <form id="bn-form" class="panel">
-            <h2 class="form-h">Header banner (ads)</h2>
-            <label class="field">Show banner<select id="bn-active"><option value="true">Yes</option><option value="false">No</option></select></label>
-            <label class="field">Title *<input id="bn-title" maxlength="120" /></label>
-            <label class="field">Text<input id="bn-text" maxlength="200" /></label>
+            <h2 class="form-h">ہیڈر بینر (اشتہار)</h2>
+            <label class="field">بینر دکھائیں<select id="bn-active"><option value="true">ہاں</option><option value="false">نہیں</option></select></label>
+            <label class="field">عنوان *<input id="bn-title" maxlength="120" /></label>
+            <label class="field">متن<input id="bn-text" maxlength="200" /></label>
             <div class="row2">
-              <label class="field">Button text<input id="bn-btn" maxlength="40" placeholder="e.g. Apply now" /></label>
-              <label class="field">Button link<input id="bn-link" maxlength="200" placeholder="#jobs or https://..." /></label>
+              <label class="field">بٹن کا متن<input id="bn-btn" maxlength="40" placeholder="e.g. Apply now" /></label>
+              <label class="field">بٹن کا لنک<input id="bn-link" maxlength="200" placeholder="#jobs or https://..." /></label>
             </div>
-            <label class="field">Background image (optional)<input id="bn-image" type="file" accept="image/*" /></label>
+            <label class="field">پس منظر کی تصویر (اختیاری)<input id="bn-image" type="file" accept="image/*" /></label>
             <input type="hidden" id="bn-current" />
             <img id="bn-preview" alt="" hidden style="width:100%;height:120px;object-fit:cover;border-radius:12px;margin-bottom:1rem" />
-            <button class="btn btn-main" type="submit">Save banner</button>
+            <button class="btn btn-main" type="submit">بینر محفوظ کریں</button>
           </form>
           <div class="panel"><p class="muted" style="margin:0">Ye banner har page ke upar dikhega. Button ke link mein <b>#jobs</b>, <b>#schemes</b>, <b>#services</b> ya poora https:// link likh sakte hain.</p></div>
         </section>
@@ -551,76 +583,76 @@ html.js .rv:not(.in){opacity:0;translate:0 40px}
         <!-- Jobs -->
         <section data-panel="jobs" class="adm-grid" hidden>
           <form id="jb-form" class="panel">
-            <h2 class="form-h" id="jb-title-h">Add a job</h2>
+            <h2 class="form-h" id="jb-title-h">نوکری شامل کریں</h2>
             <input type="hidden" id="jb-id" />
             <input type="hidden" id="jb-current" />
-            <label class="field">Job title *<input id="jb-title" required maxlength="150" /></label>
-            <label class="field">Organization *<input id="jb-org" required maxlength="150" /></label>
+            <label class="field">نوکری کا عنوان *<input id="jb-title" required maxlength="150" /></label>
+            <label class="field">ادارہ *<input id="jb-org" required maxlength="150" /></label>
             <div class="row2">
-              <label class="field">Location<input id="jb-location" maxlength="100" /></label>
-              <label class="field">Total posts<input id="jb-vacancies" maxlength="30" /></label>
+              <label class="field">مقام<input id="jb-location" maxlength="100" /></label>
+              <label class="field">کل آسامیاں<input id="jb-vacancies" maxlength="30" /></label>
             </div>
             <div class="row2">
-              <label class="field">Qualification<input id="jb-qual" maxlength="120" /></label>
-              <label class="field">Age limit<input id="jb-age" maxlength="80" /></label>
+              <label class="field">تعلیمی قابلیت<input id="jb-qual" maxlength="120" /></label>
+              <label class="field">عمر کی حد<input id="jb-age" maxlength="80" /></label>
             </div>
             <div class="row2">
-              <label class="field">Last date *<input id="jb-last" type="date" required /></label>
-              <label class="field">Status<select id="jb-status"><option value="open">Open</option><option value="closed">Closed</option></select></label>
+              <label class="field">آخری تاریخ *<input id="jb-last" type="date" required /></label>
+              <label class="field">حیثیت<select id="jb-status"><option value="open">کھلی</option><option value="closed">بند</option></select></label>
             </div>
-            <label class="field">Online apply link<input id="jb-link" type="url" maxlength="300" placeholder="https://..." /></label>
-            <label class="field">Details<textarea id="jb-details" rows="5" maxlength="4000" placeholder="Eligibility, documents, fee, how to apply..."></textarea></label>
-            <label class="field">Advantages (one per line)<textarea id="jb-adv" rows="3" maxlength="1000"></textarea></label>
-            <label class="field">Image (optional)<input id="jb-image" type="file" accept="image/*" /></label>
+            <label class="field">آن لائن اپلائی لنک<input id="jb-link" type="url" maxlength="300" placeholder="https://..." /></label>
+            <label class="field">تفصیل<textarea id="jb-details" rows="5" maxlength="4000" placeholder="Eligibility, documents, fee, how to apply..."></textarea></label>
+            <label class="field">فوائد (ہر لائن میں ایک)<textarea id="jb-adv" rows="3" maxlength="1000"></textarea></label>
+            <label class="field">تصویر (اختیاری)<input id="jb-image" type="file" accept="image/*" /></label>
             <label class="field" style="display:flex;gap:.6rem;align-items:center"><input id="jb-published" type="checkbox" checked style="width:auto;margin:0" /> Publish on website</label>
-            <div style="display:flex;gap:.6rem"><button class="btn btn-main" id="jb-save" type="submit">Save job</button><button class="btn btn-ghost" id="jb-clear" type="button">Clear</button></div>
+            <div style="display:flex;gap:.6rem"><button class="btn btn-main" id="jb-save" type="submit">نوکری محفوظ کریں</button><button class="btn btn-ghost" id="jb-clear" type="button">صاف کریں</button></div>
           </form>
-          <div class="panel"><h2 class="form-h">All jobs</h2><div id="jb-list" class="list"></div></div>
+          <div class="panel"><h2 class="form-h">تمام نوکریاں</h2><div id="jb-list" class="list"></div></div>
         </section>
 
         <!-- Schemes -->
         <section data-panel="schemes" class="adm-grid" hidden>
           <form id="sch-form" class="panel">
-            <h2 class="form-h" id="sch-title-h">Add a scheme</h2>
+            <h2 class="form-h" id="sch-title-h">اسکیم شامل کریں</h2>
             <input type="hidden" id="sch-id" />
             <input type="hidden" id="sch-current" />
-            <label class="field">Scheme title *<input id="sch-name" required maxlength="150" /></label>
-            <label class="field">Government *<select id="sch-govt" required>
+            <label class="field">اسکیم کا عنوان *<input id="sch-name" required maxlength="150" /></label>
+            <label class="field">حکومت *<select id="sch-govt" required>
               <option value="cm-punjab">CM Punjab Schemes</option>
               <option value="federal">Federal Government</option>
               <option value="sindh">Sindh Government</option>
               <option value="kpk">KPK Government</option>
               <option value="balochistan">Balochistan Government</option>
             </select></label>
-            <label class="field">Short summary<textarea id="sch-summary" rows="2" maxlength="300"></textarea></label>
-            <label class="field">Full details (## heading, - bullet, **bold**, [text](link))<textarea id="sch-content" rows="10" maxlength="8000"></textarea></label>
-            <label class="field">Image (optional)<input id="sch-image" type="file" accept="image/*" /></label>
+            <label class="field">مختصر خلاصہ<textarea id="sch-summary" rows="2" maxlength="300"></textarea></label>
+            <label class="field">مکمل تفصیل (## سرخی، - بُلٹ، **بولڈ**، [متن](لنک))<textarea id="sch-content" rows="10" maxlength="8000"></textarea></label>
+            <label class="field">تصویر (اختیاری)<input id="sch-image" type="file" accept="image/*" /></label>
             <label class="field" style="display:flex;gap:.6rem;align-items:center"><input id="sch-published" type="checkbox" checked style="width:auto;margin:0" /> Publish on website</label>
-            <div style="display:flex;gap:.6rem"><button class="btn btn-main" id="sch-save" type="submit">Save scheme</button><button class="btn btn-ghost" id="sch-clear" type="button">Clear</button></div>
+            <div style="display:flex;gap:.6rem"><button class="btn btn-main" id="sch-save" type="submit">اسکیم محفوظ کریں</button><button class="btn btn-ghost" id="sch-clear" type="button">صاف کریں</button></div>
           </form>
-          <div class="panel"><h2 class="form-h">All schemes</h2><div id="sch-list" class="list"></div></div>
+          <div class="panel"><h2 class="form-h">تمام اسکیمیں</h2><div id="sch-list" class="list"></div></div>
         </section>
 
         <!-- Settings -->
         <section data-panel="settings" class="adm-grid" hidden>
           <form id="set-form" class="panel">
-            <h2 class="form-h">Shop settings</h2>
-            <p class="muted" style="margin-top:-.5rem">Ye tafseel poori website par dikhegi.</p>
-            <label class="field">Shop name<input id="s-shopName" maxlength="80" /></label>
-            <label class="field">Tagline<input id="s-tagline" maxlength="120" /></label>
-            <label class="field">Hero title<input id="s-heroTitle" maxlength="140" /></label>
-            <label class="field">Hero text<textarea id="s-heroText" rows="3" maxlength="300"></textarea></label>
+            <h2 class="form-h">دکان کی سیٹنگز</h2>
+            <p class="muted" style="margin-top:-.5rem">یہ تفصیل پوری ویب سائٹ پر دکھے گی۔</p>
+            <label class="field">دکان کا نام<input id="s-shopName" maxlength="80" /></label>
+            <label class="field">ٹیگ لائن<input id="s-tagline" maxlength="120" /></label>
+            <label class="field">ہیرو عنوان<input id="s-heroTitle" maxlength="140" /></label>
+            <label class="field">ہیرو متن<textarea id="s-heroText" rows="3" maxlength="300"></textarea></label>
             <div class="row2">
-              <label class="field">Phone<input id="s-phone" maxlength="30" /></label>
-              <label class="field">WhatsApp number (with 92)<input id="s-whatsapp" maxlength="20" placeholder="923001234567" /></label>
+              <label class="field">فون<input id="s-phone" maxlength="30" /></label>
+              <label class="field">واٹس ایپ نمبر (92 کے ساتھ)<input id="s-whatsapp" maxlength="20" placeholder="923001234567" /></label>
             </div>
-            <label class="field">Email<input id="s-email" maxlength="100" /></label>
-            <label class="field">Address<input id="s-address" maxlength="200" /></label>
-            <label class="field">Working hours<input id="s-hours" maxlength="120" /></label>
-            <label class="field">About text<textarea id="s-about" rows="4" maxlength="800"></textarea></label>
-            <button class="btn btn-main" type="submit">Save settings</button>
+            <label class="field">ای میل<input id="s-email" maxlength="100" /></label>
+            <label class="field">پتہ<input id="s-address" maxlength="200" /></label>
+            <label class="field">کام کے اوقات<input id="s-hours" maxlength="120" /></label>
+            <label class="field">تعارف<textarea id="s-about" rows="4" maxlength="800"></textarea></label>
+            <button class="btn btn-main" type="submit">سیٹنگز محفوظ کریں</button>
           </form>
-          <div class="panel"><p class="muted" style="margin:0">Phone, WhatsApp number aur address change karne se header, contact aur footer sab par tabdeeli aa jayegi.</p></div>
+          <div class="panel"><p class="muted" style="margin:0">فون، واٹس ایپ نمبر اور پتہ بدلنے سے ہیڈر، رابطہ اور فوٹر سب پر تبدیلی آ جائے گی۔</p></div>
         </section>
       </div>
     </div>
@@ -631,19 +663,19 @@ html.js .rv:not(.in){opacity:0;translate:0 40px}
 <footer class="footer">
   <div class="wrap foot-grid">
     <div>
-      <div class="brand" style="color:#fff"><span class="logo">TG</span><span><strong style="color:#fff" data-s="shopName">Tatheer Graphic & Computer</strong><small style="color:#94a3b8">Graphic design & online services</small></span></div>
-      <p style="margin-top:1rem" data-s="about">Graphic designing, printing and online services.</p>
+      <div class="brand" style="color:#fff"><span class="logo">TG</span><span><strong style="color:#fff" data-s="shopName">Tatheer Graphic & Computer</strong><small style="color:#94a3b8">گرافک ڈیزائن اور آن لائن سروسز</small></span></div>
+      <p style="margin-top:1rem" data-s="about">گرافک ڈیزائننگ، پرنٹنگ اور آن لائن سروسز۔</p>
     </div>
     <div>
-      <h4>Quick links</h4>
-      <ul><li><a href="#services">Services</a></li><li><a href="#portfolio">Portfolio</a></li><li><a href="#order">Order online</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul>
+      <h4>فوری لنکس</h4>
+      <ul><li><a href="#services">سروسز</a></li><li><a href="#portfolio">پورٹ فولیو</a></li><li><a href="#order">آن لائن آرڈر</a></li><li><a href="#about">ہمارے بارے میں</a></li><li><a href="#contact">رابطہ</a></li></ul>
     </div>
     <div>
-      <h4>Contact</h4>
-      <ul><li data-s="address">Shop address</li><li data-s="phone">0300-0000000</li><li data-s="email">info@example.com</li><li data-s="hours">Mon - Sat, 10:00 AM - 8:00 PM</li></ul>
+      <h4>رابطہ</h4>
+      <ul><li data-s="address">دکان کا پتہ</li><li data-s="phone">0300-0000000</li><li data-s="email">info@example.com</li><li data-s="hours">پیر تا ہفتہ، صبح 10 بجے تا شام 8 بجے</li></ul>
     </div>
   </div>
-  <div class="wrap copy"><span data-s="shopName">Tatheer Graphic & Computer</span><a href="#admin" style="color:#64748b">Admin</a></div>
+  <div class="wrap copy"><span data-s="shopName">Tatheer Graphic & Computer</span></div>
 </footer>
 
 <div id="lightbox" class="lightbox" hidden><button class="lb-x" id="lb-x" aria-label="Close"><svg class="ic" viewBox="0 0 24 24" style="width:20px;height:20px"><path d="M6 6l12 12M18 6L6 18"/></svg></button><img id="lb-img" alt="" /></div>
@@ -707,20 +739,20 @@ function waLink(number, text = "") {
   if (n.startsWith("0")) n = "92" + n.slice(1);
   return `https://wa.me/${n}${text ? `?text=${encodeURIComponent(text)}` : ""}`;
 }
-const WA_TEXT = "Assalam o Alaikum, I want to know more about your services.";
+const WA_TEXT = "السلام علیکم، میں آپ کی سروسز کے بارے میں مزید جاننا چاہتا ہوں۔";
 
 // ---------- settings (site-wide) ----------
 const DEFAULT_SETTINGS = {
   shopName: "Tatheer Graphic & Computer",
-  tagline: "Graphic design & online services",
-  heroTitle: "Design that sells, services that save your time",
-  heroText: "Logos, social media posts, printing, and online form services. Order in a few clicks and get your work done fast and professionally.",
+  tagline: "گرافک ڈیزائن اور آن لائن سروسز",
+  heroTitle: "ایسا ڈیزائن جو بکے، ایسی سروس جو وقت بچائے",
+  heroText: "لوگو، سوشل میڈیا پوسٹ، پرنٹنگ اور آن لائن فارم کی سروسز۔ چند کلکس میں آرڈر دیں اور اپنا کام تیزی اور پیشہ ورانہ انداز میں مکمل کروائیں۔",
   phone: "0300-0000000",
   whatsapp: "923000000000",
   email: "info@example.com",
-  address: "Your shop address here",
-  hours: "Mon - Sat, 10:00 AM - 8:00 PM",
-  about: "We are a graphic designing studio and computer service center."
+  address: "آپ کی دکان کا پتہ یہاں",
+  hours: "پیر تا ہفتہ، صبح 10 بجے تا شام 8 بجے",
+  about: "ہم ایک گرافک ڈیزائننگ اسٹوڈیو اور کمپیوٹر سروس سینٹر ہیں۔"
 };
 let settings = { ...DEFAULT_SETTINGS };
 
@@ -750,7 +782,7 @@ const DEFAULT_SERVICES = [
   "id": "d1",
   "title": "Government Jobs Online Apply",
   "category": "Government Jobs & Forms",
-  "price": "Contact for price",
+  "price": "قیمت کے لیے رابطہ کریں",
   "desc": "",
   "order": 1,
   "active": true
@@ -759,7 +791,7 @@ const DEFAULT_SERVICES = [
   "id": "d2",
   "title": "Private Jobs Online Apply",
   "category": "Government Jobs & Forms",
-  "price": "Contact for price",
+  "price": "قیمت کے لیے رابطہ کریں",
   "desc": "",
   "order": 2,
   "active": true
@@ -768,7 +800,7 @@ const DEFAULT_SERVICES = [
   "id": "d3",
   "title": "Police Jobs Online Apply",
   "category": "Government Jobs & Forms",
-  "price": "Contact for price",
+  "price": "قیمت کے لیے رابطہ کریں",
   "desc": "",
   "order": 3,
   "active": true
@@ -777,7 +809,7 @@ const DEFAULT_SERVICES = [
   "id": "d4",
   "title": "Army, Navy & Air Force Jobs Apply",
   "category": "Government Jobs & Forms",
-  "price": "Contact for price",
+  "price": "قیمت کے لیے رابطہ کریں",
   "desc": "",
   "order": 4,
   "active": true
@@ -786,7 +818,7 @@ const DEFAULT_SERVICES = [
   "id": "d5",
   "title": "NTS, PTS, FPSC & PPSC Jobs Apply",
   "category": "Government Jobs & Forms",
-  "price": "Contact for price",
+  "price": "قیمت کے لیے رابطہ کریں",
   "desc": "",
   "order": 5,
   "active": true
@@ -795,7 +827,7 @@ const DEFAULT_SERVICES = [
   "id": "d6",
   "title": "AIOU Online Admissions",
   "category": "Admissions & Exams",
-  "price": "Contact for price",
+  "price": "قیمت کے لیے رابطہ کریں",
   "desc": "",
   "order": 6,
   "active": true
@@ -804,7 +836,7 @@ const DEFAULT_SERVICES = [
   "id": "d7",
   "title": "Virtual University Admissions",
   "category": "Admissions & Exams",
-  "price": "Contact for price",
+  "price": "قیمت کے لیے رابطہ کریں",
   "desc": "",
   "order": 7,
   "active": true
@@ -813,7 +845,7 @@ const DEFAULT_SERVICES = [
   "id": "d8",
   "title": "All Universities Online Admissions",
   "category": "Admissions & Exams",
-  "price": "Contact for price",
+  "price": "قیمت کے لیے رابطہ کریں",
   "desc": "",
   "order": 8,
   "active": true
@@ -822,7 +854,7 @@ const DEFAULT_SERVICES = [
   "id": "d9",
   "title": "College & School Admissions",
   "category": "Admissions & Exams",
-  "price": "Contact for price",
+  "price": "قیمت کے لیے رابطہ کریں",
   "desc": "",
   "order": 9,
   "active": true
@@ -831,7 +863,7 @@ const DEFAULT_SERVICES = [
   "id": "d10",
   "title": "Scholarship Applications",
   "category": "Admissions & Exams",
-  "price": "Contact for price",
+  "price": "قیمت کے لیے رابطہ کریں",
   "desc": "",
   "order": 10,
   "active": true
@@ -840,7 +872,7 @@ const DEFAULT_SERVICES = [
   "id": "d11",
   "title": "Online Examination Forms",
   "category": "Admissions & Exams",
-  "price": "Contact for price",
+  "price": "قیمت کے لیے رابطہ کریں",
   "desc": "",
   "order": 11,
   "active": true
@@ -849,7 +881,7 @@ const DEFAULT_SERVICES = [
   "id": "d12",
   "title": "Online Registration",
   "category": "Admissions & Exams",
-  "price": "Contact for price",
+  "price": "قیمت کے لیے رابطہ کریں",
   "desc": "",
   "order": 12,
   "active": true
@@ -858,7 +890,7 @@ const DEFAULT_SERVICES = [
   "id": "d13",
   "title": "Roll Number Slip Download",
   "category": "Admissions & Exams",
-  "price": "Contact for price",
+  "price": "قیمت کے لیے رابطہ کریں",
   "desc": "",
   "order": 13,
   "active": true
@@ -867,7 +899,7 @@ const DEFAULT_SERVICES = [
   "id": "d14",
   "title": "Online Result Checking",
   "category": "Admissions & Exams",
-  "price": "Contact for price",
+  "price": "قیمت کے لیے رابطہ کریں",
   "desc": "",
   "order": 14,
   "active": true
@@ -876,7 +908,7 @@ const DEFAULT_SERVICES = [
   "id": "d15",
   "title": "Professional CV & Resume Designing",
   "category": "Office & Typing",
-  "price": "Contact for price",
+  "price": "قیمت کے لیے رابطہ کریں",
   "desc": "",
   "order": 15,
   "active": true
@@ -885,7 +917,7 @@ const DEFAULT_SERVICES = [
   "id": "d16",
   "title": "Urdu & English Typing",
   "category": "Office & Typing",
-  "price": "Contact for price",
+  "price": "قیمت کے لیے رابطہ کریں",
   "desc": "",
   "order": 16,
   "active": true
@@ -894,7 +926,7 @@ const DEFAULT_SERVICES = [
   "id": "d17",
   "title": "Application Writing",
   "category": "Office & Typing",
-  "price": "Contact for price",
+  "price": "قیمت کے لیے رابطہ کریں",
   "desc": "",
   "order": 17,
   "active": true
@@ -903,7 +935,7 @@ const DEFAULT_SERVICES = [
   "id": "d18",
   "title": "MS Word Services",
   "category": "Office & Typing",
-  "price": "Contact for price",
+  "price": "قیمت کے لیے رابطہ کریں",
   "desc": "",
   "order": 18,
   "active": true
@@ -912,7 +944,7 @@ const DEFAULT_SERVICES = [
   "id": "d19",
   "title": "MS Excel Services",
   "category": "Office & Typing",
-  "price": "Contact for price",
+  "price": "قیمت کے لیے رابطہ کریں",
   "desc": "",
   "order": 19,
   "active": true
@@ -921,7 +953,7 @@ const DEFAULT_SERVICES = [
   "id": "d20",
   "title": "Data Entry Services",
   "category": "Office & Typing",
-  "price": "Contact for price",
+  "price": "قیمت کے لیے رابطہ کریں",
   "desc": "",
   "order": 20,
   "active": true
@@ -930,7 +962,7 @@ const DEFAULT_SERVICES = [
   "id": "d21",
   "title": "PowerPoint Presentations",
   "category": "Office & Typing",
-  "price": "Contact for price",
+  "price": "قیمت کے لیے رابطہ کریں",
   "desc": "",
   "order": 21,
   "active": true
@@ -939,7 +971,7 @@ const DEFAULT_SERVICES = [
   "id": "d22",
   "title": "PDF to Word Conversion",
   "category": "Office & Typing",
-  "price": "Contact for price",
+  "price": "قیمت کے لیے رابطہ کریں",
   "desc": "",
   "order": 22,
   "active": true
@@ -948,7 +980,7 @@ const DEFAULT_SERVICES = [
   "id": "d23",
   "title": "Word to PDF Conversion",
   "category": "Office & Typing",
-  "price": "Contact for price",
+  "price": "قیمت کے لیے رابطہ کریں",
   "desc": "",
   "order": 23,
   "active": true
@@ -957,7 +989,7 @@ const DEFAULT_SERVICES = [
   "id": "d24",
   "title": "Document Formatting",
   "category": "Office & Typing",
-  "price": "Contact for price",
+  "price": "قیمت کے لیے رابطہ کریں",
   "desc": "",
   "order": 24,
   "active": true
@@ -966,7 +998,7 @@ const DEFAULT_SERVICES = [
   "id": "d25",
   "title": "Online Form Filling",
   "category": "Office & Typing",
-  "price": "Contact for price",
+  "price": "قیمت کے لیے رابطہ کریں",
   "desc": "",
   "order": 25,
   "active": true
@@ -975,7 +1007,7 @@ const DEFAULT_SERVICES = [
   "id": "d26",
   "title": "Logo Designing",
   "category": "Graphic Design",
-  "price": "Contact for price",
+  "price": "قیمت کے لیے رابطہ کریں",
   "desc": "",
   "order": 26,
   "active": true
@@ -984,7 +1016,7 @@ const DEFAULT_SERVICES = [
   "id": "d27",
   "title": "Panaflex Designing",
   "category": "Graphic Design",
-  "price": "Contact for price",
+  "price": "قیمت کے لیے رابطہ کریں",
   "desc": "",
   "order": 27,
   "active": true
@@ -993,7 +1025,7 @@ const DEFAULT_SERVICES = [
   "id": "d28",
   "title": "Business & Visiting Card Designing",
   "category": "Graphic Design",
-  "price": "Contact for price",
+  "price": "قیمت کے لیے رابطہ کریں",
   "desc": "",
   "order": 28,
   "active": true
@@ -1002,7 +1034,7 @@ const DEFAULT_SERVICES = [
   "id": "d29",
   "title": "Wedding Card Designing",
   "category": "Graphic Design",
-  "price": "Contact for price",
+  "price": "قیمت کے لیے رابطہ کریں",
   "desc": "",
   "order": 29,
   "active": true
@@ -1011,7 +1043,7 @@ const DEFAULT_SERVICES = [
   "id": "d30",
   "title": "Social Media Post Designing",
   "category": "Graphic Design",
-  "price": "Contact for price",
+  "price": "قیمت کے لیے رابطہ کریں",
   "desc": "",
   "order": 30,
   "active": true
@@ -1020,7 +1052,7 @@ const DEFAULT_SERVICES = [
   "id": "d31",
   "title": "YouTube Thumbnail Designing",
   "category": "Graphic Design",
-  "price": "Contact for price",
+  "price": "قیمت کے لیے رابطہ کریں",
   "desc": "",
   "order": 31,
   "active": true
@@ -1029,7 +1061,7 @@ const DEFAULT_SERVICES = [
   "id": "d32",
   "title": "Facebook Cover Designing",
   "category": "Graphic Design",
-  "price": "Contact for price",
+  "price": "قیمت کے لیے رابطہ کریں",
   "desc": "",
   "order": 32,
   "active": true
@@ -1038,7 +1070,7 @@ const DEFAULT_SERVICES = [
   "id": "d33",
   "title": "Poster & Banner Designing",
   "category": "Graphic Design",
-  "price": "Contact for price",
+  "price": "قیمت کے لیے رابطہ کریں",
   "desc": "",
   "order": 33,
   "active": true
@@ -1047,7 +1079,7 @@ const DEFAULT_SERVICES = [
   "id": "d34",
   "title": "Certificate Designing",
   "category": "Graphic Design",
-  "price": "Contact for price",
+  "price": "قیمت کے لیے رابطہ کریں",
   "desc": "",
   "order": 34,
   "active": true
@@ -1056,7 +1088,7 @@ const DEFAULT_SERVICES = [
   "id": "d35",
   "title": "Business Branding",
   "category": "Graphic Design",
-  "price": "Contact for price",
+  "price": "قیمت کے لیے رابطہ کریں",
   "desc": "",
   "order": 35,
   "active": true
@@ -1065,7 +1097,7 @@ const DEFAULT_SERVICES = [
   "id": "d36",
   "title": "Photo Editing",
   "category": "Graphic Design",
-  "price": "Contact for price",
+  "price": "قیمت کے لیے رابطہ کریں",
   "desc": "",
   "order": 36,
   "active": true
@@ -1074,7 +1106,7 @@ const DEFAULT_SERVICES = [
   "id": "d37",
   "title": "Background Removal",
   "category": "Graphic Design",
-  "price": "Contact for price",
+  "price": "قیمت کے لیے رابطہ کریں",
   "desc": "",
   "order": 37,
   "active": true
@@ -1083,7 +1115,7 @@ const DEFAULT_SERVICES = [
   "id": "d38",
   "title": "Website Designing",
   "category": "Web & App Design",
-  "price": "Contact for price",
+  "price": "قیمت کے لیے رابطہ کریں",
   "desc": "",
   "order": 38,
   "active": true
@@ -1092,7 +1124,7 @@ const DEFAULT_SERVICES = [
   "id": "d39",
   "title": "UI/UX Designing",
   "category": "Web & App Design",
-  "price": "Contact for price",
+  "price": "قیمت کے لیے رابطہ کریں",
   "desc": "",
   "order": 39,
   "active": true
@@ -1101,7 +1133,7 @@ const DEFAULT_SERVICES = [
   "id": "d40",
   "title": "Mobile App UI Designing",
   "category": "Web & App Design",
-  "price": "Contact for price",
+  "price": "قیمت کے لیے رابطہ کریں",
   "desc": "",
   "order": 40,
   "active": true
@@ -1110,7 +1142,7 @@ const DEFAULT_SERVICES = [
   "id": "d41",
   "title": "Other Online Digital Services",
   "category": "Other",
-  "price": "Contact for price",
+  "price": "قیمت کے لیے رابطہ کریں",
   "desc": "",
   "order": 41,
   "active": true
@@ -1153,7 +1185,7 @@ function serviceCard(s) {
       <span class="tag">${esc(s.category)}</span>
       <h3>${esc(s.title)}</h3>
       <p>${esc(s.desc || "")}</p>
-      <div class="foot"><span class="price">${esc(s.price || "")}</span><a class="btn btn-main btn-sm" href="#order?s=${esc(s.id)}">Order</a></div>
+      <div class="foot"><span class="price">${esc(s.price || "")}</span><a class="btn btn-main btn-sm" href="#order?s=${esc(s.id)}">آرڈر</a></div>
     </div>
   </article>`;
 }
@@ -1162,7 +1194,7 @@ function renderServices() {
   const cats = ["All", ...new Set(list.map((s) => s.category))];
   $("svc-chips").innerHTML = cats.map((c) => `<button class="chip ${c === svcFilter ? "on" : ""}" data-f="${esc(c)}">${esc(c)}</button>`).join("");
   const shown = list.filter((s) => svcFilter === "All" || s.category === svcFilter);
-  $("svc-grid").innerHTML = shown.length ? shown.map(serviceCard).join("") : `<p class="empty">No services yet.</p>`;
+  $("svc-grid").innerHTML = shown.length ? shown.map(serviceCard).join("") : `<p class="empty">ابھی کوئی سروس نہیں۔</p>`;
   $("home-services").innerHTML = list.slice(0, 6).map(serviceCard).join("");
 }
 function renderPortfolio() {
@@ -1174,8 +1206,8 @@ function renderPortfolio() {
       <div class="thumb" style="background-image:url('${esc(p.image)}')"></div>
       <div class="body"><span class="tag">${esc(p.category)}</span><h3>${esc(p.name)}</h3></div>
     </article>`;
-  $("pf-grid").innerHTML = shown.length ? shown.map(item).join("") : `<p class="empty">Portfolio items coming soon.</p>`;
-  $("home-portfolio").innerHTML = portfolio.slice(0, 6).map(item).join("") || `<p class="empty">Portfolio coming soon.</p>`;
+  $("pf-grid").innerHTML = shown.length ? shown.map(item).join("") : `<p class="empty">پورٹ فولیو جلد آئے گا۔</p>`;
+  $("home-portfolio").innerHTML = portfolio.slice(0, 6).map(item).join("") || `<p class="empty">پورٹ فولیو جلد آئے گا۔</p>`;
 }
 function renderAll() {
   renderServices();
@@ -1204,9 +1236,9 @@ document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeLb();
 function buildOrderOptions() {
   const sel = $("o-service");
   const cur = sel.value;
-  sel.innerHTML = `<option value="">Choose a service</option>` +
+  sel.innerHTML = `<option value="">سروس چنیں</option>` +
     liveServices().map((s) => `<option value="${esc(s.id)}">${esc(s.title)}</option>`).join("") +
-    `<option value="other">Other / not listed</option>`;
+    `<option value="other">دیگر / فہرست میں نہیں</option>`;
   if (cur) sel.value = cur;
 }
 function prepareOrder(serviceId) {
@@ -1220,14 +1252,14 @@ $("order-form").addEventListener("submit", async (e) => {
   const svc = liveServices().find((s) => s.id === sid);
   const btn = $("o-submit");
   btn.disabled = true;
-  btn.textContent = "Submitting…";
+  btn.textContent = "جمع ہو رہا ہے…";
   try {
     await addDoc(collection(db, "orders"), {
       name: $("o-name").value.trim(),
       phone: $("o-phone").value.trim(),
       email: $("o-email").value.trim(),
       serviceId: sid,
-      service: svc ? svc.title : "Other / not listed",
+      service: svc ? svc.title : "دیگر / فہرست میں نہیں",
       deadline: $("o-deadline").value || "",
       quantity: $("o-qty").value.trim(),
       details: $("o-details").value.trim(),
@@ -1239,10 +1271,10 @@ $("order-form").addEventListener("submit", async (e) => {
     $("order-form").reset();
     buildOrderOptions();
   } catch (err) {
-    $("o-err").textContent = "Order submit nahi ho saka: " + err.message;
+    $("o-err").textContent = "آرڈر جمع نہیں ہو سکا: " + err.message;
   } finally {
     btn.disabled = false;
-    btn.textContent = "Submit order";
+    btn.textContent = "آرڈر بھیجیں";
   }
 });
 
@@ -1251,10 +1283,10 @@ let lastSent = 0;
 $("contact-form").addEventListener("submit", async (e) => {
   e.preventDefault();
   if ($("c-hp").value) return;
-  if (Date.now() - lastSent < 30000) { $("c-status").textContent = "Please wait a few seconds before sending again."; return; }
+  if (Date.now() - lastSent < 30000) { $("c-status").textContent = "براہِ کرم چند سیکنڈ انتظار کریں۔"; return; }
   const btn = $("c-send");
   btn.disabled = true;
-  btn.textContent = "Sending…";
+  btn.textContent = "بھیجا جا رہا ہے…";
   try {
     await addDoc(collection(db, "messages"), {
       name: $("c-name").value.trim(), phone: $("c-phone").value.trim(), email: $("c-email").value.trim(),
@@ -1262,12 +1294,12 @@ $("contact-form").addEventListener("submit", async (e) => {
     });
     lastSent = Date.now();
     $("contact-form").reset();
-    $("c-status").textContent = "Thank you! Your message has been sent.";
+    $("c-status").textContent = "شکریہ! آپ کا پیغام بھیج دیا گیا ہے۔";
   } catch (err) {
-    $("c-status").textContent = "Message nahi bheja ja saka: " + err.message;
+    $("c-status").textContent = "پیغام نہیں بھیجا جا سکا: " + err.message;
   } finally {
     btn.disabled = false;
-    btn.textContent = "Send message";
+    btn.textContent = "پیغام بھیجیں";
   }
 });
 
@@ -1281,7 +1313,7 @@ function route() {
   $("links").classList.remove("open");
   if (page === "order") prepareOrder(new URLSearchParams(qs || "").get("s"));
   if (page === "admin") checkAdmin();
-  const titles = { home: "", services: "Services", portfolio: "Portfolio", jobs: "Jobs", schemes: "Government Schemes", order: "Order", about: "About", contact: "Contact", admin: "Admin" };
+  const titles = { home: "", services: "سروسز", portfolio: "پورٹ فولیو", jobs: "نوکریاں", schemes: "سرکاری اسکیمیں", order: "آرڈر", about: "ہمارے بارے میں", contact: "رابطہ", admin: "Admin" };
   document.title = titles[page] ? `${titles[page]} | ${settings.shopName}` : settings.shopName;
   window.scrollTo(0, 0);
   setTimeout(revealNow, 50);
@@ -1302,7 +1334,7 @@ new MutationObserver(() => revealNow()).observe(document.body, { childList: true
 let adminTab = "orders";
 let orders = [], messages = [], adminServices = [], adminPortfolio = [];
 const STATUS = ["new", "progress", "done", "cancel"];
-const STATUS_LABEL = { new: "New", progress: "In progress", done: "Completed", cancel: "Cancelled" };
+const STATUS_LABEL = { new: "نیا", progress: "جاری", done: "مکمل", cancel: "منسوخ" };
 
 async function isAdmin(uid) {
   try { return (await getDoc(doc(db, "admins", uid))).exists(); } catch { return false; }
@@ -1313,8 +1345,8 @@ function checkAdmin() {
 onAuthStateChanged(auth, async (user) => {
   if (!user) { $("login-view").hidden = false; $("dash-view").hidden = true; return; }
   if (!(await isAdmin(user.uid))) {
-    await signOut(auth);
-    $("login-error").textContent = "Ye account admin nahi hai.";
+    if (!isGoogle(user)) await signOut(auth);
+    $("login-error").textContent = "یہ اکاؤنٹ ایڈمن نہیں ہے۔";
     $("login-view").hidden = false; $("dash-view").hidden = true;
     return;
   }
@@ -1327,7 +1359,7 @@ $("login-form").addEventListener("submit", async (e) => {
   e.preventDefault();
   $("login-error").textContent = "";
   try { await signInWithEmailAndPassword(auth, $("email").value.trim(), $("password").value); }
-  catch { $("login-error").textContent = "Login nahi hua. Email ya password check karein."; }
+  catch { $("login-error").textContent = "لاگ ان نہیں ہوا۔ ای میل یا پاس ورڈ چیک کریں۔"; }
 });
 $("logout").addEventListener("click", () => signOut(auth));
 
@@ -1369,13 +1401,13 @@ function renderOrders() {
   $("ord-list").innerHTML = orders.length ? orders.map((o) => `
     <div class="item" data-id="${esc(o.id)}">
       <div class="top"><div><strong>${esc(o.name)}</strong><br/><small>${esc(o.phone)}${o.email ? " · " + esc(o.email) : ""}</small></div>
-        <span class="badge ${o.status === "new" ? "new" : o.status === "progress" ? "prog" : o.status === "done" ? "done" : "can"}">${STATUS_LABEL[o.status] || "New"}</span></div>
+        <span class="badge ${o.status === "new" ? "new" : o.status === "progress" ? "prog" : o.status === "done" ? "done" : "can"}">${STATUS_LABEL[o.status] || "نیا"}</span></div>
       <small>${esc(o.service)} · ${fmt(o.createdAt)}${o.deadline ? " · Deadline: " + esc(o.deadline) : ""}${o.quantity ? " · Qty: " + esc(o.quantity) : ""}</small>
       <p>${esc(o.details)}</p>
       <div class="acts">
         <select class="status" data-status="${esc(o.id)}">${STATUS.map((s) => `<option value="${s}" ${o.status === s ? "selected" : ""}>${STATUS_LABEL[s]}</option>`).join("")}</select>
-        <a class="btn btn-wa btn-sm" target="_blank" rel="noopener" href="${waLink(o.phone, `Assalam o Alaikum ${o.name}, regarding your order for ${o.service}.`)}">WhatsApp</a>
-        <button class="btn btn-del btn-sm" data-del="${esc(o.id)}" data-kind="orders">Delete</button>
+        <a class="btn btn-wa btn-sm" target="_blank" rel="noopener" href="${waLink(o.phone, `Assalam o Alaikum ${o.name}, regarding your order for ${o.service}.`)}">واٹس ایپ</a>
+        <button class="btn btn-del btn-sm" data-del="${esc(o.id)}" data-kind="orders">حذف کریں</button>
       </div>
     </div>`).join("") : `<p class="empty">No orders yet.</p>`;
 }
@@ -1384,7 +1416,7 @@ $("ord-list").addEventListener("change", async (e) => {
   if (!sel) return;
   try {
     await updateDoc(doc(db, "orders", sel.dataset.status), { status: sel.value });
-    toast("Status update ho gaya");
+    toast("اسٹیٹس اپڈیٹ ہو گیا");
     loadAdmin();
   } catch (err) { toast(err.message, "err"); }
 });
@@ -1392,36 +1424,36 @@ $("ord-list").addEventListener("change", async (e) => {
 function renderSvcAdmin() {
   $("svc-list").innerHTML = adminServices.length ? adminServices.map((s) => `
     <div class="item"><div class="top"><div><strong>${esc(s.title)}</strong><br/><small>${esc(s.category)} · ${esc(s.price || "")}</small></div>
-      <span class="badge ${s.active === false ? "off" : "on"}">${s.active === false ? "Hidden" : "Live"}</span></div>
-      <div class="acts"><button class="btn btn-ghost btn-sm" data-edit="${esc(s.id)}" data-kind="services">Edit</button>
-      <button class="btn btn-del btn-sm" data-del="${esc(s.id)}" data-kind="services">Delete</button></div></div>`).join("")
-    : `<p class="empty">Abhi koi service nahi. Website par default services dikhengi.</p>`;
+      <span class="badge ${s.active === false ? "off" : "on"}">${s.active === false ? "چھپا ہوا" : "لائیو"}</span></div>
+      <div class="acts"><button class="btn btn-ghost btn-sm" data-edit="${esc(s.id)}" data-kind="services">تبدیل کریں</button>
+      <button class="btn btn-del btn-sm" data-del="${esc(s.id)}" data-kind="services">حذف کریں</button></div></div>`).join("")
+    : `<p class="empty">ابھی کوئی سروس نہیں۔ ویب سائٹ پر ڈیفالٹ سروسز دکھیں گی۔</p>`;
 }
 function renderPfAdmin() {
   $("pf-list").innerHTML = adminPortfolio.length ? adminPortfolio.map((p) => `
     <div class="item"><div class="top"><div><strong>${esc(p.name)}</strong><br/><small>${esc(p.category)}</small></div></div>
       <img src="${esc(p.image)}" alt="" style="width:100%;height:110px;object-fit:cover;border-radius:10px" />
-      <div class="acts"><button class="btn btn-ghost btn-sm" data-edit="${esc(p.id)}" data-kind="portfolio">Edit</button>
-      <button class="btn btn-del btn-sm" data-del="${esc(p.id)}" data-kind="portfolio">Delete</button></div></div>`).join("")
-    : `<p class="empty">Abhi koi item nahi.</p>`;
+      <div class="acts"><button class="btn btn-ghost btn-sm" data-edit="${esc(p.id)}" data-kind="portfolio">تبدیل کریں</button>
+      <button class="btn btn-del btn-sm" data-del="${esc(p.id)}" data-kind="portfolio">حذف کریں</button></div></div>`).join("")
+    : `<p class="empty">ابھی کوئی آئٹم نہیں۔</p>`;
 }
 function renderMsgs() {
   $("msg-list").innerHTML = messages.length ? messages.map((m) => `
     <div class="item"><div class="top"><div><strong>${esc(m.name)}</strong> · ${esc(m.phone || "")}${m.email ? " · " + esc(m.email) : ""}<br/><small>${fmt(m.createdAt)}</small></div></div>
       <p>${esc(m.message)}</p>
-      <div class="acts"><a class="btn btn-wa btn-sm" target="_blank" rel="noopener" href="${waLink(m.phone, "Assalam o Alaikum, regarding your message.")}">WhatsApp</a>
-      <button class="btn btn-del btn-sm" data-del="${esc(m.id)}" data-kind="messages">Delete</button></div></div>`).join("")
-    : `<p class="empty">No messages yet.</p>`;
+      <div class="acts"><a class="btn btn-wa btn-sm" target="_blank" rel="noopener" href="${waLink(m.phone, "Assalam o Alaikum, regarding your message.")}">واٹس ایپ</a>
+      <button class="btn btn-del btn-sm" data-del="${esc(m.id)}" data-kind="messages">حذف کریں</button></div></div>`).join("")
+    : `<p class="empty">ابھی کوئی پیغام نہیں۔</p>`;
 }
 
 // delete / edit (delegated)
 document.addEventListener("click", async (e) => {
   const del = e.target.closest("[data-del]");
   if (del) {
-    if (!confirm("Delete karna hai?")) return;
+    if (!confirm("حذف کرنا ہے؟")) return;
     try {
       await deleteDoc(doc(db, del.dataset.kind, del.dataset.del));
-      toast("Delete ho gaya");
+      toast("حذف ہو گیا");
       loadAdmin();
     } catch (err) { toast(err.message, "err"); }
     return;
@@ -1443,19 +1475,19 @@ function fillSvc(s) {
   $("svc-price").value = s.price || ""; $("svc-desc").value = s.desc || "";
   $("svc-order").value = s.order ?? 10; $("svc-active").value = s.active === false ? "false" : "true";
   $("svc-image").value = ""; $("svc-preview").src = s.image || ""; $("svc-preview").hidden = !s.image;
-  $("svc-title").textContent = "Edit service";
+  $("svc-title").textContent = "سروس میں تبدیلی";
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 function clearSvc() {
   $("svc-form").reset(); $("svc-id").value = ""; $("svc-current").value = "";
-  $("svc-preview").hidden = true; $("svc-title").textContent = "Add a service"; $("svc-order").value = 10;
+  $("svc-preview").hidden = true; $("svc-title").textContent = "سروس شامل کریں"; $("svc-order").value = 10;
 }
 $("svc-clear").addEventListener("click", clearSvc);
 $("svc-image").addEventListener("change", (e) => { const f = e.target.files[0]; if (f) { $("svc-preview").src = URL.createObjectURL(f); $("svc-preview").hidden = false; } });
 $("svc-form").addEventListener("submit", async (e) => {
   e.preventDefault();
   const btn = $("svc-save"); const id = $("svc-id").value;
-  btn.disabled = true; btn.textContent = "Saving…";
+  btn.disabled = true; btn.textContent = "محفوظ ہو رہا ہے…";
   try {
     const f = $("svc-image").files[0];
     const payload = {
@@ -1466,10 +1498,10 @@ $("svc-form").addEventListener("submit", async (e) => {
     };
     if (id) await updateDoc(doc(db, "services", id), payload);
     else { payload.createdAt = serverTimestamp(); await addDoc(collection(db, "services"), payload); }
-    toast(id ? "Service update ho gaya" : "Service save ho gaya");
+    toast(id ? "سروس اپڈیٹ ہو گئی" : "سروس محفوظ ہو گئی");
     clearSvc(); loadAdmin();
-  } catch (err) { toast(err.message || "Kuch ghalat ho gaya", "err"); }
-  finally { btn.disabled = false; btn.textContent = "Save service"; }
+  } catch (err) { toast(err.message || "کچھ غلط ہو گیا", "err"); }
+  finally { btn.disabled = false; btn.textContent = "سروس محفوظ کریں"; }
 });
 
 // portfolio form
@@ -1477,12 +1509,12 @@ function fillPf(p) {
   $("pf-id").value = p.id; $("pf-current").value = p.image || "";
   $("pf-name").value = p.name || ""; $("pf-cat").value = p.category || "Other";
   $("pf-image").value = ""; $("pf-preview").src = p.image || ""; $("pf-preview").hidden = !p.image;
-  $("pf-title").textContent = "Edit portfolio item";
+  $("pf-title").textContent = "آئٹم میں تبدیلی";
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 function clearPf() {
   $("pf-form").reset(); $("pf-id").value = ""; $("pf-current").value = "";
-  $("pf-preview").hidden = true; $("pf-title").textContent = "Add portfolio item";
+  $("pf-preview").hidden = true; $("pf-title").textContent = "پورٹ فولیو آئٹم شامل کریں";
 }
 $("pf-clear").addEventListener("click", clearPf);
 $("pf-image").addEventListener("change", (e) => { const f = e.target.files[0]; if (f) { $("pf-preview").src = URL.createObjectURL(f); $("pf-preview").hidden = false; } });
@@ -1490,8 +1522,8 @@ $("pf-form").addEventListener("submit", async (e) => {
   e.preventDefault();
   const btn = $("pf-save"); const id = $("pf-id").value;
   const f = $("pf-image").files[0];
-  if (!id && !f) { toast("Image choose karein", "err"); return; }
-  btn.disabled = true; btn.textContent = "Saving…";
+  if (!id && !f) { toast("تصویر منتخب کریں", "err"); return; }
+  btn.disabled = true; btn.textContent = "محفوظ ہو رہا ہے…";
   try {
     const payload = {
       name: $("pf-name").value.trim(), category: $("pf-cat").value,
@@ -1499,10 +1531,10 @@ $("pf-form").addEventListener("submit", async (e) => {
     };
     if (id) await updateDoc(doc(db, "portfolio", id), payload);
     else { payload.createdAt = serverTimestamp(); await addDoc(collection(db, "portfolio"), payload); }
-    toast(id ? "Item update ho gaya" : "Item save ho gaya");
+    toast(id ? "آئٹم اپڈیٹ ہو گیا" : "آئٹم محفوظ ہو گیا");
     clearPf(); loadAdmin();
-  } catch (err) { toast(err.message || "Kuch ghalat ho gaya", "err"); }
-  finally { btn.disabled = false; btn.textContent = "Save item"; }
+  } catch (err) { toast(err.message || "کچھ غلط ہو گیا", "err"); }
+  finally { btn.disabled = false; btn.textContent = "آئٹم محفوظ کریں"; }
 });
 
 // settings form
@@ -1521,7 +1553,7 @@ $("set-form").addEventListener("submit", async (e) => {
     await setDoc(doc(db, "settings", "shop"), data, { merge: true });
     settings = { ...DEFAULT_SETTINGS, ...data };
     applySettings();
-    toast("Settings save ho gayi");
+    toast("سیٹنگز محفوظ ہو گئیں");
   } catch (err) { toast(err.message, "err"); }
 });
 
@@ -1573,8 +1605,8 @@ $("bn-form").addEventListener("submit", async (e) => {
     settings.banner = data;
     renderPromo();
     fillBannerForm();
-    toast("Banner save ho gaya");
-  } catch (err) { toast(err.message || "Kuch ghalat ho gaya", "err"); }
+    toast("بینر محفوظ ہو گیا");
+  } catch (err) { toast(err.message || "کچھ غلط ہو گیا", "err"); }
 });
 
 // =====================================================
@@ -1643,19 +1675,19 @@ function renderJobsPage() {
     <article class="job-card rv">
       ${j.image ? `<div class="job-img" style="background-image:url('${esc(j.image)}')"></div>` : ""}
       <div class="job-body">
-        <div class="job-top"><span class="tag">${esc(j.org)}</span><span class="badge ${closed ? "can" : "new"}">${closed ? "Closed" : "Open"}</span></div>
+        <div class="job-top"><span class="tag">${esc(j.org)}</span><span class="badge ${closed ? "can" : "new"}">${closed ? "بند" : "کھلی"}</span></div>
         <h3>${esc(j.title)}</h3>
         <div class="job-facts">
-          <div><small>Total posts</small><strong>${esc(j.vacancies || "—")}</strong></div>
-          <div><small>Location</small><strong>${esc(j.location || "—")}</strong></div>
-          <div><small>Qualification</small><strong>${esc(j.qualification || "—")}</strong></div>
-          <div><small>Last date</small><strong>${fmtDay(j.lastDate)}</strong></div>
+          <div><small>کل آسامیاں</small><strong>${esc(j.vacancies || "—")}</strong></div>
+          <div><small>مقام</small><strong>${esc(j.location || "—")}</strong></div>
+          <div><small>تعلیمی قابلیت</small><strong>${esc(j.qualification || "—")}</strong></div>
+          <div><small>آخری تاریخ</small><strong>${fmtDay(j.lastDate)}</strong></div>
         </div>
-        <details><summary>Details & advantages</summary><div class="rich">${renderRich(j.details)}${adviceHtml(j.advantages)}</div></details>
-        ${j.link && /^https?:\/\//.test(j.link) && !closed ? `<a class="btn btn-main" target="_blank" rel="noopener" href="${esc(j.link)}">Apply online</a>` : ""}
+        <details><summary>تفصیل اور فوائد</summary><div class="rich">${renderRich(j.details)}${adviceHtml(j.advantages)}</div></details>
+        ${j.link && /^https?:\/\//.test(j.link) && !closed ? `<a class="btn btn-main" target="_blank" rel="noopener" href="${esc(j.link)}">آن لائن اپلائی کریں</a>` : ""}
       </div>
     </article>`;
-  }).join("") : `<p class="empty">No jobs posted yet.</p>`;
+  }).join("") : `<p class="empty">ابھی کوئی نوکری نہیں۔</p>`;
 }
 function renderSchemesPage() {
   $("schemes-list").innerHTML = GOVTS.map((g) => {
@@ -1670,9 +1702,9 @@ function renderSchemesPage() {
             <span class="tag">${esc(g.name)}</span>
             <h3>${esc(p.title)}</h3>
             <p>${esc(p.summary || "")}</p>
-            <details><summary>Read full details</summary><div class="rich">${renderRich(p.content)}</div></details>
+            <details><summary>مکمل تفصیل پڑھیں</summary><div class="rich">${renderRich(p.content)}</div></details>
           </div>
-        </article>`).join("")}</div>` : `<p class="muted">No schemes added yet.</p>`}
+        </article>`).join("")}</div>` : `<p class="muted">ابھی کوئی اسکیم نہیں۔</p>`}
     </div>`;
   }).join("");
 }
@@ -1697,12 +1729,12 @@ async function loadAdminExtras() {
 function renderAdminJobs() {
   $("jb-list").innerHTML = adminJobs.length ? adminJobs.map((j) => `
     <div class="item"><div class="top"><div><strong>${esc(j.title)}</strong><br/><small>${esc(j.org)} · Last date: ${fmtDay(j.lastDate)}</small></div>
-      <span class="badge ${j.published ? "on" : "off"}">${j.published ? "Live" : "Draft"}</span></div>
-      <small>${jobClosed(j) ? "Closed" : "Open"}</small>
-      <div class="acts"><button class="btn btn-ghost btn-sm" data-jedit="${esc(j.id)}">Edit</button>
-      <button class="btn btn-ghost btn-sm" data-jtoggle="${esc(j.id)}">${j.published ? "Unpublish" : "Publish"}</button>
-      <button class="btn btn-del btn-sm" data-jdel="${esc(j.id)}">Delete</button></div></div>`).join("")
-    : `<p class="empty">Abhi koi job nahi.</p>`;
+      <span class="badge ${j.published ? "on" : "off"}">${j.published ? "لائیو" : "ڈرافٹ"}</span></div>
+      <small>${jobClosed(j) ? "بند" : "کھلی"}</small>
+      <div class="acts"><button class="btn btn-ghost btn-sm" data-jedit="${esc(j.id)}">تبدیل کریں</button>
+      <button class="btn btn-ghost btn-sm" data-jtoggle="${esc(j.id)}">${j.published ? "شائع ختم کریں" : "شائع کریں"}</button>
+      <button class="btn btn-del btn-sm" data-jdel="${esc(j.id)}">حذف کریں</button></div></div>`).join("")
+    : `<p class="empty">ابھی کوئی نوکری نہیں۔</p>`;
 }
 function fillJob(j) {
   $("jb-id").value = j.id; $("jb-current").value = j.image || "";
@@ -1710,18 +1742,18 @@ function fillJob(j) {
   $("jb-vacancies").value = j.vacancies || ""; $("jb-qual").value = j.qualification || ""; $("jb-age").value = j.age || "";
   $("jb-last").value = j.lastDate || ""; $("jb-status").value = j.status || "open"; $("jb-link").value = j.link || "";
   $("jb-details").value = j.details || ""; $("jb-adv").value = j.advantages || ""; $("jb-published").checked = !!j.published;
-  $("jb-image").value = ""; $("jb-title-h").textContent = "Edit job";
+  $("jb-image").value = ""; $("jb-title-h").textContent = "نوکری میں تبدیلی";
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 function clearJob() {
   $("jb-form").reset(); $("jb-id").value = ""; $("jb-current").value = "";
-  $("jb-title-h").textContent = "Add a job"; $("jb-published").checked = true;
+  $("jb-title-h").textContent = "نوکری شامل کریں"; $("jb-published").checked = true;
 }
 $("jb-clear").addEventListener("click", clearJob);
 $("jb-form").addEventListener("submit", async (e) => {
   e.preventDefault();
   const id = $("jb-id").value; const btn = $("jb-save");
-  btn.disabled = true; btn.textContent = "Saving…";
+  btn.disabled = true; btn.textContent = "محفوظ ہو رہا ہے…";
   try {
     const f = $("jb-image").files[0];
     const payload = {
@@ -1733,9 +1765,9 @@ $("jb-form").addEventListener("submit", async (e) => {
     };
     if (id) await updateDoc(doc(db, "jobs", id), payload);
     else { payload.createdAt = serverTimestamp(); await addDoc(collection(db, "jobs"), payload); }
-    toast("Job save ho gayi"); clearJob(); loadAdminExtras(); loadPublicContent();
-  } catch (err) { toast(err.message || "Kuch ghalat ho gaya", "err"); }
-  finally { btn.disabled = false; btn.textContent = "Save job"; }
+    toast("نوکری محفوظ ہو گئی"); clearJob(); loadAdminExtras(); loadPublicContent();
+  } catch (err) { toast(err.message || "کچھ غلط ہو گیا", "err"); }
+  finally { btn.disabled = false; btn.textContent = "نوکری محفوظ کریں"; }
 });
 
 // =====================================================
@@ -1746,30 +1778,30 @@ function renderAdminSchemes() {
     const g = GOVTS.find((x) => x.slug === p.govt);
     return `
     <div class="item"><div class="top"><div><strong>${esc(p.title)}</strong><br/><small>${esc(g ? g.name : p.govt)} · ${fmt(p.createdAt)}</small></div>
-      <span class="badge ${p.published ? "on" : "off"}">${p.published ? "Live" : "Draft"}</span></div>
-      <div class="acts"><button class="btn btn-ghost btn-sm" data-sedit="${esc(p.id)}">Edit</button>
-      <button class="btn btn-ghost btn-sm" data-stoggle="${esc(p.id)}">${p.published ? "Unpublish" : "Publish"}</button>
-      <button class="btn btn-del btn-sm" data-sdel="${esc(p.id)}">Delete</button></div></div>`;
-  }).join("") : `<p class="empty">Abhi koi scheme nahi.</p>`;
+      <span class="badge ${p.published ? "on" : "off"}">${p.published ? "لائیو" : "ڈرافٹ"}</span></div>
+      <div class="acts"><button class="btn btn-ghost btn-sm" data-sedit="${esc(p.id)}">تبدیل کریں</button>
+      <button class="btn btn-ghost btn-sm" data-stoggle="${esc(p.id)}">${p.published ? "شائع ختم کریں" : "شائع کریں"}</button>
+      <button class="btn btn-del btn-sm" data-sdel="${esc(p.id)}">حذف کریں</button></div></div>`;
+  }).join("") : `<p class="empty">ابھی کوئی اسکیم نہیں۔</p>`;
 }
 function fillScheme(p) {
   $("sch-id").value = p.id; $("sch-current").value = p.image_data || "";
   $("sch-name").value = p.title || ""; $("sch-govt").value = p.govt || "cm-punjab";
   $("sch-summary").value = p.summary || ""; $("sch-content").value = p.content || "";
   $("sch-published").checked = !!p.published; $("sch-image").value = "";
-  $("sch-title-h").textContent = "Edit scheme";
+  $("sch-title-h").textContent = "اسکیم میں تبدیلی";
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 function clearScheme() {
   $("sch-form").reset(); $("sch-id").value = ""; $("sch-current").value = "";
-  $("sch-title-h").textContent = "Add a scheme"; $("sch-published").checked = true;
+  $("sch-title-h").textContent = "اسکیم شامل کریں"; $("sch-published").checked = true;
 }
 $("sch-clear").addEventListener("click", clearScheme);
 $("sch-form").addEventListener("submit", async (e) => {
   e.preventDefault();
   const id = $("sch-id").value; const btn = $("sch-save");
   const govt = $("sch-govt").value;
-  btn.disabled = true; btn.textContent = "Saving…";
+  btn.disabled = true; btn.textContent = "محفوظ ہو رہا ہے…";
   try {
     const f = $("sch-image").files[0];
     const payload = {
@@ -1780,9 +1812,9 @@ $("sch-form").addEventListener("submit", async (e) => {
     };
     if (id) await updateDoc(doc(db, "posts", id), payload);
     else { payload.createdAt = serverTimestamp(); await addDoc(collection(db, "posts"), payload); }
-    toast("Scheme save ho gayi"); clearScheme(); loadAdminExtras(); loadPublicContent();
-  } catch (err) { toast(err.message || "Kuch ghalat ho gaya", "err"); }
-  finally { btn.disabled = false; btn.textContent = "Save scheme"; }
+    toast("اسکیم محفوظ ہو گئی"); clearScheme(); loadAdminExtras(); loadPublicContent();
+  } catch (err) { toast(err.message || "کچھ غلط ہو گیا", "err"); }
+  finally { btn.disabled = false; btn.textContent = "اسکیم محفوظ کریں"; }
 });
 
 // delegated: jobs & schemes actions
@@ -1790,16 +1822,16 @@ document.addEventListener("click", async (e) => {
   const t2 = (sel) => e.target.closest(sel);
   let b;
   if ((b = t2("[data-jedit]"))) { const j = adminJobs.find((x) => x.id === b.dataset.jedit); if (j) fillJob(j); return; }
-  if ((b = t2("[data-jtoggle]"))) { const j = adminJobs.find((x) => x.id === b.dataset.jtoggle); if (j) { await updateDoc(doc(db, "jobs", j.id), { published: !j.published }); toast("Updated"); loadAdminExtras(); loadPublicContent(); } return; }
-  if ((b = t2("[data-jdel]"))) { if (!confirm("Ye job delete karni hai?")) return; await deleteDoc(doc(db, "jobs", b.dataset.jdel)); toast("Job delete ho gayi"); loadAdminExtras(); loadPublicContent(); return; }
+  if ((b = t2("[data-jtoggle]"))) { const j = adminJobs.find((x) => x.id === b.dataset.jtoggle); if (j) { await updateDoc(doc(db, "jobs", j.id), { published: !j.published }); toast("اپ ڈیٹ ہو گیا"); loadAdminExtras(); loadPublicContent(); } return; }
+  if ((b = t2("[data-jdel]"))) { if (!confirm("یہ نوکری حذف کرنی ہے؟")) return; await deleteDoc(doc(db, "jobs", b.dataset.jdel)); toast("نوکری حذف ہو گئی"); loadAdminExtras(); loadPublicContent(); return; }
   if ((b = t2("[data-sedit]"))) { const p = adminSchemes.find((x) => x.id === b.dataset.sedit); if (p) fillScheme(p); return; }
-  if ((b = t2("[data-stoggle]"))) { const p = adminSchemes.find((x) => x.id === b.dataset.stoggle); if (p) { await updateDoc(doc(db, "posts", p.id), { published: !p.published }); toast("Updated"); loadAdminExtras(); loadPublicContent(); } return; }
-  if ((b = t2("[data-sdel]"))) { if (!confirm("Ye scheme delete karni hai?")) return; await deleteDoc(doc(db, "posts", b.dataset.sdel)); toast("Scheme delete ho gayi"); loadAdminExtras(); loadPublicContent(); return; }
+  if ((b = t2("[data-stoggle]"))) { const p = adminSchemes.find((x) => x.id === b.dataset.stoggle); if (p) { await updateDoc(doc(db, "posts", p.id), { published: !p.published }); toast("اپ ڈیٹ ہو گیا"); loadAdminExtras(); loadPublicContent(); } return; }
+  if ((b = t2("[data-sdel]"))) { if (!confirm("یہ اسکیم حذف کرنی ہے؟")) return; await deleteDoc(doc(db, "posts", b.dataset.sdel)); toast("اسکیم حذف ہو گئی"); loadAdminExtras(); loadPublicContent(); return; }
 });
 
 // import the 41 listed services into the database (existing titles are skipped)
 $("svc-import").addEventListener("click", async () => {
-  if (!confirm("Ye 41 services database mein add ho jayengi (jo pehle se hain wo chhodi jayengi). Theek hai?")) return;
+  if (!confirm("یہ 41 سروسز ڈیٹا بیس میں شامل ہو جائیں گی (جو پہلے سے ہیں وہ چھوڑ دی جائیں گی)۔ ٹھیک ہے؟")) return;
   const existing = new Set(adminServices.map((s) => s.title));
   let n = 0;
   try {
@@ -1808,10 +1840,90 @@ $("svc-import").addEventListener("click", async () => {
       await addDoc(collection(db, "services"), { title: s.title, category: s.category, price: s.price, desc: "", order: s.order, active: true, createdAt: serverTimestamp() });
       n++;
     }
-    toast(`${n} services add ho gayin`);
+    toast(`${n} سروسز شامل ہو گئیں`);
     loadAdmin();
   } catch (err) { toast(err.message, "err"); }
 });
+
+// =====================================================
+// SIGN IN (users, Google) - admin ka login alag hai
+// =====================================================
+const gProvider = new GoogleAuthProvider();
+function isGoogle(u) { return !!u && u.providerData.some((p) => p.providerId === "google.com"); }
+async function saveUser(u) {
+  try {
+    const ref = doc(db, "users", u.uid);
+    const snap = await getDoc(ref);
+    await setDoc(ref, {
+      name: u.displayName || "", email: u.email || "", photo: u.photoURL || "", lastLogin: serverTimestamp(),
+      ...(snap.exists() ? {} : { createdAt: serverTimestamp() })
+    }, { merge: true });
+  } catch (e) { console.error(e); }
+}
+onAuthStateChanged(auth, (u) => {
+  const g = isGoogle(u);
+  $("g-signin").hidden = g;
+  $("u-box").hidden = !g;
+  if (g) { $("u-name").textContent = u.displayName || u.email; saveUser(u); }
+});
+$("g-signin").addEventListener("click", async () => {
+  try { await signInWithPopup(auth, gProvider); toast("سائن ان ہو گیا"); }
+  catch (e) { if (e.code !== "auth/popup-closed-by-user" && e.code !== "auth/cancelled-popup-request") toast("سائن ان نہیں ہوا: " + e.code, "err"); }
+});
+$("g-out").addEventListener("click", () => signOut(auth));
+
+const I18N = [["ہوم", "Home"], ["سروسز", "Services"], ["پورٹ فولیو", "Portfolio"], ["نوکریاں", "Jobs"], ["اسکیمیں", "Schemes"], ["ہمارے بارے میں", "About"], ["رابطہ", "Contact"], ["ابھی آرڈر کریں", "Order Now"], ["واٹس ایپ", "WhatsApp"], ["سائن ان", "Sign in"], ["لاگ آؤٹ", "Logout"], ["ایڈمن لاگ ان", "Admin Login"], ["گرافک ڈیزائن اور آن لائن سروسز", "Graphic design & online services"], ["سکیمیں، نوکریاں اور خبریں", "Schemes, jobs and news of Pakistan"], ["آرڈر دیں", "Place an order"], ["ہمارا کام دیکھیں", "See our work"], ["واٹس ایپ پر بات کریں", "Chat on WhatsApp"], ["ہم کیا کرتے ہیں", "What we do"], ["ہماری سروسز", "Our Services"], ["آپ کی ہر ضرورت، ایک ہی جگہ", "Everything you need, in one place"], ["سروس چنیں، اپنی ضرورت بتائیں، ہم کام مکمل کر دیں گے۔", "Pick a service, tell us your requirement, and we will get it done."], ["تمام سروسز دیکھیں", "View all services"], ["ہم کیوں", "Why us"], ["گاہک ہمیں کیوں چنتے ہیں", "Why customers choose Tatheer"], ["تیز ڈیلیوری", "Fast delivery"], ["جلد مکمل کام تاکہ آپ کی ڈیڈ لائن پوری ہو۔", "Quick turnaround so your deadlines are met."], ["معیاری کام", "Quality work"], ["صاف، پیشہ ورانہ اور پرنٹ کے لیے تیار ڈیزائن۔", "Clean, professional and print-ready designs."], ["مناسب قیمت", "Fair pricing"], ["کم ریٹ، کام شروع کرنے سے پہلے واضح قیمت۔", "Affordable rates, with clear prices before you start."], ["آسان سپورٹ", "Easy support"], ["کاروباری اوقات میں واٹس ایپ پر ہم سے بات کریں۔", "Talk to us on WhatsApp anytime during business hours."], ["حالیہ کام", "Recent work"], ["ہمارے پورٹ فولیو کی ایک جھلک", "A glimpse of our portfolio"], ["پورا پورٹ فولیو دیکھیں", "See full portfolio"], ["کیا آپ اپنا پروجیکٹ شروع کرنے کے لیے تیار ہیں؟", "Ready to start your project?"], ["آن لائن آرڈر دیں یا واٹس ایپ پر پیغام بھیجیں۔", "Place your order online or send us a message on WhatsApp."], ["آن لائن آرڈر", "Order online"], ["واٹس ایپ کریں", "WhatsApp us"], ["گرافک ڈیزائن، پرنٹنگ اور آن لائن سروسز۔ سروس چنیں اور آرڈر دیں۔", "Graphic design, printing and online services. Choose a service and place your order."], ["ہمارے حالیہ ڈیزائن اور پروجیکٹس۔", "Some of our recent designs and projects."], ["سرکاری اور نجی نوکریوں کے تازہ اعلانات، آن لائن اپلائی لنک کے ساتھ۔", "Latest government and private job announcements, with online apply links."], ["سرکاری اسکیمیں", "Government Schemes"], ["پنجاب، وفاقی، سندھ، خیبر پختونخوا اور بلوچستان حکومت کی اسکیمیں۔", "Schemes of the Punjab, Federal, Sindh, KPK and Balochistan governments."], ["نیچے فارم بھریں۔ ہم آپ کا آرڈر تصدیق کر کے رابطہ کریں گے۔", "Fill the form below. We will confirm your order and contact you."], ["آپ کی تفصیل", "Your details"], ["آرڈر بھیجیں", "Submit order"], ["فائلیں واٹس ایپ پر بھیجیں", "Send files on WhatsApp"], ["ہمارا پتہ", "Visit us"], ["ہمیں کال کریں", "Call us"], ["کام کے اوقات", "Working hours"], ["پیر تا ہفتہ، صبح 10 بجے تا شام 8 بجے", "Mon - Sat, 10:00 AM - 8:00 PM"], ["دکان کا پتہ", "Shop address"], ["ہم کون ہیں", "Who we are"], ["سروس کا آرڈر دیں", "Order a service"], ["رابطہ کریں", "Contact us"], ["ڈیزائن", "Design"], ["پرنٹنگ", "Printing"], ["آن لائن سروسز", "Online services"], ["کمپیوٹر ورک", "Computer work"], ["لوگو، پوسٹر، سوشل پوسٹ اور بروشر۔", "Logos, posters, social posts and brochures."], ["وزیٹنگ کارڈ، فلیکس، فلائرز وغیرہ۔", "Visiting cards, flex, flyers and more."], ["فارم، دستاویزات اور رجسٹریشن۔", "Forms, documents and registrations."], ["ٹائپنگ، ڈیٹا انٹری اور کمپیوٹر مدد۔", "Typing, data entry and computer help."], ["پیغام بھیجیں", "Send message"], ["پتہ", "Address"], ["فون", "Phone"], ["ای میل", "Email"], ["فوری لنکس", "Quick links"], ["ایڈمن پینل", "Admin Panel"], ["ویب سائٹ دیکھیں", "View website"], ["نئے آرڈرز", "New orders"], ["کل آرڈرز", "Total orders"], ["پورٹ فولیو آئٹمز", "Portfolio items"], ["آرڈرز", "Orders"], ["پیغامات", "Messages"], ["بینر (اشتہار)", "Banner (ads)"], ["دکان کی سیٹنگز", "Shop settings"], ["لاگ ان", "Login"], ["تمام آرڈرز", "All orders"], ["سروسز کی فہرست", "Services list"], ["تمام 41 سروسز شامل کریں", "Add all 41 listed services"], ["رابطہ پیغامات", "Contact messages"], ["ہیڈر بینر (اشتہار)", "Header banner (ads)"], ["بینر دکھائیں", "Show banner"], ["تمام نوکریاں", "All jobs"], ["تمام اسکیمیں", "All schemes"], ["سیٹنگز محفوظ کریں", "Save settings"], ["نوکری محفوظ کریں", "Save job"], ["اسکیم محفوظ کریں", "Save scheme"], ["بینر محفوظ کریں", "Save banner"], ["آئٹم محفوظ کریں", "Save item"], ["سروس محفوظ کریں", "Save service"], ["ویب سائٹ پر شائع کریں", "Publish on website"], ["نوکری شامل کریں", "Add a job"], ["نوکری میں تبدیلی", "Edit job"], ["اسکیم شامل کریں", "Add a scheme"], ["اسکیم میں تبدیلی", "Edit scheme"], ["سروس شامل کریں", "Add a service"], ["سروس میں تبدیلی", "Edit service"], ["پورٹ فولیو آئٹم شامل کریں", "Add portfolio item"], ["آئٹم میں تبدیلی", "Edit portfolio item"], ["دکان کا نام", "Shop name"], ["ٹیگ لائن", "Tagline"], ["ہیرو عنوان", "Hero title"], ["ہیرو متن", "Hero text"], ["تفصیل اور فوائد", "Details & advantages"], ["آن لائن اپلائی کریں", "Apply online"], ["مکمل تفصیل پڑھیں", "Read full details"], ["ابھی کوئی نوکری نہیں۔", "No jobs posted yet."], ["ابھی کوئی اسکیم نہیں۔", "No schemes added yet."], ["ابھی کوئی پیغام نہیں۔", "No messages yet."], ["حذف کریں", "Delete"], ["تبدیل کریں", "Edit"], ["صاف کریں", "Clear"], ["کل آسامیاں", "Total posts"], ["مقام", "Location"], ["تعلیمی قابلیت", "Qualification"], ["آخری تاریخ", "Last date"], ["ہاں", "Yes"], ["نہیں", "No"], ["لائیو", "Live"], ["ڈرافٹ", "Draft"], ["شائع کریں", "Publish"], ["شائع ختم کریں", "Unpublish"], ["چھپا ہوا", "Hidden"], ["کھلی", "Open"], ["بند", "Closed"], ["نیا", "New"], ["جاری", "In progress"], ["مکمل", "Completed"], ["منسوخ", "Cancelled"], ["پورا نام *", "Full name *"], ["فون / واٹس ایپ *", "Phone / WhatsApp *"], ["ای میل (اختیاری)", "Email (optional)"], ["سروس *", "Service *"], ["آخری تاریخ (اختیاری)", "Deadline (optional)"], ["مقدار (اختیاری)", "Quantity (optional)"], ["آپ کی ضرورت کی تفصیل *", "Details of your requirement *"], ["سائز، رنگ، متن، حوالہ جات…", "Size, colours, text, references..."], ["شکریہ! آپ کا آرڈر موصول ہو گیا ہے۔", "Thank you! Your order has been received."], ["ہم جلد آپ سے رابطہ کریں گے۔ جلد جواب کے لیے فائلیں واٹس ایپ پر بھیجیں۔", "We will contact you soon. For faster reply, send your files on WhatsApp."], ["سروس چنیں", "Choose a service"], ["دیگر / فہرست میں نہیں", "Other / not listed"], ["آپ کی دکان کا پتہ یہاں", "Your shop address here"], ["ایسا ڈیزائن جو بکے، ایسی سروس جو وقت بچائے", "Design that sells, services that save your time"], ["<span>بکنے والا</span> ڈیزائن، وقت بچانے والی سروسز", "<span>sells</span> Design that, services that save your time"], ["ڈیزائن، وقت بچانے والی سروسز", "Design that sells, services that save your time"], ["بکنے والا", "sells"], ["نوکری کا عنوان *", "Job title *"], ["ادارہ *", "Organization *"], ["عمر کی حد", "Age limit"], ["آن لائن اپلائی لنک", "Online apply link"], ["فوائد (ہر لائن میں ایک)", "Advantages (one per line)"], ["عنوان *", "Title *"], ["تصویر *", "Image *"], ["تصویر (اختیاری)", "Image (optional)"], ["ترتیب (چھوٹا پہلے)", "Sort order (small first)"], ["قیمت (متن)", "Price (text)"], ["سروس کا نام *", "Service name *"], ["کیٹیگری", "Category"], ["تفصیل", "Description"], ["ویب سائٹ پر دکھائیں", "Show on website"], ["پس منظر کی تصویر (اختیاری)", "Background image (optional)"], ["بٹن کا متن", "Button text"], ["بٹن کا لنک", "Button link"], ["اسکیم کا عنوان *", "Scheme title *"], ["مختصر خلاصہ", "Short summary"], ["مکمل تفصیل (## سرخی، - بُلٹ، **بولڈ**، [متن](لنک))", "Full details (## heading, - bullet, **bold**, [text](link))"], ["حکومت *", "Government *"], ["واٹس ایپ نمبر (92 کے ساتھ)", "WhatsApp number (with 92)"], ["تعارف", "About text"], ["اسکیم کا عنوان", "Scheme title"], ["مکمل تفصیل", "Full post content"], ["حیثیت", "Status"], ["مختصر تعارف", "Short intro"], ["ایپ", "App"], ["کام کے اوقات<input", "Working hours<input"], ["ای میل<input", "Email<input"], ["فون<input", "Phone<input"], ["پتہ<input", "Address<input"], ["متن<input", "Text<input"], ["مقام<input", "Location<input"], ["تعلیمی قابلیت<input", "Qualification<input"], ["عمر کی حد<input", "Age limit<input"], ["آخری تاریخ *<input", "Last date *<input"], ["تفصیل<textarea", "Details<textarea"], ["کل آسامیاں<input", "Total posts<input"], ["کیٹیگری<select", "Category<select"], ["تفصیل<textarea", "Description<textarea"], ["ویب سائٹ پر دکھائیں<select", "Show on website<select"], ["حیثیت<select", "Status<select"], ["پاس ورڈ", "Password"], ["ای میل<input type", "Email<input type"], ["ٹیتھیر گرافک ایڈمن پینل", "Tatheer Graphic admin panel"], ["یہ تفصیل پوری ویب سائٹ پر دکھے گی۔", "This info will be shown across the whole website."], ["فون، واٹس ایپ نمبر اور پتہ بدلنے سے ہیڈر، رابطہ اور فوٹر سب پر تبدیلی آ جائے گی۔", "Changing phone, WhatsApp and address updates the header, contact and footer."], ["یہ بینر ہر صفحے کے اوپر دکھے گا۔ بٹن کے لنک میں #jobs، #schemes، #services یا پورا https:// لنک لکھ سکتے ہیں۔", "This banner shows at the top of every page. Button link can be #jobs, #schemes, #services or a full https:// link."], ["آرڈر پر اسٹیٹس بدل سکتے ہیں: نیا، جاری، مکمل یا منسوخ۔ واٹس ایپ بٹن سے گاہک کو براہِ راست پیغام بھیج سکتے ہیں۔", "Change order status: New, In progress, Completed or Cancelled. Use the WhatsApp button to message the customer directly."], ["ابھی کوئی سروس نہیں۔ ویب سائٹ پر ڈیفالٹ سروسز دکھیں گی۔", "No services yet. The website will show default services."], ["ابھی کوئی آئٹم نہیں۔", "No items yet."], ["ابھی کوئی سروس نہیں۔", "No services yet."], ["پورٹ فولیو جلد آئے گا۔", "Portfolio coming soon."], ["قیمت کے لیے رابطہ کریں", "Contact for price"], ["براہِ کرم چند سیکنڈ انتظار کریں۔", "Please wait a few seconds before sending again."], ["شکریہ! آپ کا پیغام بھیج دیا گیا ہے۔", "Thank you! Your message has been sent."], ["پیغام نہیں بھیجا جا سکا: ", "Message could not be sent: "], ["آرڈر جمع نہیں ہو سکا: ", "Order could not be submitted: "], ["لاگ ان نہیں ہوا۔ ای میل یا پاس ورڈ چیک کریں۔", "Login failed. Check your email or password."], ["یہ اکاؤنٹ ایڈمن نہیں ہے۔", "This account is not an admin."], ["کچھ غلط ہو گیا", "Something went wrong"], ["تصویر منتخب کریں", "Choose an image"], ["اسٹیٹس اپڈیٹ ہو گیا", "Status updated"], ["حذف ہو گیا", "Deleted"], ["سروس اپڈیٹ ہو گئی", "Service updated"], ["سروس محفوظ ہو گئی", "Service saved"], ["آئٹم اپڈیٹ ہو گیا", "Item updated"], ["آئٹم محفوظ ہو گیا", "Item saved"], ["سیٹنگز محفوظ ہو گئیں", "Settings saved"], ["بینر محفوظ ہو گیا", "Banner saved"], ["نوکری محفوظ ہو گئی", "Job saved"], ["اسکیم محفوظ ہو گئی", "Scheme saved"], ["نوکری حذف ہو گئی", "Job deleted"], ["اسکیم حذف ہو گئی", "Scheme deleted"], ["اپ ڈیٹ ہو گیا", "Updated"], ["حذف کرنا ہے؟", "Delete?"], ["یہ نوکری حذف کرنی ہے؟", "Delete this job?"], ["یہ اسکیم حذف کرنی ہے؟", "Delete this scheme?"], ["یہ 41 سروسز ڈیٹا بیس میں شامل ہو جائیں گی (جو پہلے سے ہیں وہ چھوڑ دی جائیں گی)۔ ٹھیک ہے؟", "These 41 services will be added to the database (existing ones are skipped). Continue?"], ["سروسز شامل ہو گئیں", "services added"], ["بھیجا جا رہا ہے…", "Sending…"], ["محفوظ ہو رہا ہے…", "Saving…"], ["جمع ہو رہا ہے…", "Submitting…"], ["سائن ان ہو گیا", "Signed in"], ["سائن ان نہیں ہوا: ", "Sign-in failed: "], ["السلام علیکم، میں آپ کی سروسز کے بارے میں مزید جاننا چاہتا ہوں۔", "Hello, I would like to know more about your services."], ["اسکیم کے بارے میں", "About scheme"], ["نوکری کا اعلان ہے۔", "Job announcement."], ["ہم ایک گرافک ڈیزائننگ اسٹوڈیو اور کمپیوٹر سروس سینٹر ہیں۔", "We are a graphic designing studio and computer service center."], ["ہم ایک گرافک ڈیزائننگ اسٹوڈیو اور کمپیوٹر سروس سینٹر ہیں۔ ہم لوگو، سوشل میڈیا پوسٹ، پوسٹر، بروشر اور وزیٹنگ کارڈ ڈیزائن کرتے ہیں، اور اپنے گاہکوں کے لیے پرنٹنگ اور آن لائن فارم کی سروسز بھی فراہم کرتے ہیں۔", "We are a graphic designing studio and computer service center. We design logos, social media posts, posters, brochures and visiting cards, and we also provide printing and online form services for our customers."], ["لوگو، سوشل میڈیا پوسٹ، پرنٹنگ اور آن لائن فارم کی سروسز۔ چند کلکس میں آرڈر دیں اور اپنا کام تیزی اور پیشہ ورانہ انداز میں مکمل کروائیں۔", "Logos, social media posts, printing, and online form services. Order in a few clicks and get your work done fast and professionally."], ["گرافک ڈیزائننگ، پرنٹنگ اور آن لائن سروسز۔", "Graphic designing, printing and online services."], ["گرافک ڈیزائن اور آن لائن سروسز", "Graphic design & online services"], ["پیر تا ہفتہ", "Mon - Sat"], ["پیر تا ہفتہ، صبح 10 بجے تا شام 8 بجے", "Mon - Sat, 10:00 AM - 8:00 PM"], ["اپنی سروسز", "Our services"]];
+// ---------- LANGUAGE (English / اردو) ----------
+function mkMap(pairs) {
+  return pairs.map(([a, b]) => {
+    const ascii = /^[A-Za-z]/.test(a) && /[A-Za-z]$/.test(a);
+    const esc2 = a.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    return [new RegExp((ascii ? "(?<![A-Za-z])" : "") + esc2 + (ascii ? "(?![A-Za-z])" : ""), "g"), b];
+  });
+}
+const TO_EN = mkMap(I18N.slice().sort((a, b) => b[0].length - a[0].length));
+const TO_UR = mkMap(I18N.filter(([u, e]) => e).map(([u, e]) => [e, u]).sort((a, b) => b[0].length - a[0].length));
+function transText(s, map) {
+  let out = s;
+  for (const [re, b] of map) out = out.replace(re, b);
+  return out;
+}
+function translateTree(root, map) {
+  if (!root) return;
+  if (root.nodeType === 3) { const v = root.nodeValue; const nv = transText(v, map); if (nv !== v) root.nodeValue = nv; return; }
+  if (root.nodeType !== 1) return;
+  if (root.closest && root.closest("[data-no-i18n]")) return;
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  let n;
+  while ((n = w.nextNode())) {
+    const p = n.parentElement;
+    if (!p || p.closest("script,style,[data-no-i18n]")) continue;
+    const v = n.nodeValue; const nv = transText(v, map);
+    if (nv !== v) n.nodeValue = nv;
+  }
+  root.querySelectorAll && root.querySelectorAll("[placeholder]").forEach((el) => {
+    const v = el.getAttribute("placeholder"); const nv = transText(v, map);
+    if (nv !== v) el.setAttribute("placeholder", nv);
+  });
+}
+let curLang = localStorage.getItem("tg-lang") || "ur";
+function setLang(l) {
+  curLang = l === "en" ? "en" : "ur";
+  localStorage.setItem("tg-lang", curLang);
+  document.documentElement.lang = curLang;
+  document.documentElement.dir = curLang === "en" ? "ltr" : "rtl";
+  document.body.classList.toggle("en", curLang === "en");
+  const map = curLang === "en" ? TO_EN : TO_UR;
+  translateTree(document.body, map);
+  $("lang-btn").textContent = curLang === "en" ? "اردو" : "English";
+  document.title = curLang === "en" ? document.title : document.title;
+}
+$("lang-btn").addEventListener("click", () => setLang(curLang === "en" ? "ur" : "en"));
+new MutationObserver((muts) => {
+  const map = curLang === "en" ? TO_EN : TO_UR;
+  for (const m of muts) for (const node of m.addedNodes) translateTree(node, map);
+}).observe(document.body, { childList: true, subtree: true });
+setLang(curLang);
 
 // ---------- start ----------
 route();

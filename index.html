@@ -225,6 +225,10 @@ body.en{font-family:"Poppins",system-ui,sans-serif;line-height:1.6}
 body.en .hero h1{font-weight:800;letter-spacing:-1px}
 body.en .sec-head h2{font-weight:800}
 
+.courses-banner{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;background:linear-gradient(135deg,#0d9488,#14b8a6);color:#fff;border-radius:20px;padding:1.4rem 1.6rem;margin:0 0 1.6rem;box-shadow:var(--shadow);text-decoration:none}
+.courses-banner strong{display:block;font-size:1.15rem;margin-bottom:.15rem}
+.courses-banner span{opacity:.92;font-size:.95rem}
+
 /* ---------- ANIMATION ---------- */
 html.js .rv:not(.in){opacity:0;translate:0 40px}
 .rv{transition:opacity .8s ease,translate .8s cubic-bezier(.2,.7,.2,1),transform .3s,box-shadow .3s}
@@ -354,7 +358,11 @@ html.js .rv:not(.in){opacity:0;translate:0 40px}
   <div class="phead"><div class="wrap"><h1>Our Services</h1><p>Online services price list. Choose a service and place your order.</p></div></div>
   <section class="sec">
     <div class="wrap">
-      <p class="price-note">Note: These are basic service charges only. Official application fees, admission fees, examination fees and government challan fees are not included. Larger or custom projects require a separate quotation.</p>
+      <a class="courses-banner rv" href="#courses">
+      <div><strong>Online Computer &amp; Designing Classes</strong><span>11 courses with monthly fees. Tap to view all courses.</span></div>
+      <span class="btn btn-main btn-sm">View courses</span>
+    </a>
+    <p class="price-note">Note: These are basic service charges only. Official application fees, admission fees, examination fees and government challan fees are not included. Larger or custom projects require a separate quotation.</p>
     <div id="svc-chips" class="chips"></div>
       <div id="svc-grid" class="grid"></div>
     </div>
@@ -385,6 +393,14 @@ html.js .rv:not(.in){opacity:0;translate:0 40px}
   <div class="phead"><div class="wrap"><h1>Government Schemes</h1><p>Schemes of the Punjab, Federal, Sindh, KPK and Balochistan governments.</p></div></div>
   <section class="sec">
     <div class="wrap"><div id="schemes-list"></div></div>
+  </section>
+</main>
+
+<!-- ================= COURSES ================= -->
+<main id="p-courses" class="page" hidden>
+  <div class="phead"><div class="wrap"><h1>Online Courses</h1><p>Monthly online computer and designing classes. Choose a course and enroll.</p></div></div>
+  <section class="sec">
+    <div class="wrap"><div id="courses-grid" class="grid"></div></div>
   </section>
 </main>
 
@@ -1294,8 +1310,13 @@ function serviceCard(s) {
     </div>
   </article>`;
 }
+const COURSE_CAT = "Online Computer & Designing Classes";
+function renderCourses() {
+  const list = liveServices().filter((s) => s.category === COURSE_CAT);
+  $("courses-grid").innerHTML = list.length ? list.map(serviceCard).join("") : `<p class="empty">No courses yet.</p>`;
+}
 function renderServices() {
-  const list = liveServices();
+  const list = liveServices().filter((s) => s.category !== COURSE_CAT);
   const cats = ["All", ...new Set(list.map((s) => s.category))];
   $("svc-chips").innerHTML = cats.map((c) => `<button class="chip ${c === svcFilter ? "on" : ""}" data-f="${esc(c)}">${esc(c)}</button>`).join("");
   const shown = list.filter((s) => svcFilter === "All" || s.category === svcFilter);
@@ -1409,7 +1430,7 @@ $("contact-form").addEventListener("submit", async (e) => {
 });
 
 // ---------- routing ----------
-const PAGES = ["home", "services", "portfolio", "jobs", "schemes", "order", "about", "contact", "admin"];
+const PAGES = ["home", "services", "portfolio", "jobs", "schemes", "courses", "order", "about", "contact", "admin"];
 function route() {
   const [path, qs] = location.hash.slice(1).split("?");
   const page = PAGES.includes(path) ? path : "home";
@@ -1417,8 +1438,9 @@ function route() {
   $$("#links a[data-page]").forEach((a) => a.classList.toggle("on", a.dataset.page === page));
   $("links").classList.remove("open");
   if (page === "order") prepareOrder(new URLSearchParams(qs || "").get("s"));
+  if (page === "courses") renderCourses();
   if (page === "admin") checkAdmin();
-  const titles = { home: "", services: "Services", portfolio: "Portfolio", jobs: "Jobs", schemes: "Government Schemes", order: "Order", about: "About", contact: "Contact", admin: "Admin" };
+  const titles = { home: "", services: "Services", portfolio: "Portfolio", jobs: "Jobs", schemes: "Government Schemes", courses: "Online Courses", order: "Order", about: "About", contact: "Contact", admin: "Admin" };
   document.title = titles[page] ? `${titles[page]} | ${settings.shopName}` : settings.shopName;
   window.scrollTo(0, 0);
   setTimeout(revealNow, 50);

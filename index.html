@@ -96,7 +96,7 @@ a{color:inherit;text-decoration:none}
 .footer-link{color:var(--gold);font-weight:700}
 
 /* POST PAGE (official-style) */
-.pp-hero{background:radial-gradient(circle at 80% 30%,rgba(244,180,0,.18),transparent 45%),linear-gradient(135deg,#1aa34a,#0f7a3d 60%,#0b4d26);color:#fff;padding:3rem 0 5.5rem;text-align:center}
+.pp-hero{background:radial-gradient(circle at 80% 30%,rgba(244,180,0,.18),transparent 45%),linear-gradient(135deg,var(--g500),var(--g700) 60%,var(--g900));color:#fff;padding:3rem 0 5.5rem;text-align:center}
 .crumb{display:inline-block;background:rgba(255,255,255,.95);color:var(--ink);padding:.6rem 1.4rem;border-radius:10px;font-size:1rem;margin-bottom:1.4rem;max-width:92%}
 .crumb a{color:var(--ink)}
 .crumb a:hover{color:var(--g700)}
@@ -254,7 +254,7 @@ input[type=file]{padding:.5rem}
 .card{border:1px solid rgba(11,77,38,.06)}
 .main{margin-top:-2.5rem}
 
-.hero{color:#fff;padding:6.5rem 0 7rem;background:#06331a;overflow:hidden}
+.hero{color:#fff;padding:6.5rem 0 7rem;background:var(--g950);overflow:hidden}
 .hero::before{display:block;content:"";position:absolute;inset:-25%;background:radial-gradient(40% 40% at 18% 28%,rgba(244,180,0,.38),transparent 60%),radial-gradient(45% 45% at 82% 72%,rgba(26,163,74,.6),transparent 62%),radial-gradient(35% 35% at 62% 8%,rgba(255,255,255,.14),transparent 60%);filter:blur(28px);animation:drift 14s ease-in-out infinite alternate;pointer-events:none}
 @keyframes drift{from{transform:translate3d(-2%,-1%,0) rotate(0deg)}to{transform:translate3d(3%,2%,0) rotate(8deg)}}
 .hero-copy,.hero-person-wrap{position:relative;z-index:1}
@@ -443,6 +443,15 @@ html.js .rv:not(.in){opacity:0;translate:0 44px}
 .gv-item.has-thumb{display:grid;grid-template-columns:260px 1fr;gap:1.6rem;align-items:center}
 .gv-thumb{width:100%;height:170px;object-fit:cover;border-radius:16px;border:1px solid var(--line);background:#fbf8ef;display:block}
 @media(max-width:700px){.gv-item.has-thumb{grid-template-columns:1fr}}
+
+.theme-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:1rem}
+.theme-card{position:relative;border:2px solid var(--line);background:#fff;border-radius:16px;padding:.9rem;cursor:pointer;text-align:left;font:inherit;display:flex;flex-direction:column;gap:.6rem;transition:transform .2s,border-color .2s,box-shadow .2s}
+.theme-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.theme-card.active{border-color:var(--g500);box-shadow:0 0 0 3px rgba(26,163,74,.18)}
+.theme-card strong{color:var(--g900);font-size:.98rem}
+.theme-card em{position:absolute;top:10px;right:10px;background:var(--g700);color:#fff;font-style:normal;font-size:.72rem;font-weight:700;padding:.2rem .55rem;border-radius:999px}
+.theme-swatch{display:grid;grid-template-columns:1fr 1fr;height:56px;border-radius:12px;overflow:hidden}
+.theme-swatch i{display:block}
 
 /* TOAST */
 .toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,140%);background:var(--g900);color:#fff;padding:.8rem 1.3rem;border-radius:12px;box-shadow:var(--shadow-h);transition:transform .35s;z-index:200;max-width:90%}
@@ -803,6 +812,7 @@ html.js .rv:not(.in){opacity:0;translate:0 44px}
         <button type="button" class="tab" data-tab="jobs">Jobs Update</button>
         <button type="button" class="tab" data-tab="users">Users</button>
         <button type="button" class="tab" data-tab="messages">Messages<span id="tab-msg-count"></span></button>
+        <button type="button" class="tab" data-tab="theme">Theme</button>
       </div>
 
       <section id="jobs-admin" class="admin-grid" hidden>
@@ -861,6 +871,17 @@ html.js .rv:not(.in){opacity:0;translate:0 44px}
           <select id="job-sort" class="sort-select"><option value="new">Newest first</option><option value="views">Most viewed first</option></select>
           <div id="job-admin-list" class="list"></div>
         </section>
+      </section>
+
+      <section id="theme-admin" class="panel" hidden style="margin-bottom:1.5rem">
+        <div class="users-head">
+          <div>
+            <h2 style="margin:0">Website Theme</h2>
+            <span class="muted">Ye theme poori site par visitors ko dikhe ga. Sirf admin badal sakta hai.</span>
+          </div>
+          <div class="users-tools"><span id="theme-current" class="muted"></span></div>
+        </div>
+        <div id="theme-grid" class="theme-grid" style="margin-top:1.2rem"></div>
       </section>
 
       <section id="messages-admin" class="panel" hidden style="margin-bottom:1.5rem">
@@ -1850,7 +1871,7 @@ $("job-form").addEventListener("submit", async (e) => {
   }
 });
 
-// Admin tabs: Posts / Jobs Update / Users / Messages
+// Admin tabs: Posts / Jobs Update / Users / Messages / Theme
 document.querySelectorAll(".tab").forEach((tb) => tb.addEventListener("click", () => {
   const tab = tb.dataset.tab;
   document.querySelectorAll(".tab").forEach((x) => x.classList.toggle("active", x === tb));
@@ -1858,9 +1879,11 @@ document.querySelectorAll(".tab").forEach((tb) => tb.addEventListener("click", (
   $("jobs-admin").hidden = tab !== "jobs";
   $("users-admin").hidden = tab !== "users";
   $("messages-admin").hidden = tab !== "messages";
+  $("theme-admin").hidden = tab !== "theme";
   if (tab === "jobs") loadAdminJobs();
   if (tab === "users") loadUsers();
   if (tab === "messages") loadMessages();
+  if (tab === "theme") renderThemeAdmin();
 }));
 
 // Hero photo: mouse ke saath 3D jhukao
@@ -2298,8 +2321,78 @@ function scanReveal() {
 new MutationObserver(() => scanReveal()).observe(document.body, { childList: true, subtree: true });
 scanReveal();
 
+// =====================================================
+// THEMES (15) - admin chunega, poori site par lagega
+// =====================================================
+const THEMES = [
+  { slug: "classic", name: "Classic Green", c: ["#06331a", "#0b4d26", "#0f7a3d", "#1aa34a", "#e6f5ec", "#f4b400", "#fbf8ef"] },
+  { slug: "emerald", name: "Emerald", c: ["#04342c", "#0a5c4b", "#0f8a6e", "#22b38f", "#e0f5ef", "#f7c948", "#f6fbf9"] },
+  { slug: "ocean", name: "Ocean Blue", c: ["#0b2545", "#13315c", "#1d5fa8", "#3b82d6", "#e6f0fb", "#f4b400", "#f5f9fd"] },
+  { slug: "royal", name: "Royal Purple", c: ["#2a0f4a", "#3d1a6b", "#5b2e95", "#7c4dd0", "#f0eafb", "#f4b400", "#faf8fd"] },
+  { slug: "crimson", name: "Crimson", c: ["#4a0a12", "#7a1224", "#a81d33", "#d63a4f", "#fbe9ec", "#f4b400", "#fdf7f8"] },
+  { slug: "sunset", name: "Sunset Orange", c: ["#4a1d05", "#7a3108", "#b8500f", "#e7782a", "#fdf0e6", "#ffd166", "#fffaf5"] },
+  { slug: "teal", name: "Teal Night", c: ["#05262b", "#0a3d45", "#0f6470", "#1fa3b3", "#e3f5f8", "#f4c542", "#f5fbfc"] },
+  { slug: "desert", name: "Desert Sand", c: ["#3d2a12", "#5c3f1b", "#8a5f2a", "#c48a45", "#f8efe0", "#f4b400", "#fbf6ee"] },
+  { slug: "midnight", name: "Midnight", c: ["#0a0f1f", "#141d36", "#1f2c52", "#3b4f8c", "#e8ecf7", "#f4b400", "#f6f7fb"] },
+  { slug: "rose", name: "Rose Gold", c: ["#4a1f2b", "#6e2f3f", "#9c4a5c", "#d17a8c", "#fbeef2", "#e8b04b", "#fdf8f9"] },
+  { slug: "forest", name: "Forest Mist", c: ["#0d2818", "#16402a", "#21633f", "#3e9c64", "#e9f5ed", "#e9b949", "#f6faf7"] },
+  { slug: "coffee", name: "Coffee", c: ["#2b1d14", "#44301f", "#6b4a2e", "#a9774a", "#f5ece2", "#e0a53a", "#faf6f0"] },
+  { slug: "slate", name: "Slate Modern", c: ["#1e293b", "#263449", "#334a66", "#5b7aa0", "#eaf0f7", "#f59e0b", "#f6f8fb"] },
+  { slug: "lime", name: "Lime Fresh", c: ["#1a3300", "#26490a", "#3a6b10", "#6aa62a", "#f1f9e6", "#f4b400", "#fafdf6"] },
+  { slug: "flag", name: "Pakistan Flag", c: ["#01411c", "#01591f", "#0a7a33", "#1e9e4a", "#e8f5ec", "#f4b400", "#fbfdfb"] }
+];
+let activeTheme = "classic";
+
+function applyTheme(slug) {
+  const th = THEMES.find((x) => x.slug === slug) || THEMES[0];
+  const [g950, g900, g700, g500, g100, gold, cream] = th.c;
+  const r = document.documentElement.style;
+  r.setProperty("--g950", g950);
+  r.setProperty("--g900", g900);
+  r.setProperty("--g700", g700);
+  r.setProperty("--g500", g500);
+  r.setProperty("--g100", g100);
+  r.setProperty("--gold", gold);
+  r.setProperty("--cream", cream);
+  activeTheme = th.slug;
+}
+
+async function loadTheme() {
+  try {
+    const snap = await getDoc(doc(db, "settings", "site"));
+    applyTheme(snap.exists() && snap.data().theme ? snap.data().theme : "classic");
+  } catch {
+    applyTheme("classic");
+  }
+}
+
+function renderThemeAdmin() {
+  $("theme-current").textContent = `Current: ${(THEMES.find((x) => x.slug === activeTheme) || THEMES[0]).name}`;
+  $("theme-grid").innerHTML = THEMES.map((th) => `
+    <button type="button" class="theme-card ${th.slug === activeTheme ? "active" : ""}" data-theme="${th.slug}">
+      <span class="theme-swatch">${th.c.slice(0, 4).map((c) => `<i style="background:${c}"></i>`).join("")}</span>
+      <strong>${esc(th.name)}</strong>
+      ${th.slug === activeTheme ? '<em>Active</em>' : ""}
+    </button>`).join("");
+}
+
+$("theme-grid").addEventListener("click", async (e) => {
+  const b = e.target.closest("[data-theme]");
+  if (!b) return;
+  const slug = b.dataset.theme;
+  try {
+    await setDoc(doc(db, "settings", "site"), { theme: slug, updatedAt: serverTimestamp() }, { merge: true });
+    applyTheme(slug);
+    renderThemeAdmin();
+    toast("Theme badal gaya");
+  } catch (err) {
+    toast(err.message, "err");
+  }
+});
+
 // ---------- START ----------
 route();
+loadTheme();
 loadPosts();
 loadJobs();
 </script>

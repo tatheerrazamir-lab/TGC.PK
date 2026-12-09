@@ -229,6 +229,80 @@ body.en .sec-head h2{font-weight:800}
 .courses-banner strong{display:block;font-size:1.15rem;margin-bottom:.15rem}
 .courses-banner span{opacity:.92;font-size:.95rem}
 
+/* ---------- VISUAL REFRESH ---------- */
+body{font-size:16px;color:#0f172a;-webkit-font-smoothing:antialiased}
+h1,h2,h3{letter-spacing:-.02em}
+.sec{padding:4.5rem 0}
+.sec-head h2{font-size:clamp(1.9rem,3.2vw,2.6rem);font-weight:800}
+.card{border-radius:22px;transition:transform .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-5px)}
+.card .body h3{font-weight:700}
+.job-card{border-radius:22px;transition:transform .25s ease,box-shadow .25s ease}
+.job-card:hover{transform:translateY(-5px)}
+.jobs-list,.grid{gap:1.6rem}
+.job-body h3{font-size:1.15rem;font-weight:700}
+.job-facts{background:rgba(255,255,255,.55);border-radius:14px;padding:.75rem .9rem}
+.gov-block{padding:1.6rem;border-radius:26px;background:rgba(255,255,255,.28);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.55);margin-bottom:2.2rem}
+.gov-block h2{font-size:1.5rem;font-weight:800;margin-bottom:1.2rem}
+.empty{background:rgba(255,255,255,.5);border-radius:18px;padding:2rem;color:#475569;font-weight:500}
+.phead{padding:4.2rem 0 5rem}
+.phead h1{font-weight:800}
+.btn{font-weight:600;letter-spacing:.1px}
+.price{font-size:1rem}
+.nav-in .brand strong{font-weight:800}
+.hero h1{font-weight:800;letter-spacing:-.03em}
+
+/* ---------- NEW DESIGN + THEME (teal & orange) ---------- */
+:root{--ink:#0b1220;--ink2:#334155;--muted:#64748b;--line:#e2e8f0;--bg:#f4f7fb;--brand:#0f766e;--brand2:#0b4f4a;--accent:#f97316;--shadow:0 16px 40px -20px rgba(11,18,32,.22);--shadow-h:0 26px 50px -22px rgba(15,118,110,.45)}
+body{background:var(--bg)!important;color:var(--ink);font-size:16px}
+body::before{display:none!important}
+.nav{background:rgba(255,255,255,.92)!important;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)!important;box-shadow:0 1px 0 rgba(11,18,32,.04)}
+.logo{background:linear-gradient(135deg,#0f766e,#14b8a6)!important;box-shadow:0 10px 22px -10px rgba(15,118,110,.7)!important}
+.links a.on{color:var(--brand)}
+.links a::after{background:var(--accent)}
+.hero{background:radial-gradient(60% 80% at 100% 0%,rgba(20,184,166,.45),transparent 60%),linear-gradient(135deg,#0b4f4a 0%,#0f766e 55%,#14b8a6 100%)!important;padding:7rem 0 7.5rem}
+.hero::before{background:radial-gradient(35% 35% at 85% 20%,rgba(249,115,22,.35),transparent 60%),radial-gradient(30% 30% at 8% 95%,rgba(255,255,255,.12),transparent 60%)!important}
+.hero h1 span{color:#fdba74!important}
+.hero-card{background:rgba(255,255,255,.1)!important;border:1px solid rgba(255,255,255,.22)!important;border-radius:28px!important}
+.hero-card li i{background:var(--accent)!important}
+.pill{background:rgba(255,255,255,.12)!important}
+.btn-main{background:linear-gradient(135deg,#f97316,#fb923c)!important;color:#fff;box-shadow:0 14px 28px -14px rgba(249,115,22,.9)!important}
+.btn-ghost{background:#fff!important;color:var(--brand)!important;border:1.5px solid #99f6e4!important}
+.btn-ghost:hover{background:#f0fdfa!important}
+.btn-wa{background:#22c55e!important}
+.sec.alt{background:#fff!important}
+.phead{background:linear-gradient(135deg,#0b4f4a,#0f766e 60%,#14b8a6)!important;border-bottom:4px solid var(--accent)}
+.card,.feat,.info,.panel,.item,.stat,.job-card,.sch-card,.ht,.login,.theme-card,.cta-glass,.gov-block{background:#fff!important;border:1px solid var(--line)!important;box-shadow:var(--shadow)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.card:hover,.feat:hover,.job-card:hover{background:#fff!important;box-shadow:var(--shadow-h)!important}
+.card .thumb{background:linear-gradient(135deg,#ecfeff,#fff7ed)}
+.card{border-top:4px solid #14b8a6}
+.feat .ico{background:linear-gradient(135deg,#0f766e,#14b8a6)!important}
+.ht-ico{background:linear-gradient(135deg,#0f766e,#14b8a6)!important}
+.tag{background:#ccfbf1!important;color:#115e59!important}
+.chip{background:#fff!important;border-color:var(--line)!important;color:var(--ink2)!important}
+.chip.on{background:var(--brand)!important;border-color:var(--brand)!important;color:#fff!important}
+.cta{background:linear-gradient(135deg,#0b1220,#134e4a)!important;border:none!important}
+.courses-banner{background:linear-gradient(135deg,#0f766e,#14b8a6)!important}
+.promo{background:linear-gradient(90deg,#0b1220,#134e4a)!important;border:none!important}
+.footer{background:#0b1220!important;border-top:4px solid var(--accent)!important}
+.gov-block{background:#fff!important;border-radius:26px!important;padding:1.8rem!important}
+.gov-block h2{color:var(--brand2)!important}
+.job-facts{background:#f0fdfa!important}
+.job-body h3,.card h3,.sch-card h3{color:var(--ink)}
+.price{color:var(--brand)!important}
+.price-note{background:#fff7ed!important;border-left:4px solid var(--accent)!important;color:#7c2d12!important}
+.empty{background:#fff!important;border:1px dashed #cbd5e1}
+input,textarea,select{background:#fff!important;border:1.5px solid #cbd5e1!important}
+input:focus,textarea:focus,select:focus{border-color:var(--brand)!important;box-shadow:0 0 0 4px rgba(15,118,110,.14)!important}
+.adm-wrap{background:#eef3f8!important}
+.tab{background:#fff!important;color:var(--ink2)!important}
+.tab.on{background:var(--brand)!important;color:#fff!important}
+.stat strong{color:var(--brand2)!important}
+.sec-head .kicker,.kicker{color:var(--accent)!important}
+.rich a{color:var(--brand)!important}
+.u-box{color:var(--ink2)}
+.logo-tile{border-radius:0}
+
 /* ---------- ANIMATION ---------- */
 html.js .rv:not(.in){opacity:0;translate:0 40px}
 .rv{transition:opacity .8s ease,translate .8s cubic-bezier(.2,.7,.2,1),transform .3s,box-shadow .3s}
@@ -699,6 +773,18 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/fireba
 import { getFirestore, collection, doc, getDoc, getDocs, addDoc, setDoc, updateDoc, deleteDoc, query, where, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
+function showErr(msg) {
+  let b = document.getElementById("err-box");
+  if (!b) {
+    b = document.createElement("div");
+    b.id = "err-box";
+    b.style.cssText = "position:fixed;left:12px;bottom:12px;max-width:440px;background:#7f1d1d;color:#fff;padding:.8rem 1rem;border-radius:12px;font:14px system-ui,sans-serif;z-index:999;box-shadow:0 10px 30px rgba(0,0,0,.3)";
+    document.body.appendChild(b);
+  }
+  b.textContent = "Error: " + msg;
+}
+window.addEventListener("error", (e) => showErr(e.message));
+window.addEventListener("unhandledrejection", (e) => showErr(e.reason && e.reason.message ? e.reason.message : String(e.reason)));
 const app = initializeApp({
   apiKey: "AIzaSyD-8TLFoRX7sT7BsN_JxupBL-rBW6NQ7fM",
   authDomain: "punjab-portal.firebaseapp.com",
@@ -1300,7 +1386,7 @@ function logoTile(s) {
 function serviceCard(s) {
   const img = s.image ? `background-image:url('${esc(s.image)}')` : "";
   return `
-  <article class="card rv">
+  <article class="card">
     ${s.image ? `<div class="thumb" style="background-image:url('${esc(s.image)}')"></div>` : `<div class="thumb">${logoTile(s)}</div>`}
     <div class="body">
       <span class="tag">${esc(s.category)}</span>
@@ -1328,7 +1414,7 @@ function renderPortfolio() {
   $("pf-chips").innerHTML = cats.map((c) => `<button class="chip ${c === pfFilter ? "on" : ""}" data-pf="${esc(c)}">${esc(c)}</button>`).join("");
   const shown = portfolio.filter((p) => pfFilter === "All" || p.category === pfFilter);
   const item = (p) => `
-    <article class="card rv" data-img="${esc(p.id)}">
+    <article class="card" data-img="${esc(p.id)}">
       <div class="thumb" style="background-image:url('${esc(p.image)}')"></div>
       <div class="body"><span class="tag">${esc(p.category)}</span><h3>${esc(p.name)}</h3></div>
     </article>`;
@@ -1439,6 +1525,7 @@ function route() {
   $("links").classList.remove("open");
   if (page === "order") prepareOrder(new URLSearchParams(qs || "").get("s"));
   if (page === "courses") renderCourses();
+  if (page === "jobs" || page === "schemes") loadPublicContent();
   if (page === "admin") checkAdmin();
   const titles = { home: "", services: "Services", portfolio: "Portfolio", jobs: "Jobs", schemes: "Government Schemes", courses: "Online Courses", order: "Order", about: "About", contact: "Contact", admin: "Admin" };
   document.title = titles[page] ? `${titles[page]} | ${settings.shopName}` : settings.shopName;
@@ -1782,24 +1869,27 @@ const GOVTS = [
 const fmtDay = (d) => (d ? new Date(d + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : "—");
 const jobClosed = (j) => j.status === "closed" || (j.lastDate && new Date(j.lastDate + "T23:59:59") < new Date());
 
+let pubErr = { jobs: "", schemes: "" };
 async function loadPublicContent() {
+  pubErr = { jobs: "", schemes: "" };
   try {
     const j = await getDocs(query(collection(db, "jobs"), where("published", "==", true)));
     jobsPub = j.docs.map((d) => ({ id: d.id, ...d.data() }));
-  } catch { jobsPub = []; }
+  } catch (e) { jobsPub = []; pubErr.jobs = e.message; }
   try {
     const p = await getDocs(query(collection(db, "posts"), where("published", "==", true)));
     schemesPub = p.docs.map((d) => ({ id: d.id, ...d.data() })).filter((x) => x.govt);
-  } catch { schemesPub = []; }
+  } catch (e) { schemesPub = []; pubErr.schemes = e.message; }
   renderJobsPage();
   renderSchemesPage();
 }
 function renderJobsPage() {
+  if (pubErr.jobs) { $("jobs-list").innerHTML = `<p class="empty">Jobs could not be loaded: ${esc(pubErr.jobs)}</p>`; return; }
   const list = [...jobsPub].sort((a, b) => (a.lastDate || "9999").localeCompare(b.lastDate || "9999"));
   $("jobs-list").innerHTML = list.length ? list.map((j) => {
     const closed = jobClosed(j);
     return `
-    <article class="job-card rv">
+    <article class="job-card">
       ${j.image ? `<div class="job-img" style="background-image:url('${esc(j.image)}')"></div>` : ""}
       <div class="job-body">
         <div class="job-top"><span class="tag">${esc(j.org)}</span><span class="badge ${closed ? "can" : "new"}">${closed ? "Closed" : "Open"}</span></div>
@@ -1817,13 +1907,14 @@ function renderJobsPage() {
   }).join("") : `<p class="empty">No jobs posted yet.</p>`;
 }
 function renderSchemesPage() {
+  if (pubErr.schemes) { $("schemes-list").innerHTML = `<p class="empty">Schemes could not be loaded: ${esc(pubErr.schemes)}</p>`; return; }
   $("schemes-list").innerHTML = GOVTS.map((g) => {
     const items = schemesPub.filter((p) => p.govt === g.slug);
     return `
     <div class="gov-block">
       <h2>${esc(g.name)}</h2>
       ${items.length ? `<div class="grid">${items.map((p) => `
-        <article class="card rv">
+        <article class="card">
           <div class="thumb" style="${p.image_data ? `background-image:url('${esc(p.image_data)}')` : ""}"></div>
           <div class="body">
             <span class="tag">${esc(g.name)}</span>
@@ -2062,7 +2153,7 @@ new MutationObserver((muts) => {
 setLang("en");
 
 // ---------- start ----------
-route();
+try { route(); } catch (e) { showErr(e.message); }
 loadSettings();
 loadBanner();
 loadCatalog();

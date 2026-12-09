@@ -344,6 +344,8 @@ input:focus,textarea:focus,select:focus{border-color:var(--brand)!important;box-
 .fx .success strong{font-size:1.05rem}
 .fx select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,#0f766e 50%),linear-gradient(135deg,#0f766e 50%,transparent 50%);background-position:calc(100% - 20px) 55%,calc(100% - 14px) 55%;background-size:6px 6px,6px 6px;background-repeat:no-repeat;padding-right:2.4rem!important}
 
+.logo-ico{position:relative;z-index:1;width:88px;height:88px;fill:none;stroke:#fff;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 10px 20px rgba(0,0,0,.25))}
+
 /* ---------- ANIMATION ---------- */
 html.js .rv:not(.in){opacity:0;translate:0 40px}
 .rv{transition:opacity .8s ease,translate .8s cubic-bezier(.2,.7,.2,1),transform .3s,box-shadow .3s}
@@ -783,6 +785,7 @@ html.js .rv:not(.in){opacity:0;translate:0 40px}
             <label class="field">Address<input id="s-address" maxlength="200" /></label>
             <label class="field">Working hours<input id="s-hours" maxlength="120" /></label>
             <label class="field">About text<textarea id="s-about" rows="4" maxlength="800"></textarea></label>
+            <label class="field">CallMeBot API key (for WhatsApp order alerts)<input id="s-callmebot" maxlength="60" /></label>
             <button class="btn btn-main" type="submit">Save settings</button>
           </form>
           <div class="panel"><p class="muted" style="margin:0">Changing phone, WhatsApp and address updates the header, contact and footer.</p></div>
@@ -902,8 +905,8 @@ const DEFAULT_SETTINGS = {
   tagline: "Graphic design & online services",
   heroTitle: "Design that sells, services that save your time",
   heroText: "Logos, social media posts, printing, and online form services. Order in a few clicks and get your work done fast and professionally.",
-  phone: "0300-0000000",
-  whatsapp: "923000000000",
+  phone: "03193833546",
+  whatsapp: "923193833546",
   email: "info@example.com",
   address: "Your shop address here",
   hours: "Mon - Sat, 10:00 AM - 8:00 PM",
@@ -1434,10 +1437,56 @@ const liveServices = () => {
 
 const SERVICE_ABBR = {"Government Jobs Online Apply": "GOV", "Private Jobs Online Apply": "PVT", "Police Jobs Online Apply": "POLICE", "Army, Navy & Air Force Jobs Apply": "ARMY", "NTS, PTS, FPSC & PPSC Jobs Apply": "NTS", "AIOU Fresh Admission Assistance": "AIOU", "AIOU Continuing Admission Assistance": "AIOU", "Virtual University Admissions": "VU", "All Universities Online Admissions": "UNI", "College & School Admissions": "CLG", "Scholarship Applications": "SCHOL", "Online Examination Forms": "EXAM", "Online Registration": "REG", "Online Form Filling": "FORM", "Roll Number Slip Download": "ROLL", "Online Result Checking": "RESULT", "Professional CV & Resume Designing": "CV", "Urdu & English Typing": "TYPE", "Application Writing": "APPLY", "MS Word Services": "WORD", "MS Excel Services": "EXCEL", "Data Entry Services": "DATA", "PowerPoint Presentations": "PPT", "PDF to Word Conversion": "PDF", "Word to PDF Conversion": "DOC", "Document Formatting": "FORMAT", "Logo Designing": "LOGO", "Panaflex Designing": "PANA", "Business & Visiting Card Designing": "CARD", "Wedding Card Designing": "WEDDING", "Social Media Post Designing": "SOCIAL", "YouTube Thumbnail Designing": "YT", "Facebook Cover Designing": "FB", "Poster & Banner Designing": "POSTER", "Certificate Designing": "CERT", "Basic Business Branding": "BRAND", "Photo Editing": "EDIT", "Background Removal": "BG", "Basic Website Page Designing": "WEB", "UI/UX Designing (Per Screen)": "UX", "Mobile App UI Designing (Per Screen)": "MOBILE", "Other Online Digital Services": "DIGITAL", "Graphic Designing Course": "GRAPHIC", "Website Designing Course": "WEB", "UI/UX Designing Course": "UX", "Mobile App UI Designing Course": "APP", "Basic Computer Course": "PC", "MS Office Course": "OFFICE", "Canva Designing Course": "CANVA", "Adobe Photoshop Course": "PS", "Adobe Illustrator Course": "AI", "CorelDRAW Designing Course": "CDR", "Figma Designing Course": "FIGMA"};
 const CAT_COLORS = {"Job Application Services": ["#6d28d9", "#a855f7"], "Educational Services": ["#0284c7", "#6366f1"], "Computer & Document Services": ["#059669", "#10b981"], "Graphic Designing Services": ["#ea580c", "#f59e0b"], "Other Digital Services": ["#db2777", "#f43f5e"], "Online Computer & Designing Classes": ["#0d9488", "#14b8a6"]};
+const ICONS = {
+  briefcase: `<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M3 13h18"/>`,
+  shield: `<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/>`,
+  flag: `<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>`,
+  cap: `<path d="M2 9l10-5 10 5-10 5-10-5z"/><path d="M6 11v4c0 1.5 2.7 3 6 3s6-1.5 6-3v-4"/>`,
+  clipboard: `<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/>`,
+  idcard: `<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M14 10h4M14 14h3"/>`,
+  chart: `<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>`,
+  user: `<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>`,
+  keyboard: `<rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/>`,
+  doc: `<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h6"/>`,
+  pdf: `<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 15h1.5a1.5 1.5 0 0 0 0-3H9v5"/>`,
+  grid: `<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/>`,
+  slides: `<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8M7 10l3-3 2 2 4-4"/>`,
+  palette: `<path d="M12 3a9 9 0 1 0 0 18c1 0 1.5-.7 1.5-1.5 0-.5-.3-.9-.3-1.4 0-.8.6-1.1 1.4-1.1H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7.5" r="1"/><circle cx="14.5" cy="7.5" r="1"/>`,
+  megaphone: `<path d="M3 11v2a1 1 0 0 0 1 1h2l6 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/>`,
+  card: `<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/>`,
+  heart: `<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>`,
+  share: `<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 10.8l7.6-3.6M8.2 13.2l7.6 3.6"/>`,
+  play: `<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/>`,
+  image: `<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/>`,
+  award: `<circle cx="12" cy="9" r="6"/><path d="M8.5 14l-1.5 7 5-2 5 2-1.5-7"/>`,
+  layers: `<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>`,
+  scissors: `<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 7.5L20 19M8.5 16.5L20 5"/>`,
+  monitor: `<rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>`,
+  layout: `<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/>`,
+  phone: `<rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/>`,
+  book: `<path d="M4 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-6a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h7z"/>`,
+  pen: `<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/>`,
+  star: `<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>`
+};
+const ICON_RULES = [
+  [/police/i, "shield"], [/army|navy|air force/i, "flag"], [/nts|pts|fpsc|ppsc/i, "clipboard"],
+  [/\bjobs?\b/i, "briefcase"], [/roll number/i, "idcard"], [/result/i, "chart"], [/exam/i, "clipboard"],
+  [/registration/i, "idcard"], [/\bcv\b|resume/i, "user"], [/typing/i, "keyboard"], [/form filling/i, "pen"],
+  [/application writing/i, "pen"], [/word to pdf|document formatting|ms word/i, "doc"], [/pdf/i, "pdf"],
+  [/excel|data entry/i, "grid"], [/powerpoint/i, "slides"], [/logo/i, "palette"], [/panaflex|poster|banner/i, "megaphone"],
+  [/branding/i, "layers"], [/visiting card|card designing/i, "card"], [/wedding/i, "heart"], [/social/i, "share"],
+  [/youtube|thumbnail/i, "play"], [/facebook|cover/i, "image"], [/certificate/i, "award"],
+  [/photo editing/i, "image"], [/background removal/i, "scissors"], [/website/i, "monitor"],
+  [/ui\/ux|ux/i, "layout"], [/mobile app/i, "phone"], [/course/i, "book"],
+  [/aiou|virtual|universit|college|school|scholarship|admission/i, "cap"]
+];
+function serviceIcon(title) {
+  const r = ICON_RULES.find(([re]) => re.test(title || ""));
+  return ICONS[r ? r[1] : "star"];
+}
 function logoTile(s) {
-  const abbr = SERVICE_ABBR[s.title] || s.title.split(/\s+/)[0].slice(0, 5).toUpperCase();
   const [c1, c2] = CAT_COLORS[s.category] || ["#6d28d9", "#a855f7"];
-  return `<div class="logo-tile" style="background:linear-gradient(135deg,${c1},${c2})"><span>${esc(abbr)}</span></div>`;
+  return `<div class="logo-tile" style="background:linear-gradient(135deg,${c1},${c2})"><svg class="logo-ico" viewBox="0 0 24 24" aria-hidden="true">${serviceIcon(s.title)}</svg></div>`;
 }
 function serviceCard(s) {
   const img = s.image ? `background-image:url('${esc(s.image)}')` : "";
@@ -1536,6 +1585,7 @@ $("order-form").addEventListener("submit", async (e) => {
     });
     $("o-done").hidden = false;
     $("o-done").querySelector("[data-wa]").href = waLink(settings.whatsapp, `Hi, I placed an order for ${$("o-service").selectedOptions[0]?.text || "a service"}. My name is ${$("o-name").value.trim()}.`);
+    notifyOwner(orderAlertText());
     $("order-form").reset();
     buildOrderOptions();
   } catch (err) {
@@ -1561,6 +1611,7 @@ $("contact-form").addEventListener("submit", async (e) => {
       message: $("c-msg").value.trim(), createdAt: serverTimestamp(), read: false
     });
     lastSent = Date.now();
+    notifyOwner("NEW MESSAGE - Tatheer Graphic\nName: " + $("c-name").value.trim() + "\nPhone: " + $("c-phone").value.trim() + "\nEmail: " + ($("c-email").value.trim() || "-") + "\nMessage: " + $("c-msg").value.trim());
     $("contact-form").reset();
     $("c-status").textContent = "Thank you! Your message has been sent.";
   } catch (err) {
@@ -1571,6 +1622,32 @@ $("contact-form").addEventListener("submit", async (e) => {
   }
 });
 
+// ---------- OWNER WHATSAPP ALERTS (CallMeBot) ----------
+function ownerWhatsapp() {
+  let n = String(settings.whatsapp || "").replace(/\D/g, "");
+  if (n.startsWith("0")) n = "92" + n.slice(1);
+  return n;
+}
+function notifyOwner(text) {
+  const key = settings.callmebot;
+  const phone = ownerWhatsapp();
+  if (!key || !phone) return;
+  const url = `https://api.callmebot.com/whatsapp.php?phone=${phone}&text=${encodeURIComponent(text)}&apikey=${encodeURIComponent(key)}`;
+  fetch(url, { mode: "no-cors" }).catch(() => {});
+}
+function orderAlertText() {
+  const svc = $("o-service").selectedOptions[0] ? $("o-service").selectedOptions[0].text : "";
+  return [
+    "NEW ORDER - Tatheer Graphic",
+    "Name: " + $("o-name").value.trim(),
+    "Phone: " + $("o-phone").value.trim(),
+    "Email: " + ($("o-email").value.trim() || "-"),
+    "Service: " + svc,
+    "Deadline: " + ($("o-deadline").value || "-"),
+    "Quantity: " + ($("o-qty").value.trim() || "-"),
+    "Details: " + $("o-details").value.trim()
+  ].join("\n");
+}
 // ---------- routing ----------
 const PAGES = ["home", "services", "portfolio", "jobs", "schemes", "courses", "order", "about", "contact", "admin"];
 function route() {
@@ -1816,7 +1893,7 @@ $("pf-form").addEventListener("submit", async (e) => {
 
 // settings form
 function fillSettingsForm() {
-  const map = { shopName: "s-shopName", tagline: "s-tagline", heroTitle: "s-heroTitle", heroText: "s-heroText", phone: "s-phone", whatsapp: "s-whatsapp", email: "s-email", address: "s-address", hours: "s-hours", about: "s-about" };
+  const map = { shopName: "s-shopName", tagline: "s-tagline", heroTitle: "s-heroTitle", heroText: "s-heroText", phone: "s-phone", whatsapp: "s-whatsapp", email: "s-email", address: "s-address", hours: "s-hours", about: "s-about", callmebot: "s-callmebot" };
   Object.entries(map).forEach(([k, id]) => ($(id).value = settings[k] || ""));
 }
 $("set-form").addEventListener("submit", async (e) => {
@@ -1824,7 +1901,7 @@ $("set-form").addEventListener("submit", async (e) => {
   const data = {
     shopName: $("s-shopName").value.trim(), tagline: $("s-tagline").value.trim(), heroTitle: $("s-heroTitle").value.trim(),
     heroText: $("s-heroText").value.trim(), phone: $("s-phone").value.trim(), whatsapp: $("s-whatsapp").value.trim(),
-    email: $("s-email").value.trim(), address: $("s-address").value.trim(), hours: $("s-hours").value.trim(), about: $("s-about").value.trim()
+    email: $("s-email").value.trim(), address: $("s-address").value.trim(), hours: $("s-hours").value.trim(), about: $("s-about").value.trim(), callmebot: $("s-callmebot").value.trim()
   };
   try {
     await setDoc(doc(db, "settings", "shop"), data, { merge: true });

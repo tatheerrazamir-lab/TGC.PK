@@ -321,6 +321,29 @@ input:focus,textarea:focus,select:focus{border-color:var(--brand)!important;box-
 .sale-x:hover{background:rgba(255,255,255,.28)}
 @keyframes popIn{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}
 
+/* ---------- FORMS (premium look) ---------- */
+.fx{position:relative;overflow:hidden;padding:2.4rem 2.2rem 2.2rem!important;border-radius:28px!important;border:1px solid #e2e8f0!important;box-shadow:0 34px 70px -34px rgba(11,18,32,.28)!important;background:#fff!important}
+.fx::before{content:"";position:absolute;top:0;left:0;right:0;height:6px;background:linear-gradient(90deg,#0f766e,#14b8a6 55%,#f97316)}
+.form-head{margin-bottom:1.4rem}
+.form-head span{display:inline-block;color:#f97316;font-weight:700;font-size:.78rem;letter-spacing:1.6px;text-transform:uppercase;margin-bottom:.3rem}
+.form-head h2{font-size:1.85rem;font-weight:800;margin:0 0 .35rem;color:#0b1220;letter-spacing:-.02em}
+.form-head p{color:#64748b;margin:0;font-size:.97rem;line-height:1.6}
+.fsec{display:flex;align-items:center;gap:.75rem;margin:1.8rem 0 1rem;padding-top:1.2rem;border-top:1px dashed #e2e8f0}
+.fsec:first-of-type{border-top:none;padding-top:0;margin-top:.4rem}
+.fnum{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#0f766e,#14b8a6);color:#fff;display:grid;place-items:center;font-weight:800;font-size:.92rem;box-shadow:0 8px 18px -8px rgba(15,118,110,.7);flex-shrink:0}
+.fsec h3{margin:0;font-size:1.08rem;font-weight:700;color:#0b1220}
+.fx .field{font-size:.9rem;font-weight:600;color:#334155;margin-bottom:1.15rem;display:block}
+.fx .field input,.fx .field textarea,.fx .field select{padding:.9rem 1.05rem!important;border-radius:14px!important;font-size:.98rem;font-weight:400;margin-top:.45rem;background:#f8fafc!important;border:1.5px solid #e2e8f0!important;transition:border-color .2s,box-shadow .2s,background .2s}
+.fx .field input:hover,.fx .field textarea:hover,.fx .field select:hover{border-color:#cbd5e1!important;background:#fff!important}
+.fx .field input:focus,.fx .field textarea:focus,.fx .field select:focus{background:#fff!important;border-color:#0f766e!important;box-shadow:0 0 0 4px rgba(20,184,166,.18)!important}
+.fx .row2{gap:1.1rem}
+.fx .btn-main{width:100%;padding:1.05rem 1.4rem;font-size:1.02rem;border-radius:16px;margin-top:.8rem;letter-spacing:.2px}
+.fhint{color:#64748b;font-size:.85rem;text-align:center;margin:1rem 0 0}
+.fx .err{text-align:center;font-weight:600}
+.fx .success{border-radius:18px;background:linear-gradient(135deg,#ecfdf5,#f0fdfa);border:1px solid #99f6e4;color:#0f4c45;margin-top:1.2rem}
+.fx .success strong{font-size:1.05rem}
+.fx select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,#0f766e 50%),linear-gradient(135deg,#0f766e 50%,transparent 50%);background-position:calc(100% - 20px) 55%,calc(100% - 14px) 55%;background-size:6px 6px,6px 6px;background-repeat:no-repeat;padding-right:2.4rem!important}
+
 /* ---------- ANIMATION ---------- */
 html.js .rv:not(.in){opacity:0;translate:0 40px}
 .rv{transition:opacity .8s ease,translate .8s cubic-bezier(.2,.7,.2,1),transform .3s,box-shadow .3s}
@@ -501,13 +524,15 @@ html.js .rv:not(.in){opacity:0;translate:0 40px}
   <div class="phead"><div class="wrap"><h1>Place an order</h1><p>Fill the form below. We will confirm your order and contact you.</p></div></div>
   <section class="sec">
     <div class="wrap two">
-      <form id="order-form" class="panel">
-        <h2 class="form-h">Your details</h2>
+      <form id="order-form" class="panel fx">
+        <div class="form-head"><span>Online order</span><h2>Place your order</h2><p>Fill in the three steps below. We will contact you on the phone number you give.</p></div>
+        <div class="fsec"><span class="fnum">1</span><h3>Your details</h3></div>
         <div class="row2">
           <label class="field">Full name *<input id="o-name" required maxlength="100" /></label>
           <label class="field">Phone / WhatsApp *<input id="o-phone" required maxlength="25" placeholder="03xx-xxxxxxx" /></label>
         </div>
         <label class="field">Email (optional)<input id="o-email" type="email" maxlength="120" /></label>
+        <div class="fsec"><span class="fnum">2</span><h3>Choose a service</h3></div>
         <label class="field">Service *
           <select id="o-service" required></select>
         </label>
@@ -515,8 +540,10 @@ html.js .rv:not(.in){opacity:0;translate:0 40px}
           <label class="field">Deadline (optional)<input id="o-deadline" type="date" /></label>
           <label class="field">Quantity (optional)<input id="o-qty" maxlength="20" placeholder="e.g. 100" /></label>
         </div>
+        <div class="fsec"><span class="fnum">3</span><h3>Your requirement</h3></div>
         <label class="field">Details of your requirement *<textarea id="o-details" rows="5" required maxlength="1500" placeholder="Size, colours, text, references..."></textarea></label>
         <button id="o-submit" class="btn btn-main" type="submit" style="width:100%">Submit order</button>
+        <p class="fhint">Your order is saved securely. For quick help, you can also message us on WhatsApp.</p>
         <p id="o-err" class="err"></p>
         <div id="o-done" class="success" hidden>
           <strong>Thank you! Your order has been received.</strong>
@@ -560,8 +587,9 @@ html.js .rv:not(.in){opacity:0;translate:0 40px}
   <div class="phead"><div class="wrap"><h1>Contact us</h1><p>Send us a message or visit our shop. We are happy to help.</p></div></div>
   <section class="sec">
     <div class="wrap two">
-      <form id="contact-form" class="panel">
-        <h2 class="form-h">Send message</h2>
+      <form id="contact-form" class="panel fx">
+        <div class="form-head"><span>Get in touch</span><h2>Send a message</h2><p>Ask a question or request a quote. We will reply as soon as possible.</p></div>
+        
         <label class="field">Name *<input id="c-name" required maxlength="100" /></label>
         <label class="field">Phone *<input id="c-phone" required maxlength="25" /></label>
         <label class="field">Email (optional)<input id="c-email" type="email" maxlength="120" /></label>

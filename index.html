@@ -311,6 +311,16 @@ input:focus,textarea:focus,select:focus{border-color:var(--brand)!important;box-
 .links{gap:1.2rem}
 .brand strong{white-space:nowrap}
 
+.sale-pop{position:fixed;inset:0;z-index:500;background:rgba(11,18,32,.62);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:1.2rem}
+.sale-card{position:relative;width:min(420px,100%);background:linear-gradient(160deg,#0f766e,#0b4f4a 60%,#0b1220);color:#fff;border-radius:26px;padding:2.4rem 2rem 2rem;text-align:center;box-shadow:0 30px 70px -20px rgba(0,0,0,.6);animation:popIn .45s cubic-bezier(.2,.8,.2,1) both;border:1px solid rgba(255,255,255,.15)}
+.sale-badge{display:inline-block;background:#f97316;color:#fff;font-weight:800;font-size:.85rem;letter-spacing:1.5px;padding:.4rem 1rem;border-radius:999px}
+.sale-card h2{font-size:3.4rem;line-height:1;margin:1rem 0 .4rem;font-weight:800;letter-spacing:-.03em;color:#fdba74}
+.sale-card p{margin:0 0 1.6rem;opacity:.9;font-size:1rem}
+.sale-card .btn-main{padding:.9rem 1.8rem}
+.sale-x{position:absolute;top:12px;right:14px;width:36px;height:36px;border-radius:50%;border:none;background:rgba(255,255,255,.14);color:#fff;font-size:1.5rem;line-height:1;cursor:pointer}
+.sale-x:hover{background:rgba(255,255,255,.28)}
+@keyframes popIn{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}
+
 /* ---------- ANIMATION ---------- */
 html.js .rv:not(.in){opacity:0;translate:0 40px}
 .rv{transition:opacity .8s ease,translate .8s cubic-bezier(.2,.7,.2,1),transform .3s,box-shadow .3s}
@@ -774,6 +784,16 @@ html.js .rv:not(.in){opacity:0;translate:0 40px}
 </footer>
 
 <div id="lightbox" class="lightbox" hidden><button class="lb-x" id="lb-x" aria-label="Close"><svg class="ic" viewBox="0 0 24 24" style="width:20px;height:20px"><path d="M6 6l12 12M18 6L6 18"/></svg></button><img id="lb-img" alt="" /></div>
+<div id="sale-pop" class="sale-pop" hidden>
+  <div class="sale-card" role="dialog" aria-modal="true" aria-label="12.12 Sale">
+    <button class="sale-x" id="sale-x" aria-label="Close">&times;</button>
+    <span class="sale-badge">12.12 SALE</span>
+    <h2>10% OFF</h2>
+    <p>On all our services and online courses. Offer valid for a limited time.</p>
+    <a class="btn btn-main" href="#services" id="sale-go">View services</a>
+  </div>
+</div>
+
 <div id="toast" class="toast"></div>
 
 <script type="module">
@@ -1533,6 +1553,8 @@ function route() {
   $("links").classList.remove("open");
   if (page === "order") prepareOrder(new URLSearchParams(qs || "").get("s"));
   if (page === "courses") renderCourses();
+  if (page === "home") setTimeout(() => { $("sale-pop").hidden = false; }, 1200);
+  else $("sale-pop").hidden = true;
   if (page === "jobs" || page === "schemes") loadPublicContent();
   if (page === "admin") checkAdmin();
   const titles = { home: "", services: "Services", portfolio: "Portfolio", jobs: "Jobs", schemes: "Government Schemes", courses: "Online Courses", order: "Order", about: "About", contact: "Contact", admin: "Admin" };
@@ -1542,6 +1564,11 @@ function route() {
 }
 window.addEventListener("hashchange", route);
 $("menu").addEventListener("click", () => $("links").classList.toggle("open"));
+const closeSale = () => { $("sale-pop").hidden = true; };
+$("sale-x").addEventListener("click", closeSale);
+$("sale-go").addEventListener("click", closeSale);
+$("sale-pop").addEventListener("click", (e) => { if (e.target.id === "sale-pop") closeSale(); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeSale(); });
 
 // scroll reveal (both directions)
 const revealIO = new IntersectionObserver((entries) => {

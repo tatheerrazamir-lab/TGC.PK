@@ -1807,12 +1807,25 @@ $("ord-list").addEventListener("change", async (e) => {
 });
 
 function renderSvcAdmin() {
-  $("svc-list").innerHTML = adminServices.length ? adminServices.map((s) => `
-    <div class="item"><div class="top"><div><strong>${esc(s.title)}</strong><br/><small>${esc(s.category)} · ${esc(s.price || "")}</small></div>
-      <span class="badge ${s.active === false ? "off" : "on"}">${s.active === false ? "Hidden" : "Live"}</span></div>
-      <div class="acts"><button class="btn btn-ghost btn-sm" data-edit="${esc(s.id)}" data-kind="services">Edit</button>
-      <button class="btn btn-del btn-sm" data-del="${esc(s.id)}" data-kind="services">Delete</button></div></div>`).join("")
-    : `<p class="empty">No services yet. The website will show default services.</p>`;
+  const byTitle = new Map(adminServices.map((s) => [s.title, s]));
+  const row = (s, db) => `
+    <div class="item">
+      <div class="top">
+        <div style="display:flex;gap:.7rem;align-items:center">
+          ${db && db.image ? `<img src="${esc(db.image)}" alt="" style="width:44px;height:44px;object-fit:contain;border-radius:10px;background:#fff;border:1px solid #e2e8f0" />` : ""}
+          <div><strong>${esc(s.title)}</strong><br/><small>${esc(s.category)} · ${esc(s.price || "")}</small></div>
+        </div>
+        <span class="badge ${!db ? "off" : db.active === false ? "off" : "on"}">${!db ? "Not saved" : db.active === false ? "Hidden" : "Live"}</span>
+      </div>
+      <div class="acts">${db
+        ? `<button class="btn btn-ghost btn-sm" data-edit="${esc(db.id)}" data-kind="services">Edit / Logo</button>
+           <button class="btn btn-del btn-sm" data-del="${esc(db.id)}" data-kind="services">Delete</button>`
+        : `<button class="btn btn-main btn-sm" data-sadd="${esc(s.id)}">Add &amp; add logo</button>`}
+      </div>
+    </div>`;
+  const defaults = DEFAULT_SERVICES.map((d) => row(d, byTitle.get(d.title) || null)).join("");
+  const extra = adminServices.filter((s) => !DEFAULT_SERVICES.some((d) => d.title === s.title)).map((s) => row(s, s)).join("");
+  $("svc-list").innerHTML = (defaults + extra) || `<p class="empty">No services.</p>`;
 }
 function renderPfAdmin() {
   $("pf-list").innerHTML = adminPortfolio.length ? adminPortfolio.map((p) => `
@@ -2210,6 +2223,17 @@ $("sch-form").addEventListener("submit", async (e) => {
 document.addEventListener("click", async (e) => {
   const t2 = (sel) => e.target.closest(sel);
   let b;
+  if ((b = t2("[data-sadd]"))) {
+    const d = DEFAULT_SERVICES.find((x) => x.id === b.dataset.sadd);
+    if (d) {
+      const payload = { title: d.title, category: d.category, price: d.price, desc: "", order: d.order, active: true, createdAt: serverTimestamp() };
+      const ref = await addDoc(collection(db, "services"), payload);
+      await loadAdmin();
+      fillSvc({ id: ref.id, title: d.title, category: d.category, price: d.price, desc: "", order: d.order, active: true });
+      toast("Service add ho gayi. Ab logo upload karein.");
+    }
+    return;
+  }
   if ((b = t2("[data-jedit]"))) { const j = adminJobs.find((x) => x.id === b.dataset.jedit); if (j) fillJob(j); return; }
   if ((b = t2("[data-jtoggle]"))) { const j = adminJobs.find((x) => x.id === b.dataset.jtoggle); if (j) { await updateDoc(doc(db, "jobs", j.id), { published: !j.published }); toast("Updated"); loadAdminExtras(); loadPublicContent(); } return; }
   if ((b = t2("[data-jdel]"))) { if (!confirm("Delete this job?")) return; await deleteDoc(doc(db, "jobs", b.dataset.jdel)); toast("Job deleted"); loadAdminExtras(); loadPublicContent(); return; }

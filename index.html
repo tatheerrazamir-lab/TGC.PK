@@ -1773,6 +1773,7 @@ async function loadAdmin() {
   } catch (e) { toast(e.message, "err"); }
 }
 function renderAdmin() {
+  try { renderSvcAdmin(); } catch (e) { showErr(e.message); }
   $("st-new").textContent = orders.filter((o) => o.status === "new").length;
   $("st-orders").textContent = orders.length;
   $("st-svc").textContent = adminServices.length;

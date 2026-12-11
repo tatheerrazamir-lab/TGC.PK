@@ -687,7 +687,8 @@ html.js .rv:not(.in){opacity:0;translate:0 40px}
             <div style="display:flex;gap:.6rem"><button class="btn btn-main" id="svc-save" type="submit">Save service</button><button class="btn btn-ghost" id="svc-clear" type="button">Clear</button></div>
           </form>
           <div class="panel"><h2 class="form-h">Services list</h2>
-          <button class="btn btn-ghost btn-sm" id="svc-import" type="button" style="margin-bottom:.8rem">Apply price list</button><div id="svc-list" class="list"></div></div>
+          <button class="btn btn-ghost btn-sm" id="svc-import" type="button" style="margin-bottom:.8rem">Apply price list</button><button class="btn btn-ghost btn-sm" id="svc-dedupe" type="button" style="margin-bottom:.8rem">Remove duplicate services</button>
+          <div id="svc-list" class="list"></div></div>
         </section>
 
         <!-- Portfolio -->
@@ -1454,8 +1455,16 @@ async function loadCatalog() {
   renderAll();
 }
 const liveServices = () => {
-  const list = services.length ? services : DEFAULT_SERVICES;
-  return list.filter((s) => s.active !== false).sort((a, b) => (a.order || 99) - (b.order || 99));
+  const src = services.length ? services : [];
+  const titlesInDb = new Set(src.map((s) => s.title));
+  const seen = new Map();
+  for (const s of src) {
+    if (s.active === false) continue;
+    const prev = seen.get(s.title);
+    if (!prev || (!prev.image && s.image)) seen.set(s.title, s);
+  }
+  for (const d of DEFAULT_SERVICES) if (!titlesInDb.has(d.title)) seen.set(d.title, d);
+  return [...seen.values()].sort((a, b) => (a.order || 99) - (b.order || 99));
 };
 
 const SERVICE_ABBR = {"Government Jobs Online Apply": "GOV", "Private Jobs Online Apply": "PVT", "Police Jobs Online Apply": "POLICE", "Army, Navy & Air Force Jobs Apply": "ARMY", "NTS, PTS, FPSC & PPSC Jobs Apply": "NTS", "AIOU Fresh Admission Assistance": "AIOU", "AIOU Continuing Admission Assistance": "AIOU", "Virtual University Admissions": "VU", "All Universities Online Admissions": "UNI", "College & School Admissions": "CLG", "Scholarship Applications": "SCHOL", "Online Examination Forms": "EXAM", "Online Registration": "REG", "Online Form Filling": "FORM", "Roll Number Slip Download": "ROLL", "Online Result Checking": "RESULT", "Professional CV & Resume Designing": "CV", "Urdu & English Typing": "TYPE", "Application Writing": "APPLY", "MS Word Services": "WORD", "MS Excel Services": "EXCEL", "Data Entry Services": "DATA", "PowerPoint Presentations": "PPT", "PDF to Word Conversion": "PDF", "Word to PDF Conversion": "DOC", "Document Formatting": "FORMAT", "Logo Designing": "LOGO", "Panaflex Designing": "PANA", "Business & Visiting Card Designing": "CARD", "Wedding Card Designing": "WEDDING", "Social Media Post Designing": "SOCIAL", "YouTube Thumbnail Designing": "YT", "Facebook Cover Designing": "FB", "Poster & Banner Designing": "POSTER", "Certificate Designing": "CERT", "Basic Business Branding": "BRAND", "Photo Editing": "EDIT", "Background Removal": "BG", "Basic Website Page Designing": "WEB", "UI/UX Designing (Per Screen)": "UX", "Mobile App UI Designing (Per Screen)": "MOBILE", "Other Online Digital Services": "DIGITAL", "Graphic Designing Course": "GRAPHIC", "Website Designing Course": "WEB", "UI/UX Designing Course": "UX", "Mobile App UI Designing Course": "APP", "Basic Computer Course": "PC", "MS Office Course": "OFFICE", "Canva Designing Course": "CANVA", "Adobe Photoshop Course": "PS", "Adobe Illustrator Course": "AI", "CorelDRAW Designing Course": "CDR", "Figma Designing Course": "FIGMA"};
@@ -2244,6 +2253,23 @@ document.addEventListener("click", async (e) => {
 });
 
 // import the 41 listed services into the database (existing titles are skipped)
+$("svc-dedupe").addEventListener("click", async () => {
+  const groups = new Map();
+  for (const s of adminServices) {
+    if (!groups.has(s.title)) groups.set(s.title, []);
+    groups.get(s.title).push(s);
+  }
+  let removed = 0;
+  try {
+    for (const list of groups.values()) {
+      if (list.length < 2) continue;
+      list.sort((a, b) => (b.image ? 1 : 0) - (a.image ? 1 : 0) || ms(a.createdAt) - ms(b.createdAt));
+      for (const extra of list.slice(1)) { await deleteDoc(doc(db, "services", extra.id)); removed++; }
+    }
+    toast(removed ? `${removed} duplicate services hata di gayi` : "Koi duplicate nahi mili");
+    loadAdmin();
+  } catch (err) { toast(err.message, "err"); }
+});
 $("svc-import").addEventListener("click", async () => {
   if (!confirm("This applies the price list: existing services get the new price and category, missing ones are added, and services not in the list will be hidden. Continue?")) return;
   const byTitle = new Map(adminServices.map((s) => [s.title, s]));

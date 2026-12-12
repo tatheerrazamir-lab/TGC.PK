@@ -395,6 +395,12 @@ input:focus,textarea:focus,select:focus{border-color:var(--brand)!important;box-
 .cv-block>b{display:block;margin-bottom:.6rem;color:var(--brand2)}
 @media(max-width:980px){.cv-wrap{grid-template-columns:1fr}.cv-side{position:static}}
 
+.cvp-box{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:16px;padding:1rem 1.1rem;margin:0 0 1.3rem;text-align:left;display:grid;gap:.8rem}
+.cvp-box small{display:block;opacity:.8;font-size:.8rem;margin-bottom:.1rem}
+.cvp-box b{font-size:1.2rem;letter-spacing:.5px;color:#fff}
+.cvp-actions{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap}
+.cvp-actions .btn-ghost{background:rgba(255,255,255,.9)!important}
+
 /* ---------- ANIMATION ---------- */
 html.js .rv:not(.in){opacity:0;translate:0 40px}
 .rv{transition:opacity .8s ease,translate .8s cubic-bezier(.2,.7,.2,1),transform .3s,box-shadow .3s}
@@ -963,6 +969,23 @@ html.js .rv:not(.in){opacity:0;translate:0 40px}
 
 <div id="lightbox" class="lightbox" hidden><button class="lb-x" id="lb-x" aria-label="Close"><svg class="ic" viewBox="0 0 24 24" style="width:20px;height:20px"><path d="M6 6l12 12M18 6L6 18"/></svg></button><img id="lb-img" alt="" /></div>
 <a class="wa-float" data-wa="" href="#" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5A11 11 0 0 0 3.2 17.3L2 22l4.8-1.2A11 11 0 0 0 20.5 3.5zM12 20a8.6 8.6 0 0 1-4.4-1.2l-.3-.2-2.8.7.8-2.7-.2-.3A8.6 8.6 0 1 1 12 20zm4.7-6.4c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a7 7 0 0 1-3.5-3.1c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3 1 2.6 1.1 2.8.1.2 1.9 3 4.7 4.2 2.7 1.1 2.7.7 3.2.7a2.7 2.7 0 0 0 1.8-1.3c.2-.4.2-.7.2-.8-.1-.1-.3-.2-.6-.3z"/></svg></a>
+
+<div id="cv-pop" class="sale-pop" hidden>
+  <div class="sale-card" role="dialog" aria-modal="true" aria-label="CV Maker fee">
+    <button class="sale-x" id="cv-pop-x" aria-label="Close">&times;</button>
+    <span class="sale-badge">CV MAKER FEE</span>
+    <h2 style="color:#fff">Rs. 250</h2>
+    <p>Pay via JazzCash to download your CV after approval.</p>
+    <div class="cvp-box">
+      <div><small>JazzCash number</small><b>0319 3833546</b></div>
+      <div><small>Account title</small><b>Tatheer Raza</b></div>
+    </div>
+    <div class="cvp-actions">
+      <button class="btn btn-ghost btn-sm" id="cv-pop-copy" type="button">Copy number</button>
+      <button class="btn btn-main" id="cv-pop-ok" type="button">Continue</button>
+    </div>
+  </div>
+</div>
 
 <div id="sale-pop" class="sale-pop" hidden>
   <div class="sale-card" role="dialog" aria-modal="true" aria-label="12.12 Sale">
@@ -1824,6 +1847,8 @@ function route() {
   if (page === "order") prepareOrder(new URLSearchParams(qs || "").get("s"));
   if (page === "courses") renderCourses();
   if (page === "cv") loadCvFromStore();
+  if (page === "cv") setTimeout(() => { $("cv-pop").hidden = false; }, 700);
+  else $("cv-pop").hidden = true;
   if (page === "home") setTimeout(() => { $("sale-pop").hidden = false; }, 1200);
   else $("sale-pop").hidden = true;
   if (page === "jobs" || page === "schemes") loadPublicContent();
@@ -1839,7 +1864,15 @@ const closeSale = () => { $("sale-pop").hidden = true; };
 $("sale-x").addEventListener("click", closeSale);
 $("sale-go").addEventListener("click", closeSale);
 $("sale-pop").addEventListener("click", (e) => { if (e.target.id === "sale-pop") closeSale(); });
-document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeSale(); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeSale(); $("cv-pop").hidden = true; } });
+const closeCvPop = () => { $("cv-pop").hidden = true; };
+$("cv-pop-x").addEventListener("click", closeCvPop);
+$("cv-pop-ok").addEventListener("click", closeCvPop);
+$("cv-pop").addEventListener("click", (e) => { if (e.target.id === "cv-pop") closeCvPop(); });
+$("cv-pop-copy").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText("03193833546"); toast("JazzCash number copy ho gaya"); }
+  catch { toast("Number copy nahi ho saka. Manually likh lein: 03193833546", "err"); }
+});
 
 // scroll reveal (both directions)
 const revealIO = new IntersectionObserver((entries) => {

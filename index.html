@@ -401,6 +401,13 @@ input:focus,textarea:focus,select:focus{border-color:var(--brand)!important;box-
 .cvp-actions{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap}
 .cvp-actions .btn-ghost{background:rgba(255,255,255,.9)!important}
 
+.ph-wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:2rem;align-items:start}
+.ph-right{display:grid;gap:1.2rem;position:sticky;top:96px}
+.ph-right .panel{padding:1.4rem}
+.ph-canvas{width:100%;height:auto;max-height:520px;object-fit:contain;border-radius:14px;border:1px solid var(--line);background:#fff;cursor:grab;touch-action:none;display:block;margin:.4rem auto 0}
+.ph-canvas:active{cursor:grabbing}
+@media(max-width:980px){.ph-wrap{grid-template-columns:1fr}.ph-right{position:static}}
+
 /* ---------- ANIMATION ---------- */
 html.js .rv:not(.in){opacity:0;translate:0 40px}
 .rv{transition:opacity .8s ease,translate .8s cubic-bezier(.2,.7,.2,1),transform .3s,box-shadow .3s}
@@ -442,6 +449,7 @@ html.js .rv:not(.in){opacity:0;translate:0 40px}
       <a href="#jobs" data-page="jobs">Jobs</a>
       <a href="#schemes" data-page="schemes">Schemes</a>
       <a href="#cv" data-page="cv">CV Maker</a>
+      <a href="#photo" data-page="photo">ID Photo</a>
       <a href="#about" data-page="about">About</a>
       <a href="#contact" data-page="contact">Contact</a>
       <a href="#order" data-page="order" class="btn btn-main btn-sm" style="color:#fff">Order Now</a>
@@ -637,6 +645,49 @@ html.js .rv:not(.in){opacity:0;translate:0 40px}
           <p id="cv-status-text" class="muted" style="margin:0 0 .8rem"></p>
           <div class="acts-row"><button id="cv-check" class="btn btn-ghost" type="button">Check status</button><button id="cv-download" class="btn btn-main" type="button" disabled>Download CV (PDF)</button></div>
           <p class="muted" style="font-size:.82rem;margin:.8rem 0 0">In the print window, choose <b>Save as PDF</b> to download the file.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ================= FREE ID PHOTO MAKER ================= -->
+<main id="p-photo" class="page" hidden>
+  <div class="phead"><div class="wrap"><h1>Free ID Photo Maker</h1><p>Upload your photo. The size is set automatically, the photo is made clearer, and you can print it in high quality. Free of cost.</p></div></div>
+  <section class="sec">
+    <div class="wrap ph-wrap">
+      <div class="panel fx">
+        <div class="fsec"><span class="fnum">1</span><h3>Upload your photo</h3></div>
+        <label class="field">Photo (JPG or PNG)<input id="ph-file" type="file" accept="image/*" /></label>
+        <div class="fsec"><span class="fnum">2</span><h3>Choose the size</h3></div>
+        <label class="field">Size<select id="ph-size">
+          <option value="35x45">CNIC / Passport (35 x 45 mm)</option>
+          <option value="2x2">Visa / Small (2 x 2 inch)</option>
+          <option value="50x70">Large (50 x 70 mm)</option>
+        </select></label>
+        <div class="fsec"><span class="fnum">3</span><h3>Make it clear</h3></div>
+        <label class="field">Zoom (drag the photo on the preview to position it)<input id="ph-zoom" type="range" min="1" max="3" step="0.01" value="1" /></label>
+        <label class="field">Brightness<input id="ph-bright" type="range" min="80" max="130" value="105" /></label>
+        <label class="field">Sharpness<input id="ph-sharp" type="range" min="0" max="100" value="50" /></label>
+        <label class="field">Background<select id="ph-bg">
+          <option value="white">White</option>
+          <option value="blue">Light blue</option>
+        </select></label>
+        <label class="field" style="display:flex;gap:.6rem;align-items:center"><input id="ph-bw" type="checkbox" style="width:auto;margin:0" /> Black &amp; white</label>
+      </div>
+      <div class="ph-right">
+        <div class="panel">
+          <h3 class="form-h">Preview</h3>
+          <canvas id="ph-canvas" class="ph-canvas"></canvas>
+          <p id="ph-info" class="muted" style="margin:.8rem 0 0"></p>
+        </div>
+        <div class="panel">
+          <div class="acts-row">
+            <button id="ph-png" class="btn btn-main" type="button">Download PNG (300 DPI)</button>
+            <button id="ph-jpg" class="btn btn-ghost" type="button">Download JPG</button>
+            <button id="ph-print" class="btn btn-ghost" type="button">Print sheet (A4)</button>
+          </div>
+          <p class="muted" style="font-size:.85rem;margin:.9rem 0 0">Print sheet mein 20 copies hongi, exact size mein. Print karte waqt "Actual size" ya "100%" chunein.</p>
         </div>
       </div>
     </div>
@@ -1837,7 +1888,7 @@ function orderAlertText() {
   ].join("\n");
 }
 // ---------- routing ----------
-const PAGES = ["home", "services", "portfolio", "jobs", "schemes", "courses", "cv", "order", "about", "contact", "admin"];
+const PAGES = ["home", "services", "portfolio", "jobs", "schemes", "courses", "cv", "photo", "order", "about", "contact", "admin"];
 function route() {
   const [path, qs] = location.hash.slice(1).split("?");
   const page = PAGES.includes(path) ? path : "home";
@@ -1847,13 +1898,14 @@ function route() {
   if (page === "order") prepareOrder(new URLSearchParams(qs || "").get("s"));
   if (page === "courses") renderCourses();
   if (page === "cv") loadCvFromStore();
+  if (page === "photo") phUpdate();
   if (page === "cv") setTimeout(() => { $("cv-pop").hidden = false; }, 700);
   else $("cv-pop").hidden = true;
   if (page === "home") setTimeout(() => { $("sale-pop").hidden = false; }, 1200);
   else $("sale-pop").hidden = true;
   if (page === "jobs" || page === "schemes") loadPublicContent();
   if (page === "admin") checkAdmin();
-  const titles = { home: "", services: "Services", portfolio: "Portfolio", jobs: "Jobs", schemes: "Government Schemes", courses: "Online Courses", cv: "CV Maker", order: "Order", about: "About", contact: "Contact", admin: "Admin" };
+  const titles = { home: "", services: "Services", portfolio: "Portfolio", jobs: "Jobs", schemes: "Government Schemes", courses: "Online Courses", cv: "CV Maker", photo: "Free ID Photo", order: "Order", about: "About", contact: "Contact", admin: "Admin" };
   document.title = titles[page] ? `${titles[page]} | ${settings.shopName}` : settings.shopName;
   window.scrollTo(0, 0);
   setTimeout(revealNow, 50);
@@ -2812,6 +2864,127 @@ document.getElementById("cv-admin-list").addEventListener("click", async (e) => 
     if (b.dataset.cvdel) { if (!confirm("Ye CV delete karni hai?")) return; await deleteDoc(doc(db, "cvs", b.dataset.cvdel)); toast("CV delete ho gayi"); }
     loadAdminCvs();
   } catch (err) { toast(err.message, "err"); }
+});
+
+// =====================================================
+// FREE ID PHOTO MAKER (runs fully in the browser)
+// =====================================================
+const PH_SIZES = { "35x45": [35, 45], "2x2": [50.8, 50.8], "50x70": [50, 70] };
+let phImg = null, phZoom = 1, phOx = 0, phOy = 0;
+function phDims() {
+  const [mw, mh] = PH_SIZES[$("ph-size").value];
+  return { W: Math.round((mw / 25.4) * 300), H: Math.round((mh / 25.4) * 300) };
+}
+function phSharpen(ctx, W, H, a) {
+  const src = ctx.getImageData(0, 0, W, H);
+  const d = src.data;
+  const out = ctx.createImageData(W, H);
+  const o = out.data;
+  o.set(d);
+  for (let y = 1; y < H - 1; y++) {
+    for (let x = 1; x < W - 1; x++) {
+      const i = (y * W + x) * 4;
+      for (let c = 0; c < 3; c++) {
+        const v = (1 + 4 * a) * d[i + c] - a * (d[i - 4 + c] + d[i + 4 + c] + d[i - W * 4 + c] + d[i + W * 4 + c]);
+        o[i + c] = v < 0 ? 0 : v > 255 ? 255 : v;
+      }
+    }
+  }
+  ctx.putImageData(out, 0, 0);
+}
+function phRender(canvas, W, H) {
+  const ctx = canvas.getContext("2d");
+  canvas.width = W;
+  canvas.height = H;
+  ctx.fillStyle = $("ph-bg").value === "blue" ? "#dbeafe" : "#ffffff";
+  ctx.fillRect(0, 0, W, H);
+  if (!phImg) {
+    ctx.fillStyle = "#64748b";
+    ctx.font = `${Math.round(W / 14)}px Arial`;
+    ctx.textAlign = "center";
+    ctx.fillText("Upload a photo to start", W / 2, H / 2);
+    return;
+  }
+  const base = Math.max(W / phImg.width, H / phImg.height) * phZoom;
+  const dw = phImg.width * base, dh = phImg.height * base;
+  const x = (W - dw) / 2 + phOx * W, y = (H - dh) / 2 + phOy * H;
+  const bw = $("ph-bw").checked;
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = "high";
+  ctx.filter = `brightness(${$("ph-bright").value / 100}) contrast(1.08) ${bw ? "grayscale(1)" : "saturate(1.08)"}`;
+  ctx.drawImage(phImg, x, y, dw, dh);
+  ctx.filter = "none";
+  const s = $("ph-sharp").value / 100;
+  if (s > 0) phSharpen(ctx, W, H, s * 0.8);
+}
+function phUpdate() {
+  const { W, H } = phDims();
+  phRender($("ph-canvas"), W, H);
+  if (!phImg) { $("ph-info").textContent = "Photo upload karein. Size automatically set ho jayega."; return; }
+  const base = Math.max(W / phImg.width, H / phImg.height);
+  const warn = base > 1.5 ? " Warning: photo chhoti hai, print blurry ho sakta hai. Clear photo upload karein." : "";
+  $("ph-info").textContent = `Output: ${W} x ${H} px (300 DPI).${warn}`;
+}
+const phCanvas = document.getElementById("ph-canvas");
+let phDrag = null;
+phCanvas.addEventListener("pointerdown", (e) => {
+  if (!phImg) return;
+  phDrag = { x: e.clientX, y: e.clientY, ox: phOx, oy: phOy };
+  phCanvas.setPointerCapture(e.pointerId);
+});
+phCanvas.addEventListener("pointermove", (e) => {
+  if (!phDrag) return;
+  const r = phCanvas.getBoundingClientRect();
+  const kx = phCanvas.width / r.width, ky = phCanvas.height / r.height;
+  phOx = phDrag.ox + ((e.clientX - phDrag.x) * kx) / phCanvas.width;
+  phOy = phDrag.oy + ((e.clientY - phDrag.y) * ky) / phCanvas.height;
+  phUpdate();
+});
+phCanvas.addEventListener("pointerup", () => { phDrag = null; });
+phCanvas.addEventListener("pointercancel", () => { phDrag = null; });
+document.getElementById("ph-file").addEventListener("change", (e) => {
+  const f = e.target.files[0];
+  if (!f) return;
+  const img = new Image();
+  img.onload = () => { phImg = img; phZoom = 1; phOx = 0; phOy = 0; $("ph-zoom").value = 1; phUpdate(); };
+  img.onerror = () => toast("Ye image valid nahi hai", "err");
+  img.src = URL.createObjectURL(f);
+});
+["ph-size", "ph-zoom", "ph-bright", "ph-sharp", "ph-bg", "ph-bw"].forEach((id) => {
+  document.getElementById(id).addEventListener("input", (e) => {
+    if (id === "ph-zoom") phZoom = +e.target.value;
+    phUpdate();
+  });
+  document.getElementById(id).addEventListener("change", () => phUpdate());
+});
+function phExport(type) {
+  if (!phImg) { toast("Pehle photo upload karein", "err"); return; }
+  const { W, H } = phDims();
+  const c = document.createElement("canvas");
+  phRender(c, W, H);
+  c.toBlob((blob) => {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `id-photo-${$("ph-size").value}.${type}`;
+    a.click();
+  }, type === "png" ? "image/png" : "image/jpeg", 0.95);
+}
+document.getElementById("ph-png").addEventListener("click", () => phExport("png"));
+document.getElementById("ph-jpg").addEventListener("click", () => phExport("jpg"));
+document.getElementById("ph-print").addEventListener("click", () => {
+  if (!phImg) { toast("Pehle photo upload karein", "err"); return; }
+  const { W, H } = phDims();
+  const c = document.createElement("canvas");
+  phRender(c, W, H);
+  const url = c.toDataURL("image/jpeg", 0.95);
+  const [mw, mh] = PH_SIZES[$("ph-size").value];
+  const cells = Array.from({ length: 20 }, () => `<img src="${url}" style="width:${mw}mm;height:${mh}mm">`).join("");
+  const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><style>@page{size:A4;margin:10mm}body{margin:0}.g{display:flex;flex-wrap:wrap;gap:3mm;width:190mm}img{display:block;border:.2mm dashed #999}</style></head><body><div class="g">${cells}</div></body></html>`;
+  const f = document.createElement("iframe");
+  f.style.cssText = "position:fixed;right:0;bottom:0;width:0;height:0;border:0";
+  f.srcdoc = html;
+  f.onload = () => { try { f.contentWindow.focus(); f.contentWindow.print(); } catch {} setTimeout(() => f.remove(), 4000); };
+  document.body.appendChild(f);
 });
 
 // ---------- start ----------

@@ -380,6 +380,21 @@ input:focus,textarea:focus,select:focus{border-color:var(--brand)!important;box-
 .pay-row b{color:#0b1220;font-size:1rem}
 .pay-row .btn{padding:.4rem .9rem}
 
+.cv-wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:2rem;align-items:start}
+.cv-side{position:sticky;top:96px;display:grid;gap:1.2rem}
+.cv-side .panel{padding:1.4rem}
+.cv-frame{width:100%;height:520px;border:1px solid var(--line);border-radius:14px;background:#fff;margin:.4rem 0 1rem}
+.cv-colors{display:flex;flex-wrap:wrap;gap:.55rem;margin-bottom:.4rem}
+.cv-colors button{width:30px;height:30px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px #cbd5e1;cursor:pointer;padding:0}
+.cv-colors button.on{box-shadow:0 0 0 3px var(--ink)}
+.cv-actions{display:flex;gap:.6rem}
+.cv-actions .btn{flex:1}
+.acts-row{display:flex;gap:.6rem;flex-wrap:wrap}
+.acts-row .btn{flex:1}
+.cv-block{background:rgba(15,118,110,.05);border-radius:16px;padding:1rem 1rem .4rem;margin-bottom:1rem;border:1px dashed #cbd5e1}
+.cv-block>b{display:block;margin-bottom:.6rem;color:var(--brand2)}
+@media(max-width:980px){.cv-wrap{grid-template-columns:1fr}.cv-side{position:static}}
+
 /* ---------- ANIMATION ---------- */
 html.js .rv:not(.in){opacity:0;translate:0 40px}
 .rv{transition:opacity .8s ease,translate .8s cubic-bezier(.2,.7,.2,1),transform .3s,box-shadow .3s}
@@ -420,6 +435,7 @@ html.js .rv:not(.in){opacity:0;translate:0 40px}
       <a href="#portfolio" data-page="portfolio">Portfolio</a>
       <a href="#jobs" data-page="jobs">Jobs</a>
       <a href="#schemes" data-page="schemes">Schemes</a>
+      <a href="#cv" data-page="cv">CV Maker</a>
       <a href="#about" data-page="about">About</a>
       <a href="#contact" data-page="contact">Contact</a>
       <a href="#order" data-page="order" class="btn btn-main btn-sm" style="color:#fff">Order Now</a>
@@ -567,6 +583,60 @@ html.js .rv:not(.in){opacity:0;translate:0 40px}
   </section>
 </main>
 
+<!-- ================= CV MAKER ================= -->
+<main id="p-cv" class="page" hidden>
+  <div class="phead"><div class="wrap"><h1>CV Maker</h1><p>Create a professional CV in minutes. Pick a colour, check the preview, then download after payment.</p></div></div>
+  <section class="sec">
+    <div class="wrap cv-wrap">
+      <form id="cv-form" class="panel fx">
+        <div class="fsec"><span class="fnum">1</span><h3>Personal details</h3></div>
+        <label class="field">Full name *<input id="cv-name" type="text" /></label>
+        <label class="field">Job title<input id="cv-title" type="text" placeholder="Marketing Manager" /></label>
+        <div class="row2"><label class="field">Phone *<input id="cv-phone" type="tel" /></label><label class="field">Email *<input id="cv-email" type="email" /></label></div>
+        <div class="row2"><label class="field">Address<input id="cv-address" type="text" /></label><label class="field">Website<input id="cv-web" type="text" /></label></div>
+        <label class="field">Photo (optional)<input id="cv-photo" type="file" accept="image/*" /></label>
+        <div class="fsec"><span class="fnum">2</span><h3>Profile</h3></div>
+        <label class="field">About you<textarea id="cv-profile" rows="4" placeholder="Short professional summary"></textarea></label>
+        <div class="fsec"><span class="fnum">3</span><h3>Work experience</h3></div>
+        <div class="cv-block"><b>Experience 1</b><label class="field">Company<input id="cv-e0-co" type="text" /></label><label class="field">Role / Position<input id="cv-e0-role" type="text" /></label><label class="field">Period<input id="cv-e0-per" type="text" placeholder="2023 - Present" /></label><label class="field">Key points (one per line)<textarea id="cv-e0-pts" rows="3"></textarea></label></div><div class="cv-block"><b>Experience 2</b><label class="field">Company<input id="cv-e1-co" type="text" /></label><label class="field">Role / Position<input id="cv-e1-role" type="text" /></label><label class="field">Period<input id="cv-e1-per" type="text" placeholder="2023 - Present" /></label><label class="field">Key points (one per line)<textarea id="cv-e1-pts" rows="3"></textarea></label></div><div class="cv-block"><b>Experience 3</b><label class="field">Company<input id="cv-e2-co" type="text" /></label><label class="field">Role / Position<input id="cv-e2-role" type="text" /></label><label class="field">Period<input id="cv-e2-per" type="text" placeholder="2023 - Present" /></label><label class="field">Key points (one per line)<textarea id="cv-e2-pts" rows="3"></textarea></label></div>
+        <div class="fsec"><span class="fnum">4</span><h3>Education</h3></div>
+        <div class="cv-block"><b>Education 1</b><label class="field">Degree<input id="cv-d0-deg" type="text" /></label><label class="field">School / University<input id="cv-d0-sch" type="text" /></label><label class="field">Period<input id="cv-d0-per" type="text" /></label><label class="field">GPA (optional)<input id="cv-d0-gpa" type="text" /></label></div><div class="cv-block"><b>Education 2</b><label class="field">Degree<input id="cv-d1-deg" type="text" /></label><label class="field">School / University<input id="cv-d1-sch" type="text" /></label><label class="field">Period<input id="cv-d1-per" type="text" /></label><label class="field">GPA (optional)<input id="cv-d1-gpa" type="text" /></label></div>
+        <div class="fsec"><span class="fnum">5</span><h3>Skills and languages</h3></div>
+        <label class="field">Skills (one per line)<textarea id="cv-skills" rows="4"></textarea></label>
+        <label class="field">Languages (one per line)<textarea id="cv-langs" rows="3" placeholder="English (Fluent)"></textarea></label>
+        <div class="fsec"><span class="fnum">6</span><h3>Reference</h3></div>
+        <label class="field">Reference name<input id="cv-r-name" type="text" /></label>
+        <div class="row2"><label class="field">Role / company<input id="cv-r-role" type="text" /></label><label class="field">Phone<input id="cv-r-phone" type="text" /></label></div>
+        <label class="field">Email<input id="cv-r-email" type="email" /></label>
+      </form>
+
+      <div class="cv-side">
+        <div class="panel">
+          <h3 class="form-h">Choose a colour</h3>
+          <div id="cv-colors" class="cv-colors"></div>
+          <iframe id="cv-frame" class="cv-frame" title="CV preview"></iframe>
+          <div class="cv-actions"><button id="cv-save" class="btn btn-main" type="button">Save and get payment details</button></div>
+        </div>
+        <div id="cv-pay" class="panel" hidden>
+          <h3 class="form-h">Payment</h3>
+          <p class="muted" style="margin:0 0 .8rem">Send <b>Rs. 250</b> via JazzCash to <b>0319 3833546</b> (account title: <b>Tatheer Raza</b>). Then enter the transaction ID below and submit.</p>
+          <form id="cv-pay-form">
+            <label class="field">Transaction ID *<input id="cv-txn" type="text" /></label>
+            <label class="field">Your phone (the one you paid from) *<input id="cv-payphone" type="tel" /></label>
+            <button class="btn btn-main" type="submit" style="width:100%">Submit payment request</button>
+          </form>
+        </div>
+        <div id="cv-status" class="panel" hidden>
+          <h3 class="form-h">Download</h3>
+          <p id="cv-status-text" class="muted" style="margin:0 0 .8rem"></p>
+          <div class="acts-row"><button id="cv-check" class="btn btn-ghost" type="button">Check status</button><button id="cv-download" class="btn btn-main" type="button" disabled>Download CV (PDF)</button></div>
+          <p class="muted" style="font-size:.82rem;margin:.8rem 0 0">In the print window, choose <b>Save as PDF</b> to download the file.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
 <!-- ================= ORDER ================= -->
 <main id="p-order" class="page" hidden>
   <div class="phead"><div class="wrap"><h1>Place an order</h1><p>Fill the form below. We will confirm your order and contact you.</p></div></div>
@@ -696,6 +766,7 @@ html.js .rv:not(.in){opacity:0;translate:0 40px}
           <button class="tab" data-tab="jobs">Jobs</button>
           <button class="tab" data-tab="schemes">Schemes</button>
           <button class="tab" data-tab="theme">Theme</button>
+          <button class="tab" data-tab="cvs">CVs</button>
           <button class="tab" data-tab="settings">Shop settings</button>
         </div>
 
@@ -832,6 +903,15 @@ html.js .rv:not(.in){opacity:0;translate:0 40px}
             <h2 class="form-h">Website theme</h2>
             <p class="muted" style="margin:0">Choose one of the 5 themes. The chosen theme applies to the whole website.</p>
             <div id="th-grid" class="th-grid"></div>
+          </div>
+        </section>
+
+        <!-- CVs -->
+        <section data-panel="cvs" class="adm-grid" hidden>
+          <div class="panel" style="grid-column:1/-1">
+            <h2 class="form-h">CV requests</h2>
+            <p class="muted" style="margin:0 0 1rem">Payment ki tasdeeq karne ke baad <b>Approve</b> dabayein. Customer ko download ka option mil jayega. Aap khud bhi <b>Download PDF</b> kar sakte hain.</p>
+            <div id="cv-admin-list" class="list"></div>
           </div>
         </section>
 
@@ -1734,7 +1814,7 @@ function orderAlertText() {
   ].join("\n");
 }
 // ---------- routing ----------
-const PAGES = ["home", "services", "portfolio", "jobs", "schemes", "courses", "order", "about", "contact", "admin"];
+const PAGES = ["home", "services", "portfolio", "jobs", "schemes", "courses", "cv", "order", "about", "contact", "admin"];
 function route() {
   const [path, qs] = location.hash.slice(1).split("?");
   const page = PAGES.includes(path) ? path : "home";
@@ -1743,11 +1823,12 @@ function route() {
   $("links").classList.remove("open");
   if (page === "order") prepareOrder(new URLSearchParams(qs || "").get("s"));
   if (page === "courses") renderCourses();
+  if (page === "cv") loadCvFromStore();
   if (page === "home") setTimeout(() => { $("sale-pop").hidden = false; }, 1200);
   else $("sale-pop").hidden = true;
   if (page === "jobs" || page === "schemes") loadPublicContent();
   if (page === "admin") checkAdmin();
-  const titles = { home: "", services: "Services", portfolio: "Portfolio", jobs: "Jobs", schemes: "Government Schemes", courses: "Online Courses", order: "Order", about: "About", contact: "Contact", admin: "Admin" };
+  const titles = { home: "", services: "Services", portfolio: "Portfolio", jobs: "Jobs", schemes: "Government Schemes", courses: "Online Courses", cv: "CV Maker", order: "Order", about: "About", contact: "Contact", admin: "Admin" };
   document.title = titles[page] ? `${titles[page]} | ${settings.shopName}` : settings.shopName;
   window.scrollTo(0, 0);
   setTimeout(revealNow, 50);
@@ -1807,6 +1888,7 @@ $$(".tab").forEach((t) => t.addEventListener("click", () => {
   $$(".tab").forEach((x) => x.classList.toggle("on", x === t));
   $$("[data-panel]").forEach((p) => (p.hidden = p.dataset.panel !== adminTab));
   if (adminTab === "settings") fillSettingsForm();
+  if (adminTab === "cvs") loadAdminCvs();
   if (adminTab === "banner") fillBannerForm();
 }));
 
@@ -2490,6 +2572,213 @@ document.getElementById("svc-search").addEventListener("input", (e) => {
 document.getElementById("jc-copy").addEventListener("click", async () => {
   try { await navigator.clipboard.writeText("03193833546"); toast("JazzCash number copy ho gaya"); }
   catch { toast("Number copy nahi ho saka. Manually likh lein: 03193833546", "err"); }
+});
+
+// =====================================================
+// CV MAKER
+// =====================================================
+const CV_COLORS = [["Navy","#2f3e56"],["Teal","#0f766e"],["Green","#15803d"],["Forest","#14532d"],["Olive","#3f6212"],["Brown","#7c2d12"],["Maroon","#991b1b"],["Rose","#be123c"],["Plum","#701a75"],["Violet","#4c1d95"],["Royal","#1e40af"],["Ocean","#0369a1"],["Slate","#334155"],["Charcoal","#111827"],["Amber","#b45309"]];
+let cvId = localStorage.getItem("tg-cv-id") || "";
+let cvColor = "#2f3e56";
+let cvPhoto = "";
+
+function cvLines(s) { return String(s || "").split(/\r?\n/).map((x) => x.trim()).filter(Boolean); }
+function readCv() {
+  const v = (id) => ($(id).value || "").trim();
+  return {
+    name: v("cv-name"), title: v("cv-title"), phone: v("cv-phone"), email: v("cv-email"),
+    address: v("cv-address"), web: v("cv-web"), profile: $("cv-profile").value.trim(),
+    exp: [0, 1, 2].map((i) => ({ co: v(`cv-e${i}-co`), role: v(`cv-e${i}-role`), per: v(`cv-e${i}-per`), pts: $(`cv-e${i}-pts`).value })),
+    edu: [0, 1].map((i) => ({ deg: v(`cv-d${i}-deg`), sch: v(`cv-d${i}-sch`), per: v(`cv-d${i}-per`), gpa: v(`cv-d${i}-gpa`) })),
+    skills: $("cv-skills").value, langs: $("cv-langs").value,
+    ref: { name: v("cv-r-name"), role: v("cv-r-role"), phone: v("cv-r-phone"), email: v("cv-r-email") },
+    photo: cvPhoto, color: cvColor
+  };
+}
+function fillCv(d) {
+  const set = (id, val) => { $(id).value = val || ""; };
+  set("cv-name", d.name); set("cv-title", d.title); set("cv-phone", d.phone); set("cv-email", d.email);
+  set("cv-address", d.address); set("cv-web", d.web); set("cv-profile", d.profile);
+  (d.exp || []).forEach((e, i) => { set(`cv-e${i}-co`, e.co); set(`cv-e${i}-role`, e.role); set(`cv-e${i}-per`, e.per); set(`cv-e${i}-pts`, e.pts); });
+  (d.edu || []).forEach((e, i) => { set(`cv-d${i}-deg`, e.deg); set(`cv-d${i}-sch`, e.sch); set(`cv-d${i}-per`, e.per); set(`cv-d${i}-gpa`, e.gpa); });
+  set("cv-skills", d.skills); set("cv-langs", d.langs);
+  set("cv-r-name", (d.ref || {}).name); set("cv-r-role", (d.ref || {}).role); set("cv-r-phone", (d.ref || {}).phone); set("cv-r-email", (d.ref || {}).email);
+  cvPhoto = d.photo || ""; cvColor = d.color || cvColor;
+  renderCvColors(); refreshCv();
+}
+function cvHtml(d) {
+  const c = d.color || "#2f3e56";
+  const li = (arr) => arr.map((x) => `<li>${esc(x)}</li>`).join("");
+  const exp = (d.exp || []).filter((x) => x.co || x.role).map((x) => `
+    <div class="item"><div class="row"><span class="co">${esc(x.co)}</span><span class="per">${esc(x.per)}</span></div>
+    <div class="rl">${esc(x.role)}</div><ul>${li(cvLines(x.pts))}</ul></div>`).join("");
+  const edu = (d.edu || []).filter((x) => x.deg || x.sch).map((x) => `
+    <div class="item"><div class="row"><span class="co">${esc(x.deg)}</span><span class="per">${esc(x.per)}</span></div>
+    <div class="rl">${esc(x.sch)}</div>${x.gpa ? `<div class="rl"><b>GPA:</b> ${esc(x.gpa)}</div>` : ""}</div>`).join("");
+  const photo = d.photo ? `<img src="${d.photo}" alt="" />` : "";
+  const ref = d.ref || {};
+  return `<!DOCTYPE html><html><head><meta charset="utf-8"><title>${esc(d.name || "CV")}</title><style>
+  @page{size:A4;margin:0}
+  *{box-sizing:border-box}
+  body{margin:0;background:#fff}
+  .cv{width:210mm;height:297mm;position:relative;overflow:hidden;font-family:Arial,Helvetica,sans-serif;color:#222;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .hd{height:70mm;background:${c};position:relative;color:#fff}
+  .ph{position:absolute;left:14mm;top:40mm;width:48mm;height:48mm;border-radius:50%;border:2.5mm solid #fff;overflow:hidden;z-index:2;background:#cfd3da}
+  .ph img{width:100%;height:100%;object-fit:cover;display:block}
+  .nm{position:absolute;left:72mm;top:22mm;right:12mm}
+  .nm h1{margin:0;font-size:30pt;letter-spacing:1px;line-height:1.1;text-transform:uppercase}
+  .nm p{margin:3mm 0 0;font-size:13pt;letter-spacing:2px;text-transform:uppercase}
+  .bd{display:flex;height:227mm}
+  .side{width:72mm;background:#e8eaee;padding:55mm 9mm 8mm 10mm}
+  .main{flex:1;padding:14mm 12mm 8mm 14mm}
+  h3,h2{margin:6mm 0 3mm;font-size:11pt;letter-spacing:2.5px;color:${c};border-bottom:.7mm solid ${c};padding-bottom:1.6mm}
+  .side h3:first-child,.main h2:first-child{margin-top:0}
+  p{margin:0;font-size:9.5pt;line-height:1.55}
+  ul{margin:0;padding-left:4mm;font-size:9.5pt;line-height:1.5}
+  .side ul{list-style:disc}
+  .ct{font-size:9.5pt;margin:0 0 2.5mm;line-height:1.4;word-break:break-word}
+  .item{margin-bottom:4.5mm}
+  .row{display:flex;justify-content:space-between;gap:4mm}
+  .co{font-weight:700;font-size:10.5pt}
+  .per{font-size:9pt;color:#555;white-space:nowrap}
+  .rl{font-size:9.8pt;color:#444;margin-top:.8mm}
+  </style></head><body><div class="cv">
+    <div class="hd"><div class="ph">${photo}</div>
+      <div class="nm"><h1>${esc(d.name || "Your Name")}</h1><p>${esc(d.title || "")}</p></div></div>
+    <div class="bd">
+      <aside class="side">
+        <h3>CONTACT</h3>
+        ${d.phone ? `<p class="ct">${esc(d.phone)}</p>` : ""}
+        ${d.email ? `<p class="ct">${esc(d.email)}</p>` : ""}
+        ${d.address ? `<p class="ct">${esc(d.address)}</p>` : ""}
+        ${d.web ? `<p class="ct">${esc(d.web)}</p>` : ""}
+        <h3>SKILLS</h3><ul>${li(cvLines(d.skills))}</ul>
+        <h3>LANGUAGES</h3><ul>${li(cvLines(d.langs))}</ul>
+        ${ref.name ? `<h3>REFERENCE</h3><p class="ct"><b>${esc(ref.name)}</b></p>${ref.role ? `<p class="ct">${esc(ref.role)}</p>` : ""}${ref.phone ? `<p class="ct">${esc(ref.phone)}</p>` : ""}${ref.email ? `<p class="ct">${esc(ref.email)}</p>` : ""}` : ""}
+      </aside>
+      <main class="main">
+        ${d.profile ? `<h2>PROFILE</h2><p>${esc(d.profile)}</p>` : ""}
+        ${exp ? `<h2>WORK EXPERIENCE</h2>${exp}` : ""}
+        ${edu ? `<h2>EDUCATION</h2>${edu}` : ""}
+      </main>
+    </div>
+  </div></body></html>`;
+}
+function refreshCv() { $("cv-frame").srcdoc = cvHtml(readCv()); }
+function renderCvColors() {
+  $("cv-colors").innerHTML = CV_COLORS.map(([n, hex]) => `<button type="button" title="${n}" data-cvc="${hex}" class="${hex === cvColor ? "on" : ""}" style="background:${hex}"></button>`).join("");
+}
+$("cv-colors").addEventListener("click", () => {});
+document.getElementById("cv-colors").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-cvc]");
+  if (!b) return;
+  cvColor = b.dataset.cvc;
+  renderCvColors(); refreshCv();
+});
+let cvTimer;
+document.getElementById("cv-form").addEventListener("input", () => { clearTimeout(cvTimer); cvTimer = setTimeout(refreshCv, 250); });
+document.getElementById("cv-photo").addEventListener("change", async (e) => {
+  const f = e.target.files[0];
+  if (!f) return;
+  try { cvPhoto = await imageToDataUrl(f, 700, 0.85); refreshCv(); }
+  catch (err) { toast(err.message, "err"); }
+});
+function printCv(d) {
+  const f = document.createElement("iframe");
+  f.style.cssText = "position:fixed;right:0;bottom:0;width:0;height:0;border:0";
+  f.srcdoc = cvHtml(d);
+  f.onload = () => { try { f.contentWindow.focus(); f.contentWindow.print(); } catch (e) { toast("Print nahi ho saka: " + e.message, "err"); } setTimeout(() => f.remove(), 4000); };
+  document.body.appendChild(f);
+}
+async function showCvStatus() {
+  if (!cvId) return;
+  try {
+    const s = await getDoc(doc(db, "cvs", cvId));
+    if (!s.exists()) { $("cv-status").hidden = true; return; }
+    const st = s.data().status;
+    $("cv-pay").hidden = st === "approved";
+    $("cv-status").hidden = false;
+    $("cv-status-text").textContent = st === "approved"
+      ? "Approved. Ab aap apni CV download kar sakte hain."
+      : st === "requested" ? "Payment request mil gayi hai. Admin jald approve karega. Thori dair baad status check karein."
+      : "Abhi payment submit nahi hui. Payment ke baad request bhejein.";
+    $("cv-download").disabled = st !== "approved";
+  } catch (err) { toast(err.message, "err"); }
+}
+async function loadCvFromStore() {
+  renderCvColors();
+  if (!cvId) { refreshCv(); return; }
+  try {
+    const s = await getDoc(doc(db, "cvs", cvId));
+    if (s.exists()) { fillCv(s.data()); $("cv-pay").hidden = false; showCvStatus(); }
+    else { localStorage.removeItem("tg-cv-id"); cvId = ""; refreshCv(); }
+  } catch { refreshCv(); }
+}
+$("cv-save").addEventListener("click", async () => {
+  const d = readCv();
+  if (!d.name || !d.phone || !d.email) { toast("Name, phone aur email zaroori hain", "err"); return; }
+  try {
+    if (cvId) {
+      const cur = await getDoc(doc(db, "cvs", cvId));
+      if (cur.exists() && cur.data().status === "approved") { toast("Ye CV approved hai. Download kar sakte hain."); showCvStatus(); return; }
+      await updateDoc(doc(db, "cvs", cvId), { ...d, updatedAt: serverTimestamp() });
+    } else {
+      const ref = await addDoc(collection(db, "cvs"), { ...d, status: "draft", createdAt: serverTimestamp(), updatedAt: serverTimestamp() });
+      cvId = ref.id;
+      localStorage.setItem("tg-cv-id", cvId);
+    }
+    $("cv-pay").hidden = false;
+    toast("CV save ho gaya. Payment details neeche hain.");
+    $("cv-pay").scrollIntoView({ behavior: "smooth", block: "start" });
+  } catch (err) { toast(err.message || "Kuch ghalat ho gaya", "err"); }
+});
+document.getElementById("cv-pay-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  if (!cvId) { toast("Pehle CV save karein", "err"); return; }
+  try {
+    await updateDoc(doc(db, "cvs", cvId), {
+      status: "requested", txn: $("cv-txn").value.trim(), payPhone: $("cv-payphone").value.trim(), requestedAt: serverTimestamp()
+    });
+    toast("Payment request bhej di gayi");
+    showCvStatus();
+  } catch (err) { toast(err.message || "Kuch ghalat ho gaya", "err"); }
+});
+document.getElementById("cv-check").addEventListener("click", showCvStatus);
+document.getElementById("cv-download").addEventListener("click", async () => {
+  try {
+    const s = await getDoc(doc(db, "cvs", cvId));
+    if (!s.exists() || s.data().status !== "approved") { toast("Abhi approved nahi hai", "err"); return; }
+    printCv(s.data());
+  } catch (err) { toast(err.message, "err"); }
+});
+
+// Admin: CV requests
+let adminCvs = [];
+async function loadAdminCvs() {
+  try {
+    const snap = await getDocs(collection(db, "cvs"));
+    adminCvs = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => ms(b.createdAt) - ms(a.createdAt));
+    const stLabel = { draft: "Draft", requested: "Payment sent", approved: "Approved" };
+    $("cv-admin-list").innerHTML = adminCvs.length ? adminCvs.map((c) => `
+      <div class="item"><div class="top"><div><strong>${esc(c.name)}</strong> · ${esc(c.title || "")}<br/><small>${esc(c.phone)} · ${esc(c.email)}${c.txn ? " · TXN: " + esc(c.txn) : ""}</small></div>
+        <span class="badge ${c.status === "approved" ? "done" : c.status === "requested" ? "new" : "off"}">${stLabel[c.status] || c.status}</span></div>
+        <div class="acts">
+          ${c.status !== "approved" ? `<button class="btn btn-main btn-sm" data-cvapprove="${esc(c.id)}">Approve</button>` : ""}
+          <button class="btn btn-ghost btn-sm" data-cvprint="${esc(c.id)}">Download PDF</button>
+          <button class="btn btn-del btn-sm" data-cvdel="${esc(c.id)}">Delete</button>
+        </div></div>`).join("")
+      : `<p class="empty">Abhi koi CV nahi.</p>`;
+  } catch (err) { toast(err.message, "err"); }
+}
+document.getElementById("cv-admin-list").addEventListener("click", async (e) => {
+  const b = e.target.closest("[data-cvapprove],[data-cvprint],[data-cvdel]");
+  if (!b) return;
+  try {
+    if (b.dataset.cvapprove) { await updateDoc(doc(db, "cvs", b.dataset.cvapprove), { status: "approved", approvedAt: serverTimestamp() }); toast("Approve ho gaya"); }
+    if (b.dataset.cvprint) { const c = adminCvs.find((x) => x.id === b.dataset.cvprint); if (c) printCv(c); return; }
+    if (b.dataset.cvdel) { if (!confirm("Ye CV delete karni hai?")) return; await deleteDoc(doc(db, "cvs", b.dataset.cvdel)); toast("CV delete ho gayi"); }
+    loadAdminCvs();
+  } catch (err) { toast(err.message, "err"); }
 });
 
 // ---------- start ----------

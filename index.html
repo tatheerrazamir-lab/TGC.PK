@@ -3033,8 +3033,7 @@ document.getElementById("ph-remove").addEventListener("click", async () => {
   btn.disabled = true;
   $("ph-status").textContent = "Background hata rahe hain... pehli dafa thoda time lagega (AI model load ho raha hai).";
   try {
-    if (!phBgLib) phBgLib = await import("https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.5.5/+esm");
-    const blob = await phBgLib.removeBackground(await (await fetch(phSrc.src)).blob(), { publicPath: "https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.5.5/dist/", model: "isnet_fp16", output: { format: "image/png" } });
+    const blob = await mpRemoveBg(phSrc);
     phCut = await loadImg(URL.createObjectURL(blob));
     $("ph-status").textContent = "Background hat gaya. Ab background aur suit chunein.";
     phUpdate();
@@ -3141,6 +3140,49 @@ document.getElementById("as-list").addEventListener("click", async (e) => {
 
 phSwatches();
 phUpdate();
+
+// Background remove (MediaPipe selfie segmentation, runs in the browser)
+let phSeg = null;
+async function mpRemoveBg(img) {
+  if (!phSeg) {
+    const vision = await import("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/+esm");
+    const fileset = await vision.FilesetResolver.forVisionTasks("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm");
+    phSeg = await vision.ImageSegmenter.createFromOptions(fileset, {
+      baseOptions: {
+        modelAssetPath: "https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_segmenter/float16/latest/selfie_segmenter.tflite",
+        delegate: "CPU"
+      },
+      runningMode: "IMAGE",
+      outputConfidenceMasks: true,
+      outputCategoryMask: false
+    });
+  }
+  const w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+  const cv = document.createElement("canvas");
+  cv.width = w; cv.height = h;
+  const cx = cv.getContext("2d");
+  cx.drawImage(img, 0, 0, w, h);
+  const res = phSeg.segment(cv);
+  const masks = res.confidenceMasks;
+  const m = masks.length > 1 ? masks[1] : masks[0];
+  const mv = m.getAsFloat32Array();
+  const mc = document.createElement("canvas");
+  mc.width = m.width; mc.height = m.height;
+  const mx = mc.getContext("2d");
+  const md = mx.createImageData(m.width, m.height);
+  for (let i = 0; i < mv.length; i++) {
+    const a = Math.min(1, Math.max(0, mv[i]));
+    md.data[i * 4] = 255; md.data[i * 4 + 1] = 255; md.data[i * 4 + 2] = 255;
+    md.data[i * 4 + 3] = Math.round(a * 255);
+  }
+  mx.putImageData(md, 0, 0);
+  cx.globalCompositeOperation = "destination-in";
+  cx.imageSmoothingQuality = "high";
+  cx.drawImage(mc, 0, 0, w, h);
+  cx.globalCompositeOperation = "source-over";
+  if (res.close) res.close();
+  return new Promise((r) => cv.toBlob(r, "image/png"));
+}
 
 // ---------- start ----------
 try { route(); } catch (e) { showErr(e.message); }

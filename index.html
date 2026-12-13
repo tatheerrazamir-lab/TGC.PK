@@ -2009,7 +2009,7 @@ function orderAlertText() {
   ].join("\n");
 }
 // ---------- routing ----------
-const PAGES = ["home", "services", "portfolio", "jobs", "schemes", "courses", "cv", "photo", "order", "about", "contact", "admin"];
+const PAGES = ["home", "services", "portfolio", "jobs", "schemes", "courses", "cv", "photo", "order", "about", "contact", "admin", "blog"];
 function route() {
   const [path, qs] = location.hash.slice(1).split("?");
   const page = path.startsWith("blog/") ? "blogpost" : (PAGES.includes(path) ? path : "home");

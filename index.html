@@ -797,6 +797,7 @@ html.js .rv:not(.in){opacity:0;translate:0 40px}
         <div class="pay-box">
           <strong>Pay with JazzCash</strong>
           <p>Send your payment to the JazzCash number below, then share the payment screenshot on WhatsApp with your order details.</p>
+          <div class="pay-row"><span>Amount to send</span><b id="jc-amount">Select a service</b></div>
           <div class="pay-row"><span>JazzCash number</span><b id="jc-num">0319 3833546</b><button type="button" id="jc-copy" class="btn btn-ghost btn-sm">Copy</button></div>
           <div class="pay-row"><span>Account title</span><b>Tatheer Raza</b></div>
         </div>
@@ -1918,9 +1919,21 @@ function buildOrderOptions() {
     `<option value="other">Other / not listed</option>`;
   if (cur) sel.value = cur;
 }
+function updateAmount() {
+  const sid = $("o-service").value;
+  let text = "Select a service";
+  if (sid === "other") text = "Confirm on WhatsApp";
+  else if (sid) {
+    const s = liveServices().find((x) => x.id === sid);
+    if (s) text = s.price || "Contact for price";
+  }
+  $("jc-amount").textContent = text;
+}
+document.getElementById("o-service").addEventListener("change", updateAmount);
 function prepareOrder(serviceId) {
   buildOrderOptions();
   if (serviceId) $("o-service").value = serviceId;
+  updateAmount();
 }
 $("order-form").addEventListener("submit", async (e) => {
   e.preventDefault();
@@ -2003,6 +2016,7 @@ function orderAlertText() {
     "Phone: " + $("o-phone").value.trim(),
     "Email: " + ($("o-email").value.trim() || "-"),
     "Service: " + svc,
+    "Amount: " + $("jc-amount").textContent,
     "Deadline: " + ($("o-deadline").value || "-"),
     "Quantity: " + ($("o-qty").value.trim() || "-"),
     "Details: " + $("o-details").value.trim()

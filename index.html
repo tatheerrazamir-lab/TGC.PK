@@ -440,6 +440,18 @@ input:focus,textarea:focus,select:focus{border-color:var(--brand)!important;box-
 .ab-cta{margin-top:3rem;background:#fff;border-radius:28px;padding:2.4rem;display:flex;justify-content:space-between;align-items:center;gap:1.5rem;flex-wrap:wrap;box-shadow:var(--shadow);border:1px solid var(--line)}
 @media(max-width:900px){.ab-hero{grid-template-columns:1fr;text-align:center;padding:2.2rem 1.4rem}.ab-hero p{margin:0 auto}.ab-hero .hero-btns{justify-content:center}.ab-photo img{max-width:280px}}
 
+#blog-search{margin:0}
+.blog-foot{display:flex;justify-content:space-between;align-items:center;margin-top:.5rem}
+.rich-article{padding:2.4rem!important;border-radius:28px!important;font-size:1.02rem;line-height:1.85}
+.rich-article h2{font-size:1.5rem;margin:1.6rem 0 .6rem}
+.rich-article h3{font-size:1.15rem;margin:1.2rem 0 .4rem}
+.rich-article p{margin:.6rem 0}
+.rich-article ul{padding-left:1.3rem}
+.rich-article a{color:var(--brand);font-weight:700;text-decoration:underline}
+.rich-article .note{background:#fff7ed;border-left:4px solid var(--accent);padding:.9rem 1.1rem;border-radius:12px;margin:1rem 0}
+.blog-thumb{height:200px;background:linear-gradient(135deg,var(--tint),#fff7ed);background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center}
+.blog-thumb svg{width:64px;height:64px;fill:none;stroke:var(--p1);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
 /* ---------- ANIMATION ---------- */
 html.js .rv:not(.in){opacity:0;translate:0 40px}
 .rv{transition:opacity .8s ease,translate .8s cubic-bezier(.2,.7,.2,1),transform .3s,box-shadow .3s}
@@ -483,6 +495,7 @@ html.js .rv:not(.in){opacity:0;translate:0 40px}
       <a href="#cv" data-page="cv">CV Maker</a>
       <a href="#photo" data-page="photo">Photo Editing</a>
       <a href="#about" data-page="about">About</a>
+      <a href="#blog" data-page="blog">Blog</a>
       <a href="#contact" data-page="contact">Contact</a>
       <a href="#order" data-page="order" class="btn btn-main btn-sm" style="color:#fff">Order Now</a>
     </nav>
@@ -735,6 +748,29 @@ html.js .rv:not(.in){opacity:0;translate:0 40px}
   </section>
 </main>
 
+<!-- ================= BLOG ================= -->
+<main id="p-blog" class="page" hidden>
+  <div class="phead"><div class="wrap"><h1>Blog</h1><p>Tips on graphic design, CV writing, computer skills, jobs and schemes. New posts every day.</p></div></div>
+  <section class="sec">
+    <div class="wrap">
+      <div class="jobs-bar" style="margin-top:-2.5rem"><input id="blog-search" type="search" placeholder="Search articles..." autocomplete="off" /><span id="blog-count" class="muted"></span></div>
+      <div id="blog-chips" class="chips" style="margin-bottom:1.6rem"></div>
+      <div id="blog-list" class="grid"></div>
+    </div>
+  </section>
+</main>
+
+<main id="p-blogpost" class="page" hidden>
+  <div class="phead"><div class="wrap"><div class="crumb"><a href="#blog">Blog</a> &nbsp;/&nbsp; <span class="cur" id="bp-crumb"></span></div><h1 id="bp-title" style="font-size:clamp(1.8rem,3.6vw,2.7rem)"></h1><p id="bp-meta" style="opacity:.9"></p></div></div>
+  <section class="sec">
+    <div class="wrap" style="max-width:860px">
+      <img id="bp-img" alt="" hidden style="width:100%;border-radius:24px;margin:-2rem 0 2rem;box-shadow:var(--shadow);max-height:460px;object-fit:cover" />
+      <article class="panel rich-article" id="bp-body"></article>
+      <a href="#blog" class="pp-back" style="display:inline-block;margin-top:1.8rem">← All articles</a>
+    </div>
+  </section>
+</main>
+
 <!-- ================= ORDER ================= -->
 <main id="p-order" class="page" hidden>
   <div class="phead"><div class="wrap"><h1>Place an order</h1><p>Fill the form below. We will confirm your order and contact you.</p></div></div>
@@ -878,6 +914,7 @@ html.js .rv:not(.in){opacity:0;translate:0 40px}
           <button class="tab" data-tab="theme">Theme</button>
           <button class="tab" data-tab="cvs">CVs</button>
           <button class="tab" data-tab="assets">Photo assets</button>
+          <button class="tab" data-tab="blog">Blog</button>
           <button class="tab" data-tab="settings">Shop settings</button>
         </div>
 
@@ -1036,6 +1073,24 @@ html.js .rv:not(.in){opacity:0;translate:0 40px}
             <button class="btn btn-main" type="submit">Save asset</button>
           </form>
           <div class="panel"><h2 class="form-h">Saved assets</h2><div id="as-list" class="list"></div></div>
+        </section>
+
+        <!-- Blog -->
+        <section data-panel="blog" class="adm-grid" hidden>
+          <form id="bl-form" class="panel fx">
+            <h2 class="form-h" id="bl-title-h">Write a new post</h2>
+            <input type="hidden" id="bl-id" />
+            <input type="hidden" id="bl-current" />
+            <label class="field">Title *<input id="bl-name" required maxlength="150" /></label>
+            <label class="field">Category<select id="bl-cat"><option>Graphic Design</option><option>CV & Career</option><option>Computer Tips</option><option>Jobs & Schemes</option><option>Online Services</option><option>Other</option></select></label>
+            <label class="field">Short summary (shown on the card)<textarea id="bl-summary" rows="2" maxlength="300"></textarea></label>
+            <label class="field">Full article<textarea id="bl-content" rows="14" maxlength="12000" placeholder="## Heading&#10;Your paragraph here.&#10;- bullet point&#10;**bold text**&#10;[link text](https://link)"></textarea></label>
+            <p class="muted" style="font-size:.85rem;margin:-.4rem 0 1rem">Format: <b>## heading</b>, <b>- bullet</b>, <b>**bold**</b>, <b>[text](link)</b>, <b>&gt; highlight note</b>. Khali line naya paragraph banati hai.</p>
+            <label class="field">Cover image (optional)<input id="bl-image" type="file" accept="image/*" /></label>
+            <label class="field" style="display:flex;gap:.6rem;align-items:center"><input id="bl-published" type="checkbox" checked style="width:auto;margin:0" /> Publish on website</label>
+            <div style="display:flex;gap:.6rem"><button class="btn btn-main" id="bl-save" type="submit">Save post</button><button class="btn btn-ghost" id="bl-clear" type="button">Clear</button></div>
+          </form>
+          <div class="panel"><h2 class="form-h">All posts</h2><div id="bl-list" class="list"></div></div>
         </section>
 
         <!-- Settings -->
@@ -1957,13 +2012,15 @@ function orderAlertText() {
 const PAGES = ["home", "services", "portfolio", "jobs", "schemes", "courses", "cv", "photo", "order", "about", "contact", "admin"];
 function route() {
   const [path, qs] = location.hash.slice(1).split("?");
-  const page = PAGES.includes(path) ? path : "home";
+  const page = path.startsWith("blog/") ? "blogpost" : (PAGES.includes(path) ? path : "home");
   $$(".page").forEach((p) => (p.hidden = p.id !== "p-" + page));
   $$("#links a[data-page]").forEach((a) => a.classList.toggle("on", a.dataset.page === page));
   $("links").classList.remove("open");
   if (page === "order") prepareOrder(new URLSearchParams(qs || "").get("s"));
   if (page === "courses") renderCourses();
   if (page === "cv") loadCvFromStore();
+  if (page === "blog") loadBlog();
+  if (page === "blogpost") showBlogPost(decodeURIComponent(path.slice(5)));
   if (page === "photo") { loadAssets(true); phUpdate(); }
   if (page === "cv") setTimeout(() => { $("cv-pop").hidden = false; }, 700);
   else $("cv-pop").hidden = true;
@@ -1971,7 +2028,7 @@ function route() {
   else $("sale-pop").hidden = true;
   if (page === "jobs" || page === "schemes") loadPublicContent();
   if (page === "admin") checkAdmin();
-  const titles = { home: "", services: "Services", portfolio: "Portfolio", jobs: "Jobs", schemes: "Government Schemes", courses: "Online Courses", cv: "CV Maker", photo: "Photo Editing", order: "Order", about: "About", contact: "Contact", admin: "Admin" };
+  const titles = { home: "", services: "Services", portfolio: "Portfolio", jobs: "Jobs", schemes: "Government Schemes", courses: "Online Courses", blog: "Blog", blogpost: "Blog", cv: "CV Maker", photo: "Photo Editing", order: "Order", about: "About", contact: "Contact", admin: "Admin" };
   document.title = titles[page] ? `${titles[page]} | ${settings.shopName}` : settings.shopName;
   window.scrollTo(0, 0);
   setTimeout(revealNow, 50);
@@ -2041,6 +2098,7 @@ $$(".tab").forEach((t) => t.addEventListener("click", () => {
   if (adminTab === "settings") fillSettingsForm();
   if (adminTab === "cvs") loadAdminCvs();
   if (adminTab === "assets") loadAssets();
+  if (adminTab === "blog") loadAdminBlog();
   if (adminTab === "banner") fillBannerForm();
 }));
 
@@ -3214,6 +3272,133 @@ async function mpRemoveBg(img) {
   if (res.close) res.close();
   return new Promise((r) => cv.toBlob(r, "image/png"));
 }
+
+// =====================================================
+// BLOG
+// =====================================================
+const BLOG_ICON = '<path d="M4 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-6a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h7z"/>';
+let blogPub = [];
+let blogCat = "All";
+let blogQ = "";
+async function loadBlog() {
+  try {
+    const snap = await getDocs(query(collection(db, "blogs"), where("published", "==", true)));
+    blogPub = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => ms(b.createdAt) - ms(a.createdAt));
+  } catch (err) { blogPub = []; toast("Blog load nahi hua: " + err.message, "err"); }
+  renderBlog();
+}
+function renderBlog() {
+  const cats = ["All", ...new Set(blogPub.map((b) => b.category).filter(Boolean))];
+  $("blog-chips").innerHTML = cats.map((c) => `<button class="chip ${c === blogCat ? "on" : ""}" data-bc="${esc(c)}">${esc(c)}</button>`).join("");
+  const q = blogQ.trim().toLowerCase();
+  const list = blogPub.filter((b) => (blogCat === "All" || b.category === blogCat) && (!q || `${b.title} ${b.summary || ""}`.toLowerCase().includes(q)));
+  $("blog-count").textContent = `${list.length} article${list.length === 1 ? "" : "s"}`;
+  $("blog-list").innerHTML = list.length ? list.map((b) => `
+    <article class="card" data-bid="${esc(b.id)}">
+      <div class="blog-thumb" style="${b.image ? `background-image:url('${esc(b.image)}')` : ""}">${b.image ? "" : `<svg viewBox="0 0 24 24" aria-hidden="true">${BLOG_ICON}</svg>`}</div>
+      <div class="body">
+        <span class="tag">${esc(b.category || "Blog")}</span>
+        <h3>${esc(b.title)}</h3>
+        <p>${esc(b.summary || "")}</p>
+        <div class="blog-foot"><small class="muted">${fmt(b.createdAt)}</small><span class="sch-link">Read article →</span></div>
+      </div>
+    </article>`).join("") : `<p class="empty">No articles yet.</p>`;
+}
+document.getElementById("blog-chips").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-bc]");
+  if (!b) return;
+  blogCat = b.dataset.bc;
+  renderBlog();
+});
+document.getElementById("blog-search").addEventListener("input", (e) => { blogQ = e.target.value; renderBlog(); });
+document.getElementById("blog-list").addEventListener("click", (e) => {
+  const c = e.target.closest("[data-bid]");
+  if (c) location.hash = "#blog/" + c.dataset.bid;
+});
+async function showBlogPost(id) {
+  $("bp-title").textContent = "Loading...";
+  $("bp-body").innerHTML = "";
+  $("bp-img").hidden = true;
+  try {
+    const s = await getDoc(doc(db, "blogs", id));
+    if (!s.exists()) throw new Error("not-found");
+    const b = s.data();
+    $("bp-title").textContent = b.title;
+    $("bp-crumb").textContent = b.title;
+    $("bp-meta").textContent = `${b.category || "Blog"} · ${fmt(b.createdAt)}`;
+    if (b.image) { $("bp-img").src = b.image; $("bp-img").hidden = false; }
+    $("bp-body").innerHTML = renderRich(b.content) || `<p>${esc(b.summary || "")}</p>`;
+    document.title = `${b.title} | ${settings.shopName}`;
+  } catch {
+    $("bp-title").textContent = "Article not available";
+    $("bp-body").innerHTML = `<p>This article does not exist or is not published yet.</p>`;
+  }
+}
+
+// Admin: blog posts
+let adminBlog = [];
+async function loadAdminBlog() {
+  try {
+    const snap = await getDocs(collection(db, "blogs"));
+    adminBlog = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => ms(b.createdAt) - ms(a.createdAt));
+  } catch (err) { toast(err.message, "err"); adminBlog = []; }
+  $("bl-list").innerHTML = adminBlog.length ? adminBlog.map((b) => `
+    <div class="item"><div class="top"><div><strong>${esc(b.title)}</strong><br/><small>${esc(b.category || "")} · ${fmt(b.createdAt)}</small></div>
+      <span class="badge ${b.published ? "on" : "off"}">${b.published ? "Live" : "Draft"}</span></div>
+      <div class="acts">
+        <a class="btn btn-ghost btn-sm" href="#blog/${esc(b.id)}" target="_blank">View</a>
+        <button class="btn btn-ghost btn-sm" data-bedit="${esc(b.id)}">Edit</button>
+        <button class="btn btn-ghost btn-sm" data-btoggle="${esc(b.id)}">${b.published ? "Unpublish" : "Publish"}</button>
+        <button class="btn btn-del btn-sm" data-bdel="${esc(b.id)}">Delete</button>
+      </div></div>`).join("") : `<p class="empty">No posts yet. Write your first post.</p>`;
+}
+document.getElementById("bl-list").addEventListener("click", async (e) => {
+  const ed = e.target.closest("[data-bedit]"), tg = e.target.closest("[data-btoggle]"), dl = e.target.closest("[data-bdel]");
+  try {
+    if (ed) {
+      const b = adminBlog.find((x) => x.id === ed.dataset.bedit);
+      if (!b) return;
+      $("bl-id").value = b.id; $("bl-current").value = b.image || ""; $("bl-name").value = b.title || "";
+      $("bl-cat").value = b.category || "Graphic Design"; $("bl-summary").value = b.summary || ""; $("bl-content").value = b.content || "";
+      $("bl-published").checked = !!b.published; $("bl-image").value = ""; $("bl-title-h").textContent = "Edit post";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    if (tg) {
+      const b = adminBlog.find((x) => x.id === tg.dataset.btoggle);
+      if (b) { await updateDoc(doc(db, "blogs", b.id), { published: !b.published }); toast("Updated"); loadAdminBlog(); }
+    }
+    if (dl) {
+      if (!confirm("Ye post delete karni hai?")) return;
+      await deleteDoc(doc(db, "blogs", dl.dataset.bdel));
+      toast("Post delete ho gayi");
+      loadAdminBlog();
+    }
+  } catch (err) { toast(err.message, "err"); }
+});
+function clearBlog() {
+  $("bl-form").reset(); $("bl-id").value = ""; $("bl-current").value = "";
+  $("bl-title-h").textContent = "Write a new post"; $("bl-published").checked = true;
+}
+document.getElementById("bl-clear").addEventListener("click", clearBlog);
+document.getElementById("bl-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const id = $("bl-id").value; const btn = $("bl-save");
+  btn.disabled = true; btn.textContent = "Saving...";
+  try {
+    const f = $("bl-image").files[0];
+    const payload = {
+      title: $("bl-name").value.trim(), category: $("bl-cat").value, summary: $("bl-summary").value.trim(),
+      content: $("bl-content").value.trim(), published: $("bl-published").checked,
+      image: f ? await imageToDataUrl(f, 1200, 0.8) : ($("bl-current").value || ""), updatedAt: serverTimestamp()
+    };
+    if (id) await updateDoc(doc(db, "blogs", id), payload);
+    else { payload.createdAt = serverTimestamp(); await addDoc(collection(db, "blogs"), payload); }
+    toast("Post save ho gayi");
+    clearBlog();
+    loadAdminBlog();
+  } catch (err) { toast(err.message || "Kuch ghalat ho gaya", "err"); }
+  finally { btn.disabled = false; btn.textContent = "Save post"; }
+});
 
 // ---------- start ----------
 try { route(); } catch (e) { showErr(e.message); }

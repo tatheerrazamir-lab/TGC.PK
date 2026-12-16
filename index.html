@@ -530,6 +530,22 @@ html,body{overflow-x:hidden}
 .grid .card .btn-sm{padding:.7rem 1.2rem;border-radius:14px;font-size:.92rem;box-shadow:0 12px 22px -12px rgba(249,115,22,.85)}
 .grid .card .btn-sm::after{content:" \2192";margin-left:.2rem}
 
+.maint-box{position:fixed;inset:0;z-index:450;background:rgba(11,18,32,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:grid;place-items:center;padding:1rem}
+.maint-card{background:#fff;border-radius:28px;padding:2.4rem 2rem;max-width:480px;width:100%;text-align:center;box-shadow:0 40px 80px -30px rgba(0,0,0,.5);border-top:6px solid var(--accent)}
+.maint-ico{width:72px;height:72px;border-radius:22px;background:linear-gradient(135deg,var(--p1),var(--p2));display:grid;place-items:center;margin:0 auto 1rem;box-shadow:0 14px 28px -12px var(--p1)}
+.maint-ico svg{width:34px;height:34px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.maint-card h2{margin:0 0 .5rem;font-size:1.6rem;color:var(--ink)}
+.maint-card p{margin:.3rem 0}
+.maint-cd{font-size:1.7rem;font-weight:800;color:var(--p1);margin:1rem 0 .3rem;font-variant-numeric:tabular-nums;letter-spacing:.5px}
+.maint-card .btn{margin-top:1.2rem}
+.page.maint-on>*{visibility:hidden}
+.page.maint-on{min-height:70vh}
+.pg-row{background:#fff;border:1px solid var(--line);border-radius:18px;padding:1rem 1.1rem;margin-bottom:.9rem}
+.pg-head{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:.6rem}
+.pg-head b{color:var(--ink)}
+.pg-sw{display:flex;align-items:center;gap:.45rem;font-weight:600;color:#b91c1c;font-size:.9rem}
+.pg-sw input{width:auto;margin:0}
+
 /* ---------- ANIMATION ---------- */
 html.js .rv:not(.in){opacity:0;translate:0 40px}
 .rv{transition:opacity .8s ease,translate .8s cubic-bezier(.2,.7,.2,1),transform .3s,box-shadow .3s}
@@ -1004,6 +1020,7 @@ html.js .rv:not(.in){opacity:0;translate:0 40px}
           <button class="tab" data-tab="cvs">CVs</button>
           <button class="tab" data-tab="assets">Photo assets</button>
           <button class="tab" data-tab="blog">Blog</button>
+          <button class="tab" data-tab="pages">Page status</button>
           <button class="tab" data-tab="settings">Shop settings</button>
         </div>
 
@@ -1182,6 +1199,16 @@ html.js .rv:not(.in){opacity:0;translate:0 40px}
           <div class="panel"><h2 class="form-h">All posts</h2><div id="bl-list" class="list"></div></div>
         </section>
 
+        <!-- Page status -->
+        <section data-panel="pages" class="adm-grid" hidden>
+          <div class="panel" style="grid-column:1/-1">
+            <h2 class="form-h">Page status</h2>
+            <p class="muted" style="margin:0 0 1rem">Kisi page ko temporarily band karne ke liye <b>Off</b> par tick karein, message likhein, aur wo date/time chunein jab page wapas khulega. Us waqt tak visitors ko message aur countdown dikhega.</p>
+            <div id="pg-rows"></div>
+            <button id="pg-save" class="btn btn-main" type="button" style="margin-top:1rem">Save page status</button>
+          </div>
+        </section>
+
         <!-- Settings -->
         <section data-panel="settings" class="adm-grid" hidden>
           <form id="set-form" class="panel">
@@ -1250,6 +1277,16 @@ html.js .rv:not(.in){opacity:0;translate:0 40px}
 
 <div id="sale-pop" class="sale-pop" hidden><div class="sale-card" role="dialog" aria-modal="true" aria-label="Offer"><button class="sale-x" id="sale-x" aria-label="Close">&times;</button><span class="sale-badge" id="sp-badge">NEW</span><h2 class="sp-title" id="sp-title">Welcome</h2><p id="sp-text"></p><div class="sp-btns"><a class="btn btn-main" id="sale-go" href="#home">Open</a><a class="btn btn-wa" data-wa="" href="#">Chat on WhatsApp</a></div></div></div>
 
+<div id="maint" class="maint-box" hidden>
+  <div class="maint-card">
+    <div class="maint-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 00-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 005.4-5.4l-2.4 2.4-2.4-2.4z"/></svg></div>
+    <h2>Temporarily unavailable</h2>
+    <p id="maint-msg" class="muted"></p>
+    <div class="maint-cd" id="maint-count"></div>
+    <p id="maint-until" class="muted" style="font-size:.92rem"></p>
+    <a class="btn btn-main" href="#home">Back to home</a>
+  </div>
+</div>
 <div id="toast" class="toast"></div>
 
 <script type="module">
@@ -2107,9 +2144,11 @@ const PAGES = ["home", "services", "portfolio", "jobs", "schemes", "courses", "c
 function route() {
   const [path, qs] = location.hash.slice(1).split("?");
   const page = path.startsWith("blog/") ? "blogpost" : (PAGES.includes(path) ? path : "home");
+  curRouteKey = page === "blogpost" ? "blog" : page;
   $$(".page").forEach((p) => (p.hidden = p.id !== "p-" + page));
   $$("#links a[data-page]").forEach((a) => a.classList.toggle("on", a.dataset.page === page));
   $("links").classList.remove("open");
+  applyPageStatus();
   if (page === "order") prepareOrder(new URLSearchParams(qs || "").get("s"));
   if (page === "courses") renderCourses();
   if (page === "cv") loadCvFromStore();
@@ -2193,6 +2232,7 @@ $$(".tab").forEach((t) => t.addEventListener("click", () => {
   if (adminTab === "cvs") loadAdminCvs();
   if (adminTab === "assets") loadAssets();
   if (adminTab === "blog") loadAdminBlog();
+  if (adminTab === "pages") renderPageRows();
   if (adminTab === "banner") fillBannerForm();
 }));
 
@@ -3510,11 +3550,80 @@ function showPromo() {
   go.textContent = p.btn;
   go.setAttribute("href", p.link);
 }
+// =====================================================
+// PAGE STATUS (temporary off / maintenance with countdown)
+// =====================================================
+const PAGE_KEYS = [["home","Home"],["services","Services"],["portfolio","Portfolio"],["jobs","Jobs Update"],["schemes","Schemes"],["courses","Online Courses"],["cv","CV Maker"],["photo","Photo Editing"],["blog","Blog"],["order","Order"],["about","About"],["contact","Contact"]];
+let pageStatus = {};
+let curRouteKey = "home";
+let maintTimer = null;
+async function loadPageStatus() {
+  try {
+    const s = await getDoc(doc(db, "settings", "pages"));
+    pageStatus = s.exists() ? (s.data().pages || {}) : {};
+  } catch { pageStatus = {}; }
+  applyPageStatus();
+}
+function fmtLeft(ms) {
+  const d = Math.floor(ms / 86400000), h = Math.floor((ms % 86400000) / 3600000);
+  const m = Math.floor((ms % 3600000) / 60000), s = Math.floor((ms % 60000) / 1000);
+  return `${d}d ${String(h).padStart(2, "0")}h ${String(m).padStart(2, "0")}m ${String(s).padStart(2, "0")}s`;
+}
+function applyPageStatus() {
+  document.querySelectorAll(".maint-on").forEach((el) => el.classList.remove("maint-on"));
+  const st = pageStatus[curRouteKey];
+  const until = st && st.until ? new Date(st.until) : null;
+  const active = st && st.off && (!until || until > new Date());
+  const box = $("maint");
+  clearInterval(maintTimer);
+  if (!active) { box.hidden = true; return; }
+  document.querySelectorAll(".page:not([hidden])").forEach((el) => el.classList.add("maint-on"));
+  box.hidden = false;
+  $("maint-msg").textContent = st.message || "This page is being updated. Please check back soon.";
+  $("maint-until").textContent = until ? "Back on: " + until.toLocaleString("en-GB", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }) : "";
+  const tick = () => {
+    if (!until) { $("maint-count").textContent = ""; return; }
+    const left = until - Date.now();
+    if (left <= 0) { clearInterval(maintTimer); applyPageStatus(); return; }
+    $("maint-count").textContent = fmtLeft(left);
+  };
+  tick();
+  if (until) maintTimer = setInterval(tick, 1000);
+}
+function renderPageRows() {
+  $("pg-rows").innerHTML = PAGE_KEYS.map(([k, label]) => {
+    const st = pageStatus[k] || {};
+    return `<div class="pg-row" data-k="${k}">
+      <div class="pg-head"><b>${label}</b><label class="pg-sw"><input type="checkbox" class="pg-off" ${st.off ? "checked" : ""} /> Off (temporarily band)</label></div>
+      <div class="row2">
+        <label class="field">Back on (date &amp; time)<input type="datetime-local" class="pg-until" value="${esc(st.until || "")}" /></label>
+        <label class="field">Message for visitors<input class="pg-msg" maxlength="200" value="${esc(st.message || "")}" placeholder="e.g. This page is being updated." /></label>
+      </div></div>`;
+  }).join("");
+}
+document.getElementById("pg-save").addEventListener("click", async () => {
+  const pages = {};
+  document.querySelectorAll(".pg-row").forEach((row) => {
+    pages[row.dataset.k] = {
+      off: row.querySelector(".pg-off").checked,
+      until: row.querySelector(".pg-until").value || "",
+      message: row.querySelector(".pg-msg").value.trim()
+    };
+  });
+  try {
+    await setDoc(doc(db, "settings", "pages"), { pages, updatedAt: serverTimestamp() }, { merge: true });
+    pageStatus = pages;
+    applyPageStatus();
+    toast("Page status save ho gaya");
+  } catch (err) { toast(err.message, "err"); }
+});
+
 // ---------- start ----------
 try { route(); } catch (e) { showErr(e.message); }
 loadSettings();
 loadBanner();
 loadTheme5();
+loadPageStatus();
 loadCatalog();
 loadPublicContent();
 revealNow();

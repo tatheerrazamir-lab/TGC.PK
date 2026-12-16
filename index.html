@@ -608,6 +608,16 @@ html,body{overflow-x:hidden}
 @keyframes newsScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media(max-width:640px){.news-tag{font-size:.62rem;padding:.3rem .6rem}.news-set a,.news-set span{font-size:.86rem}}
 
+.adm-sec{padding-top:2.6rem}
+.adm-head{text-align:center;margin:0 auto 2rem;max-width:640px}
+.adm-head h2{font-size:clamp(1.9rem,3.6vw,2.6rem);font-weight:800;margin:.3rem 0 .4rem}
+.adm-head p{margin:0}
+.adm-card .seatsleft{margin:.2rem 0 0;color:var(--muted)}
+.adm-card .seatsleft b{color:var(--acc);font-size:1.25rem}
+.seatbar{height:10px;background:#e2e8f0;border-radius:999px;overflow:hidden;margin:.7rem 0 .4rem}
+.seatbar i{display:block;height:100%;background:linear-gradient(90deg,var(--p2),var(--acc));border-radius:999px}
+.adm-row .btn{margin-top:.2rem}
+
 /* ---------- ANIMATION ---------- */
 html.js .rv:not(.in){opacity:0;translate:0 40px}
 .rv{transition:opacity .8s ease,translate .8s cubic-bezier(.2,.7,.2,1),transform .3s,box-shadow .3s}
@@ -702,6 +712,13 @@ html.js .rv:not(.in){opacity:0;translate:0 40px}
           <li><i>✓</i> Online forms and document services</li>
         </ul>
       </div>
+    </div>
+  </section>
+
+  <section id="adm-sec" class="sec adm-sec" hidden>
+    <div class="wrap">
+      <div class="adm-head rv"><span class="kicker" id="adm-phase">Phase 1</span><h2 id="adm-head">Admission Open</h2><p class="muted">Seats limited hain. Pehle apply karne wale ko pehle jagah milegi.</p></div>
+      <div id="adm-cards" class="grid"></div>
     </div>
   </section>
 
@@ -1092,6 +1109,7 @@ html.js .rv:not(.in){opacity:0;translate:0 40px}
           <button class="tab" data-tab="blog">Blog</button>
           <button class="tab" data-tab="pages">Page status</button>
           <button class="tab" data-tab="news">News ticker</button>
+          <button class="tab" data-tab="admissions">Admissions</button>
           <button class="tab" data-tab="settings">Shop settings</button>
         </div>
 
@@ -1290,6 +1308,21 @@ html.js .rv:not(.in){opacity:0;translate:0 40px}
             <button class="btn btn-main" type="submit">Add news</button>
           </form>
           <div class="panel"><h2 class="form-h">All news</h2><div id="nw-list" class="list"></div></div>
+        </section>
+
+        <!-- Admissions -->
+        <section data-panel="admissions" class="adm-grid" hidden>
+          <div class="panel" style="grid-column:1/-1">
+            <h2 class="form-h">Admissions (home page)</h2>
+            <p class="muted" style="margin:0 0 1rem">Har course ke liye <b>Open</b> chunein, seats likhein, aur jab seats bhar jayen to <b>+1 Filled</b> dabayein. Seats poori hote hi course khud band ho jayega.</p>
+            <div class="row2">
+              <label class="field">Show section on home page<select id="adm-show"><option value="1">Yes, show</option><option value="0">No, hide the whole section</option></select></label>
+              <label class="field">Headline<input id="adm-headline" maxlength="60" placeholder="Admission Open" /></label>
+            </div>
+            <label class="field">Phase label<input id="adm-phase-in" maxlength="40" placeholder="Phase 1" /></label>
+            <div id="adm-rows" style="margin-top:1rem"></div>
+            <button id="adm-save" class="btn btn-main" type="button" style="margin-top:1rem">Save admissions</button>
+          </div>
         </section>
 
         <!-- Settings -->
@@ -2317,6 +2350,7 @@ $$(".tab").forEach((t) => t.addEventListener("click", () => {
   if (adminTab === "blog") loadAdminBlog();
   if (adminTab === "pages") renderPageRows();
   if (adminTab === "news") loadAdminNews();
+  if (adminTab === "admissions") renderAdmRows();
   if (adminTab === "banner") fillBannerForm();
 }));
 
@@ -3769,6 +3803,103 @@ document.getElementById("nw-list").addEventListener("click", async (e) => {
   } catch (err) { toast(err.message, "err"); }
 });
 
+// =====================================================
+// ADMISSIONS (home page: open courses with seat counter)
+// =====================================================
+let admCfg = { show: true, headline: "Admission Open", phase: "Phase 1", courses: {} };
+const courseKey = (title) => String(title || "").toLowerCase().replace(/[^a-z0-9]+/g, "-");
+const isCourseSvc = (s) => /class|course/i.test(s.category || "");
+async function loadAdmissions() {
+  try {
+    const s = await getDoc(doc(db, "settings", "admissions"));
+    if (s.exists()) admCfg = { ...admCfg, ...s.data(), courses: (s.data().courses || {}) };
+  } catch {}
+  renderAdmissions();
+}
+function renderAdmissions() {
+  const sec = $("adm-sec");
+  const open = liveServices().filter(isCourseSvc).map((s) => {
+    const c = admCfg.courses[courseKey(s.title)] || {};
+    const total = +c.total || 10, filled = +c.filled || 0, left = total - filled;
+    return { s, total, filled, left, open: !!c.open && left > 0 };
+  }).filter((x) => x.open);
+  if (admCfg.show === false || !open.length) { sec.hidden = true; return; }
+  sec.hidden = false;
+  $("adm-head").textContent = admCfg.headline || "Admission Open";
+  $("adm-phase").textContent = admCfg.phase || "Phase 1";
+  $("adm-cards").innerHTML = open.map((x) => {
+    const pct = Math.min(100, Math.round((x.filled / x.total) * 100));
+    return `<article class="card adm-card">
+      <div class="body">
+        <span class="tag">${esc(admCfg.phase || "Phase 1")}</span>
+        <h3>${esc(x.s.title)}</h3>
+        <p class="seatsleft"><b>${x.left}</b> of ${x.total} seats left</p>
+        <div class="seatbar"><i style="width:${pct}%"></i></div>
+        <div class="foot"><span class="price">${esc(x.s.price || "")}</span><a class="btn btn-main btn-sm" href="#order?s=${esc(x.s.id)}">Apply now</a></div>
+      </div></article>`;
+  }).join("");
+}
+async function loadAdmAdmin() {
+  try {
+    const s = await getDoc(doc(db, "settings", "admissions"));
+    if (s.exists()) admCfg = { ...admCfg, ...s.data(), courses: (s.data().courses || {}) };
+  } catch {}
+  renderAdmRows();
+}
+function renderAdmRows() {
+  $("adm-show").value = admCfg.show === false ? "0" : "1";
+  $("adm-headline").value = admCfg.headline || "Admission Open";
+  $("adm-phase-in").value = admCfg.phase || "Phase 1";
+  const courses = liveServices().filter(isCourseSvc);
+  $("adm-rows").innerHTML = courses.length ? courses.map((s) => {
+    const k = courseKey(s.title), c = admCfg.courses[k] || {};
+    const total = +c.total || 10, filled = +c.filled || 0;
+    const full = filled >= total;
+    return `<div class="pg-row adm-row" data-k="${esc(k)}" data-title="${esc(s.title)}">
+      <div class="pg-head"><b>${esc(s.title)}</b>
+        <label class="pg-sw" style="color:${full ? "#b91c1c" : "var(--brand2)"}"><input type="checkbox" class="adm-open" ${c.open ? "checked" : ""} /> ${full ? "FULL (auto closed)" : "Open for admission"}</label></div>
+      <div class="row2">
+        <label class="field">Total seats<input type="number" min="1" max="500" class="adm-total" value="${total}" /></label>
+        <label class="field">Seats filled<input type="number" min="0" max="500" class="adm-filled" value="${filled}" /></label>
+      </div>
+      <button type="button" class="btn btn-ghost btn-sm" data-inc="${esc(k)}">+1 Filled</button>
+    </div>`;
+  }).join("") : `<p class="empty">Abhi koi course service nahi. Services tab mein courses add karein.</p>`;
+}
+async function saveAdmissions() {
+  const courses = {};
+  document.querySelectorAll(".adm-row").forEach((row) => {
+    courses[row.dataset.k] = {
+      name: row.dataset.title,
+      open: row.querySelector(".adm-open").checked,
+      total: Math.max(1, parseInt(row.querySelector(".adm-total").value, 10) || 10),
+      filled: Math.max(0, parseInt(row.querySelector(".adm-filled").value, 10) || 0)
+    };
+  });
+  const cfg = {
+    show: $("adm-show").value === "1",
+    headline: $("adm-headline").value.trim() || "Admission Open",
+    phase: $("adm-phase-in").value.trim() || "Phase 1",
+    courses, updatedAt: serverTimestamp()
+  };
+  await setDoc(doc(db, "settings", "admissions"), cfg, { merge: true });
+  admCfg = { ...admCfg, ...cfg };
+  renderAdmissions();
+}
+document.getElementById("adm-save").addEventListener("click", async () => {
+  try { await saveAdmissions(); toast("Admissions save ho gaye"); }
+  catch (err) { toast(err.message, "err"); }
+});
+document.getElementById("adm-rows").addEventListener("click", async (e) => {
+  const b = e.target.closest("[data-inc]");
+  if (!b) return;
+  const row = b.closest(".adm-row");
+  const f = row.querySelector(".adm-filled");
+  f.value = (parseInt(f.value, 10) || 0) + 1;
+  try { await saveAdmissions(); renderAdmRows(); toast("Seat count update ho gaya"); }
+  catch (err) { toast(err.message, "err"); }
+});
+
 // ---------- start ----------
 try { route(); } catch (e) { showErr(e.message); }
 loadSettings();
@@ -3776,7 +3907,8 @@ loadBanner();
 loadTheme5();
 loadPageStatus();
 loadNews();
-loadCatalog();
+loadAdmissions();
+Promise.resolve(loadCatalog()).then(renderAdmissions);
 loadPublicContent();
 revealNow();
 </script>

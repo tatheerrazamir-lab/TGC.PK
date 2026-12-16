@@ -595,6 +595,19 @@ html,body{overflow-x:hidden}
   .ticker-bar,.promo-bar{font-size:.9rem}
 }
 
+.news-bar{background:linear-gradient(90deg,#0b1220,#0f2a2a);color:#fff;overflow:hidden;position:relative;border-bottom:3px solid var(--acc)}
+.news-in{display:flex;align-items:center;gap:1rem;padding:.75rem 0}
+.news-tag{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;font-weight:800;font-size:.72rem;letter-spacing:1.2px;padding:.4rem .8rem;border-radius:999px;flex-shrink:0;box-shadow:0 8px 18px -8px var(--acc)}
+.news-viewport{overflow:hidden;flex:1;min-width:0}
+.news-track{display:flex;width:max-content;animation:newsScroll var(--dur,30s) linear infinite}
+.news-viewport:hover .news-track{animation-play-state:paused}
+.news-set{display:flex;align-items:center;gap:1.6rem;padding-right:1.6rem;white-space:nowrap}
+.news-set a,.news-set span{color:#fff;font-weight:600;font-size:.95rem;text-decoration:none}
+.news-set a:hover{color:var(--acc2)}
+.news-dot{width:7px;height:7px;border-radius:50%;background:var(--acc2);flex-shrink:0}
+@keyframes newsScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(max-width:640px){.news-tag{font-size:.62rem;padding:.3rem .6rem}.news-set a,.news-set span{font-size:.86rem}}
+
 /* ---------- ANIMATION ---------- */
 html.js .rv:not(.in){opacity:0;translate:0 40px}
 .rv{transition:opacity .8s ease,translate .8s cubic-bezier(.2,.7,.2,1),transform .3s,box-shadow .3s}
@@ -662,6 +675,12 @@ html.js .rv:not(.in){opacity:0;translate:0 40px}
 
 <!-- ================= HOME ================= -->
 <main id="p-home" class="page">
+  <div id="news-bar" class="news-bar" hidden>
+    <div class="wrap news-in">
+      <span class="news-tag">LATEST NEWS</span>
+      <div class="news-viewport"><div id="news-track" class="news-track"></div></div>
+    </div>
+  </div>
   <section class="hero">
     <div class="wrap hero-in">
       <div>
@@ -1072,6 +1091,7 @@ html.js .rv:not(.in){opacity:0;translate:0 40px}
           <button class="tab" data-tab="assets">Photo assets</button>
           <button class="tab" data-tab="blog">Blog</button>
           <button class="tab" data-tab="pages">Page status</button>
+          <button class="tab" data-tab="news">News ticker</button>
           <button class="tab" data-tab="settings">Shop settings</button>
         </div>
 
@@ -1258,6 +1278,18 @@ html.js .rv:not(.in){opacity:0;translate:0 40px}
             <div id="pg-rows"></div>
             <button id="pg-save" class="btn btn-main" type="button" style="margin-top:1rem">Save page status</button>
           </div>
+        </section>
+
+        <!-- News ticker -->
+        <section data-panel="news" class="adm-grid" hidden>
+          <form id="nw-form" class="panel fx">
+            <h2 class="form-h">Add news</h2>
+            <label class="field">News text *<input id="nw-text" required maxlength="200" placeholder="e.g. FPSC jobs ke forms aa gaye hain" /></label>
+            <label class="field">Link (optional)<input id="nw-link" type="url" placeholder="https://..." /></label>
+            <label class="field" style="display:flex;gap:.6rem;align-items:center"><input id="nw-active" type="checkbox" checked style="width:auto;margin:0" /> Show on home page</label>
+            <button class="btn btn-main" type="submit">Add news</button>
+          </form>
+          <div class="panel"><h2 class="form-h">All news</h2><div id="nw-list" class="list"></div></div>
         </section>
 
         <!-- Settings -->
@@ -2284,6 +2316,7 @@ $$(".tab").forEach((t) => t.addEventListener("click", () => {
   if (adminTab === "assets") loadAssets();
   if (adminTab === "blog") loadAdminBlog();
   if (adminTab === "pages") renderPageRows();
+  if (adminTab === "news") loadAdminNews();
   if (adminTab === "banner") fillBannerForm();
 }));
 
@@ -2594,7 +2627,7 @@ async function loadPublicContent() {
   } catch (e) { jobsPub = []; pubErr.jobs = e.message; }
   try {
     const p = await getDocs(query(collection(db, "posts"), where("published", "==", true)));
-    schemesPub = p.docs.map((d) => ({ id: d.id, ...d.data() })).filter((x) => x.govt);
+    schemesPub = p.docs.map((d) => ({ id: d.id, ...d.data() })).filter((x) => x.govt).sort((a, b) => ms(b.createdAt) - ms(a.createdAt));
   } catch (e) { schemesPub = []; pubErr.schemes = e.message; }
   renderJobsPage();
   renderSchemesPage();
@@ -2609,7 +2642,7 @@ function renderJobsPage() {
   const cats = ["All", ...new Set(jobsPub.map((j) => j.category || j.org).filter(Boolean))];
   $("jobs-chips").innerHTML = cats.map((c) => `<button class="chip ${c === jobCatFilter ? "on" : ""}" data-jc="${esc(c)}">${esc(c)}</button>`).join("");
   if (pubErr.jobs) { $("jobs-list").innerHTML = `<p class="empty">Jobs could not be loaded: ${esc(pubErr.jobs)}</p>`; return; }
-  const list = [...jobsPub].filter((j) => jobCatFilter === "All" || (j.category || j.org) === jobCatFilter).sort((a, b) => (a.lastDate || "9999").localeCompare(b.lastDate || "9999"));
+  const list = [...jobsPub].filter((j) => jobCatFilter === "All" || (j.category || j.org) === jobCatFilter).sort((a, b) => ms(b.createdAt) - ms(a.createdAt))
   $("jobs-list").innerHTML = list.length ? list.map((j) => {
     const closed = jobClosed(j);
     return `
@@ -2639,7 +2672,7 @@ document.getElementById("jobs-chips").addEventListener("click", (e) => {
 function renderSchemesPage() {
   if (pubErr.schemes) { $("schemes-list").innerHTML = `<p class="empty">Schemes could not be loaded: ${esc(pubErr.schemes)}</p>`; return; }
   $("schemes-list").innerHTML = GOVTS.map((g) => {
-    const items = schemesPub.filter((p) => p.govt === g.slug);
+    const items = schemesPub.filter((p) => p.govt === g.slug).sort((a, b) => ms(b.createdAt) - ms(a.createdAt));
     return `
     <div class="gov-block">
       <h2>${esc(g.name)}</h2>
@@ -2665,7 +2698,7 @@ let adminSchemes = [];
 async function loadAdminExtras() {
   try {
     const j = await getDocs(collection(db, "jobs"));
-    adminJobs = j.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (a.lastDate || "9999").localeCompare(b.lastDate || "9999"));
+    adminJobs = j.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => ms(b.createdAt) - ms(a.createdAt))
   } catch { adminJobs = []; }
   try {
     const p = await getDocs(collection(db, "posts"));
@@ -3671,12 +3704,78 @@ document.getElementById("pg-save").addEventListener("click", async () => {
 
 document.getElementById("g-signin-m").addEventListener("click", () => { $("g-signin").click(); $("links").classList.remove("open"); });
 
+// =====================================================
+// NEWS TICKER (home page)
+// =====================================================
+let newsItems = [];
+async function loadNews() {
+  try {
+    const snap = await getDocs(query(collection(db, "news"), where("active", "==", true)));
+    newsItems = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => ms(b.createdAt) - ms(a.createdAt));
+  } catch { newsItems = []; }
+  renderNews();
+}
+function renderNews() {
+  const bar = $("news-bar");
+  if (!newsItems.length) { bar.hidden = true; return; }
+  bar.hidden = false;
+  const one = newsItems.map((n) => n.link
+    ? `<a href="${esc(n.link)}" target="_blank" rel="noopener">${esc(n.text)}</a>`
+    : `<span>${esc(n.text)}</span>`).join('<i class="news-dot"></i>');
+  const track = $("news-track");
+  track.style.setProperty("--dur", Math.max(18, newsItems.length * 7) + "s");
+  track.innerHTML = `<div class="news-set">${one}</div><div class="news-set" aria-hidden="true">${one}</div>`;
+}
+
+// Admin: news
+let adminNews = [];
+async function loadAdminNews() {
+  try {
+    const snap = await getDocs(collection(db, "news"));
+    adminNews = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => ms(b.createdAt) - ms(a.createdAt));
+  } catch (err) { adminNews = []; toast(err.message, "err"); }
+  $("nw-list").innerHTML = adminNews.length ? adminNews.map((n) => `
+    <div class="item"><div class="top"><div><strong>${esc(n.text)}</strong><br/><small>${n.link ? esc(n.link) : "No link"} · ${fmt(n.createdAt)}</small></div>
+      <span class="badge ${n.active ? "on" : "off"}">${n.active ? "Live" : "Hidden"}</span></div>
+      <div class="acts">
+        <button class="btn btn-ghost btn-sm" data-ntog="${esc(n.id)}">${n.active ? "Hide" : "Show"}</button>
+        <button class="btn btn-del btn-sm" data-ndel="${esc(n.id)}">Delete</button>
+      </div></div>`).join("") : `<p class="empty">Abhi koi news nahi.</p>`;
+}
+document.getElementById("nw-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const link = $("nw-link").value.trim();
+  try {
+    await addDoc(collection(db, "news"), {
+      text: $("nw-text").value.trim(), link, active: $("nw-active").checked, createdAt: serverTimestamp()
+    });
+    $("nw-form").reset(); $("nw-active").checked = true;
+    toast("News add ho gayi");
+    loadAdminNews(); loadNews();
+  } catch (err) { toast(err.message || "Kuch ghalat ho gaya", "err"); }
+});
+document.getElementById("nw-list").addEventListener("click", async (e) => {
+  const tg = e.target.closest("[data-ntog]"), dl = e.target.closest("[data-ndel]");
+  try {
+    if (tg) {
+      const n = adminNews.find((x) => x.id === tg.dataset.ntog);
+      if (n) await updateDoc(doc(db, "news", n.id), { active: !n.active });
+    }
+    if (dl) {
+      if (!confirm("Ye news delete karni hai?")) return;
+      await deleteDoc(doc(db, "news", dl.dataset.ndel));
+    }
+    loadAdminNews(); loadNews();
+  } catch (err) { toast(err.message, "err"); }
+});
+
 // ---------- start ----------
 try { route(); } catch (e) { showErr(e.message); }
 loadSettings();
 loadBanner();
 loadTheme5();
 loadPageStatus();
+loadNews();
 loadCatalog();
 loadPublicContent();
 revealNow();

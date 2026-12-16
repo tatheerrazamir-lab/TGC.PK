@@ -546,6 +546,55 @@ html,body{overflow-x:hidden}
 .pg-sw{display:flex;align-items:center;gap:.45rem;font-weight:600;color:#b91c1c;font-size:.9rem}
 .pg-sw input{width:auto;margin:0}
 
+/* ---------- HEADER FINAL LAYOUT ---------- */
+.nav{position:sticky}
+.nav-in{width:min(1600px,96%);height:80px;display:flex;align-items:center;justify-content:space-between;gap:1.4rem}
+.brand{flex-shrink:0;gap:.8rem}
+.brand .logo{width:54px!important;height:54px!important;border-radius:14px!important}
+.brand strong{font-size:1.08rem;white-space:nowrap}
+.brand small{font-size:.74rem;white-space:nowrap}
+.nav-in>div:last-child{flex-shrink:0;gap:.5rem!important}
+@media(min-width:1361px){
+  .menu{display:none!important}
+  .links{position:static!important;transform:none!important;visibility:visible!important;flex:1;justify-content:center;flex-direction:row!important;align-items:center!important;gap:.2rem!important;background:none!important;box-shadow:none!important;padding:0!important;max-height:none!important;overflow:visible!important;border:none!important;flex-wrap:nowrap}
+  .links a{font-size:.95rem;padding:.5rem .65rem;white-space:nowrap;border-bottom:none}
+  .links a.btn{padding:.6rem 1.05rem!important;margin:0 .2rem}
+}
+@media(max-width:1360px){
+  .nav-in{height:72px}
+  .menu{display:block!important;padding:.4rem;color:var(--ink)}
+  .links{position:absolute!important;top:72px;left:0;right:0;background:#fff!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;padding:1rem 4%!important;gap:.1rem!important;border-bottom:1px solid var(--line);transform:translateY(-130%);transition:transform .3s ease;visibility:hidden;box-shadow:var(--shadow);max-height:80vh;overflow:auto;z-index:60;flex-wrap:wrap!important}
+  .links.open{transform:none;visibility:visible}
+  .links a{padding:.8rem .2rem!important;font-size:1rem!important;border-bottom:1px solid #f1f5f9;white-space:normal}
+  .links a::after{display:none}
+  .links a.btn{text-align:center;border:none!important;margin:.6rem 0 0;justify-content:center;padding:.8rem!important}
+}
+
+/* ---------- MOBILE HEADER + LAYOUT ---------- */
+.mob-only{display:none}
+@media(max-width:1360px){
+  .mob-only{display:block}
+  .links button.mob-only{background:none;border:none;border-bottom:1px solid #f1f5f9;text-align:left;font:500 1rem Poppins,sans-serif;color:var(--ink2);padding:.8rem .2rem;cursor:pointer;width:100%}
+  .links a.mob-only{padding:.8rem .2rem!important;font-size:1rem!important;border-bottom:1px solid #f1f5f9}
+}
+@media(max-width:640px){
+  .nav-in{height:64px;gap:.6rem;width:94%}
+  .brand{min-width:0;flex:1;gap:.55rem}
+  .brand .logo{width:44px!important;height:44px!important}
+  .brand span{min-width:0;overflow:hidden}
+  .brand strong{font-size:.95rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block;max-width:100%}
+  .nav-in>div:last-child{gap:0!important;flex-shrink:0}
+  #g-signin,.nav-in>div:last-child>a[href="#admin"]{display:none!important}
+  .menu{padding:.3rem;display:block!important}
+  .menu svg{width:30px;height:30px}
+  .links{top:64px!important}
+  .wa-float{width:52px;height:52px;right:14px;bottom:16px}
+  .wa-float svg{width:26px;height:26px}
+  .hero-btns{flex-direction:column;align-items:stretch}
+  .hero-btns .btn{width:100%;justify-content:center}
+  .ticker-bar,.promo-bar{font-size:.9rem}
+}
+
 /* ---------- ANIMATION ---------- */
 html.js .rv:not(.in){opacity:0;translate:0 40px}
 .rv{transition:opacity .8s ease,translate .8s cubic-bezier(.2,.7,.2,1),transform .3s,box-shadow .3s}
@@ -592,6 +641,8 @@ html.js .rv:not(.in){opacity:0;translate:0 40px}
       <a href="#blog" data-page="blog">Blog</a>
       <a href="#contact" data-page="contact">Contact</a>
       <a href="#order" data-page="order" class="btn btn-main btn-sm" style="color:#fff">Order Now</a>
+      <button id="g-signin-m" class="mob-only" type="button">Sign in</button>
+      <a href="#admin" data-page="admin" class="mob-only">Admin Login</a>
     </nav>
     <div style="display:flex;gap:.6rem;align-items:center">
       <button id="g-signin" class="btn btn-ghost btn-sm" type="button">Sign in</button>
@@ -3617,6 +3668,8 @@ document.getElementById("pg-save").addEventListener("click", async () => {
     toast("Page status save ho gaya");
   } catch (err) { toast(err.message, "err"); }
 });
+
+document.getElementById("g-signin-m").addEventListener("click", () => { $("g-signin").click(); $("links").classList.remove("open"); });
 
 // ---------- start ----------
 try { route(); } catch (e) { showErr(e.message); }

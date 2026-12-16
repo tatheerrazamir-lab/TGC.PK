@@ -509,6 +509,10 @@ html,body{overflow-x:hidden}
 .ug-step:nth-of-type(6) .ug-n{background:linear-gradient(135deg,#db2777,#f43f5e)}
 .ug-note{background:linear-gradient(135deg,#fff7ed,#fffbeb);border-right:5px solid var(--accent);padding:.9rem 1.1rem;border-radius:16px;margin:1.2rem 0 0;font-size:1.02rem;color:#7c2d12;line-height:2.1}
 
+.sp-title{font-size:2rem!important;color:#fff!important;margin:.9rem 0 .5rem!important;line-height:1.2}
+.sp-btns{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap}
+.sp-btns .btn{padding:.85rem 1.3rem}
+
 /* ---------- ANIMATION ---------- */
 html.js .rv:not(.in){opacity:0;translate:0 40px}
 .rv{transition:opacity .8s ease,translate .8s cubic-bezier(.2,.7,.2,1),transform .3s,box-shadow .3s}
@@ -1227,15 +1231,7 @@ html.js .rv:not(.in){opacity:0;translate:0 40px}
   </div>
 </div>
 
-<div id="sale-pop" class="sale-pop" hidden>
-  <div class="sale-card" role="dialog" aria-modal="true" aria-label="12.12 Sale">
-    <button class="sale-x" id="sale-x" aria-label="Close">&times;</button>
-    <span class="sale-badge">12.12 SALE</span>
-    <h2>10% OFF</h2>
-    <p>On all our services and online courses. Offer valid for a limited time.</p>
-    <a class="btn btn-main" href="#services" id="sale-go">View services</a>
-  </div>
-</div>
+<div id="sale-pop" class="sale-pop" hidden><div class="sale-card" role="dialog" aria-modal="true" aria-label="Offer"><button class="sale-x" id="sale-x" aria-label="Close">&times;</button><span class="sale-badge" id="sp-badge">NEW</span><h2 class="sp-title" id="sp-title">Welcome</h2><p id="sp-text"></p><div class="sp-btns"><a class="btn btn-main" id="sale-go" href="#home">Open</a><a class="btn btn-wa" data-wa="" href="#">Chat on WhatsApp</a></div></div></div>
 
 <div id="toast" class="toast"></div>
 
@@ -2105,7 +2101,7 @@ function route() {
   if (page === "photo") { loadAssets(true); phUpdate(); }
   if (page === "cv") setTimeout(() => { $("cv-pop").hidden = false; }, 700);
   else $("cv-pop").hidden = true;
-  if (page === "home") setTimeout(() => { $("sale-pop").hidden = false; }, 1200);
+  if (page === "home") setTimeout(() => { showPromo(); $("sale-pop").hidden = false; }, 1200);
   else $("sale-pop").hidden = true;
   if (page === "jobs" || page === "schemes") loadPublicContent();
   if (page === "admin") checkAdmin();
@@ -3481,6 +3477,22 @@ document.getElementById("bl-form").addEventListener("submit", async (e) => {
   finally { btn.disabled = false; btn.textContent = "Save post"; }
 });
 
+// Home popup: har refresh par ek alag offer
+const PROMOS = [
+  { badge: "FREE TOOL", title: "Passport photo in 1 minute", text: "Remove the background, add a suit, choose the size and print copies on A4. Completely free.", btn: "Open Photo Editing", link: "#photo" },
+  { badge: "FROM OUR BLOG", title: "Learn graphic design", text: "Read our tips on design, CV writing, computer skills and jobs. New articles every day.", btn: "Read the blog", link: "#blog" },
+  { badge: "ONLINE COURSES", title: "Learn design from home", text: "Monthly courses in Photoshop, Figma, Canva, Illustrator and website design.", btn: "View courses", link: "#courses" },
+  { badge: "ORDER NOW", title: "Need a logo or a poster?", text: "Choose your service, place your order, and get a quick reply on WhatsApp.", btn: "Order now", link: "#order" }
+];
+function showPromo() {
+  const p = PROMOS[Math.floor(Math.random() * PROMOS.length)];
+  $("sp-badge").textContent = p.badge;
+  $("sp-title").textContent = p.title;
+  $("sp-text").textContent = p.text;
+  const go = $("sale-go");
+  go.textContent = p.btn;
+  go.setAttribute("href", p.link);
+}
 // ---------- start ----------
 try { route(); } catch (e) { showErr(e.message); }
 loadSettings();

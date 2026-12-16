@@ -452,6 +452,41 @@ input:focus,textarea:focus,select:focus{border-color:var(--brand)!important;box-
 .blog-thumb{height:200px;background:linear-gradient(135deg,var(--tint),#fff7ed);background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center}
 .blog-thumb svg{width:64px;height:64px;fill:none;stroke:var(--p1);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 
+/* ---------- LAYOUT + MOBILE POLISH ---------- */
+html,body{overflow-x:hidden}
+.wrap{width:min(1400px,94%)}
+.links{gap:1rem}
+.links a{font-size:.95rem;white-space:nowrap}
+.nav-in{gap:.8rem}
+.brand strong{font-size:1rem}
+.brand small{font-size:.7rem}
+.menu{display:none}
+@media(max-width:1280px){
+  .menu{display:block;padding:.4rem;color:var(--ink)}
+  .menu svg{width:28px;height:28px}
+  .links{position:absolute;top:72px;left:0;right:0;background:#fff;flex-direction:column;align-items:stretch;padding:1rem 4%;gap:.1rem;border-bottom:1px solid var(--line);transform:translateY(-130%);transition:transform .3s ease;visibility:hidden;box-shadow:var(--shadow);max-height:80vh;overflow:auto;z-index:60}
+  .links.open{transform:none;visibility:visible}
+  .links a{padding:.8rem .2rem;font-size:1rem;border-bottom:1px solid #f1f5f9}
+  .links a::after{display:none}
+  .links a.btn{text-align:center;border:none!important;margin-top:.6rem;justify-content:center}
+}
+@media(max-width:640px){
+  .nav-in .brand small{display:none}
+  #g-signin,.nav-in a[href="#admin"]{padding:.45rem .7rem!important;font-size:.8rem}
+  .wrap{width:94%}
+  .sec{padding:3rem 0}
+  .hero{padding:4rem 0 4.5rem}
+  .hero h1{font-size:2.3rem}
+  .sec-head h2,.sec-head h2{font-size:1.6rem}
+  .ht-grid{grid-template-columns:1fr 1fr}
+  .home-stats{grid-template-columns:1fr 1fr}
+  .feats{grid-template-columns:1fr}
+  .grid{grid-template-columns:1fr}
+  .ab-hero{padding:1.8rem 1.2rem}
+  .ab-name{font-size:2.8rem}
+  .cta{padding:1.8rem 1.2rem}
+}
+
 /* ---------- ANIMATION ---------- */
 html.js .rv:not(.in){opacity:0;translate:0 40px}
 .rv{transition:opacity .8s ease,translate .8s cubic-bezier(.2,.7,.2,1),transform .3s,box-shadow .3s}
@@ -503,7 +538,6 @@ html.js .rv:not(.in){opacity:0;translate:0 40px}
       <button id="g-signin" class="btn btn-ghost btn-sm" type="button">Sign in</button>
       <span id="u-box" class="u-box" hidden><span id="u-name"></span><button id="g-out" class="btn btn-ghost btn-sm" type="button">Logout</button></span>
       <a href="#admin" class="btn btn-ghost btn-sm">Admin Login</a>
-      <a class="btn btn-wa btn-sm nav-wa" data-wa="" href="#">WhatsApp</a>
       <button id="menu" class="menu" aria-label="Menu"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
   </div>

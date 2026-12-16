@@ -1148,6 +1148,7 @@ html.js .rv:not(.in){opacity:0;translate:0 40px}
           <button class="tab" data-tab="pages">Page status</button>
           <button class="tab" data-tab="news">News ticker</button>
           <button class="tab" data-tab="admissions">Admissions</button>
+          <button class="tab" data-tab="people">Users &amp; activity</button>
           <button class="tab" data-tab="settings">Shop settings</button>
         </div>
 
@@ -1360,6 +1361,20 @@ html.js .rv:not(.in){opacity:0;translate:0 40px}
             <label class="field">Phase label<input id="adm-phase-in" maxlength="40" placeholder="Phase 1" /></label>
             <div id="adm-rows" style="margin-top:1rem"></div>
             <button id="adm-save" class="btn btn-main" type="button" style="margin-top:1rem">Save admissions</button>
+          </div>
+        </section>
+
+        <!-- Users & activity -->
+        <section data-panel="people" class="adm-grid" hidden>
+          <div class="panel">
+            <h2 class="form-h">Signed-in users</h2>
+            <p class="muted" style="margin:0 0 1rem">Jo log Google se sign in karke website use kar rahe hain.</p>
+            <div id="pp-users" class="list"></div>
+          </div>
+          <div class="panel">
+            <h2 class="form-h">Activity (photo &amp; CV)</h2>
+            <p class="muted" style="margin:0 0 1rem">Kis ne kya download ya print kiya, aur kab.</p>
+            <div id="pp-activity" class="list"></div>
           </div>
         </section>
 
@@ -2389,6 +2404,7 @@ $$(".tab").forEach((t) => t.addEventListener("click", () => {
   if (adminTab === "pages") renderPageRows();
   if (adminTab === "news") loadAdminNews();
   if (adminTab === "admissions") renderAdmRows();
+  if (adminTab === "people") loadPeople();
   if (adminTab === "banner") fillBannerForm();
 }));
 
@@ -3215,6 +3231,7 @@ async function loadCvFromStore() {
   } catch { refreshCv(); }
 }
 $("cv-save").addEventListener("click", async () => {
+  const cu = requireUser(); if (!cu) return;
   const d = readCv();
   if (!d.name || !d.phone || !d.email) { toast("Name, phone aur email zaroori hain", "err"); return; }
   try {
@@ -3245,9 +3262,11 @@ document.getElementById("cv-pay-form").addEventListener("submit", async (e) => {
 });
 document.getElementById("cv-check").addEventListener("click", showCvStatus);
 document.getElementById("cv-download").addEventListener("click", async () => {
+  const du = requireUser(); if (!du) return;
   try {
     const s = await getDoc(doc(db, "cvs", cvId));
     if (!s.exists() || s.data().status !== "approved") { toast("Abhi approved nahi hai", "err"); return; }
+    logActivity(du, "CV download (PDF)", cvId);
     printCv(s.data());
   } catch (err) { toast(err.message, "err"); }
 });
@@ -3449,9 +3468,10 @@ function phExport(type) {
     a.click();
   }, type === "png" ? "image/png" : "image/jpeg", 0.95);
 }
-document.getElementById("ph-png").addEventListener("click", () => phExport("png"));
-document.getElementById("ph-jpg").addEventListener("click", () => phExport("jpg"));
+document.getElementById("ph-png").addEventListener("click", () => { const u = requireUser(); if (!u) return; logActivity(u, "Photo download (PNG)"); phExport("png"); });
+document.getElementById("ph-jpg").addEventListener("click", () => { const u = requireUser(); if (!u) return; logActivity(u, "Photo download (JPG)"); phExport("jpg"); });
 document.getElementById("ph-print").addEventListener("click", () => {
+  const pu = requireUser(); if (!pu) return; logActivity(pu, "Photo print (A4)");
   if (!phSrc) { toast("Pehle photo upload karein", "err"); return; }
   const copies = Math.max(1, Math.min(200, parseInt($("ph-copies").value, 10) || 1));
   const { W, H, mw, mh } = phDims();
@@ -3937,6 +3957,56 @@ document.getElementById("adm-rows").addEventListener("click", async (e) => {
   try { await saveAdmissions(); renderAdmRows(); toast("Seat count update ho gaya"); }
   catch (err) { toast(err.message, "err"); }
 });
+
+// =====================================================
+// SIGN-IN REQUIRED (photo + CV downloads) and ACTIVITY LOG
+// =====================================================
+function requireUser() {
+  const u = auth.currentUser;
+  if (u && isGoogle(u)) return u;
+  toast("Pehle Google se sign in karein, phir download ya print hoga.", "err");
+  $("g-signin").click();
+  return null;
+}
+async function logActivity(u, action, ref) {
+  try {
+    await addDoc(collection(db, "activity"), {
+      uid: u.uid, name: u.displayName || "", email: u.email || "", photo: u.photoURL || "",
+      action, ref: ref || "", createdAt: serverTimestamp()
+    });
+  } catch (err) { console.error(err); }
+}
+const fmtTime = (v) => (v && v.toDate ? v.toDate() : v ? new Date(v) : null);
+function fmtWhen(v) {
+  const d = fmtTime(v);
+  return d && !isNaN(d) ? d.toLocaleString("en-GB", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }) : "-";
+}
+const avatar = (src, name) => src
+  ? `<img src="${esc(src)}" alt="" style="width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid #fff;box-shadow:0 6px 14px -8px rgba(0,0,0,.5)" referrerpolicy="no-referrer" />`
+  : `<span style="width:48px;height:48px;border-radius:50%;display:inline-grid;place-items:center;background:linear-gradient(135deg,var(--p1),var(--p2));color:#fff;font-weight:800">${esc((name || "?").charAt(0).toUpperCase())}</span>`;
+async function loadPeople() {
+  let users = [], acts = [];
+  try {
+    users = (await getDocs(collection(db, "users"))).docs.map((d) => ({ id: d.id, ...d.data() }));
+    acts = (await getDocs(collection(db, "activity"))).docs.map((d) => ({ id: d.id, ...d.data() }));
+  } catch (err) { toast(err.message, "err"); }
+  acts.sort((a, b) => ms(b.createdAt) - ms(a.createdAt));
+  const count = {};
+  acts.forEach((a) => { count[a.uid] = (count[a.uid] || 0) + 1; });
+  users.sort((a, b) => ms(b.lastLogin) - ms(a.lastLogin));
+  $("pp-users").innerHTML = users.length ? users.map((u) => `
+    <div class="item"><div class="top" style="align-items:center">
+      <div style="display:flex;gap:.8rem;align-items:center">${avatar(u.photo, u.name || u.email)}
+        <div><strong>${esc(u.name || "No name")}</strong><br/><small>${esc(u.email || "")}</small></div></div>
+      <div style="text-align:right"><span class="badge new">${count[u.id] || 0} actions</span><br/><small class="muted">Last login: ${fmtWhen(u.lastLogin)}</small></div>
+    </div></div>`).join("") : `<p class="empty">Abhi koi user sign in nahi hua.</p>`;
+  $("pp-activity").innerHTML = acts.length ? acts.slice(0, 150).map((a) => `
+    <div class="item"><div class="top" style="align-items:center">
+      <div style="display:flex;gap:.8rem;align-items:center">${avatar(a.photo, a.name || a.email)}
+        <div><strong>${esc(a.name || "User")}</strong><br/><small>${esc(a.email || "")}</small></div></div>
+      <div style="text-align:right"><span class="badge ${/CV/.test(a.action) ? "done" : "on"}">${esc(a.action)}</span><br/><small class="muted">${fmtWhen(a.createdAt)}</small></div>
+    </div></div>`).join("") : `<p class="empty">Abhi koi activity nahi.</p>`;
+}
 
 // ---------- start ----------
 try { route(); } catch (e) { showErr(e.message); }

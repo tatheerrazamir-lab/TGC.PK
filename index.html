@@ -702,6 +702,9 @@ html,body{overflow-x:hidden}
 .sub-form .btn{width:100%;margin-top:.4rem}
 .sub-status{margin:.9rem 0 0;color:#fef3c7;font-size:.92rem;line-height:1.6}
 
+.ph-editor{margin:.4rem 0 1rem;padding:.9rem;border:1.5px dashed #99f6e4;border-radius:20px;background:linear-gradient(180deg,#f0fdfa,#fff)}
+#ph-edit{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);touch-action:none;cursor:crosshair;display:block;background:repeating-conic-gradient(#f1f5f9 0 25%,#fff 0 50%) 50%/16px 16px}
+
 /* ---------- ANIMATION ---------- */
 html.js .rv:not(.in){opacity:0;translate:0 40px}
 .rv{transition:opacity .8s ease,translate .8s cubic-bezier(.2,.7,.2,1),transform .3s,box-shadow .3s}
@@ -986,11 +989,27 @@ html.js .rv:not(.in){opacity:0;translate:0 40px}
           <label class="field">Height (mm)<input id="ph-h" type="number" min="10" max="200" value="45" /></label>
         </div>
 
-        <div class="fsec"><span class="fnum">5</span><h3>Adjust</h3></div>
+        <div class="fsec"><span class="fnum">5</span><h3>Background fix (brush)</h3></div>
+        <p class="muted" style="font-size:.88rem;margin:0 0 .6rem">Pehle "Remove background" dabayein. Agar kahin background reh gaya ya kuch kat gaya ho, to brush se theek karein. Laal hissa = hat jane wala background.</p>
+        <div id="ph-editor" class="ph-editor" hidden>
+          <canvas id="ph-edit"></canvas>
+          <div class="row2" style="margin-top:.8rem">
+            <label class="field">Brush<select id="ph-mode"><option value="erase">Erase (background hatao)</option><option value="restore">Restore (wapas laao)</option></select></label>
+            <label class="field">Brush size<input id="ph-bsize" type="range" min="4" max="80" value="24" /></label>
+          </div>
+          <button id="ph-reset" class="btn btn-ghost btn-sm" type="button">Reset to auto mask</button>
+        </div>
+
+        <div class="fsec"><span class="fnum">6</span><h3>Adjust &amp; old photo fix</h3></div>
         <label class="field">Zoom (drag the photo on the preview to position)<input id="ph-zoom" type="range" min="1" max="3" step="0.01" value="1" /></label>
         <label class="field">Brightness<input id="ph-bright" type="range" min="80" max="130" value="105" /></label>
         <label class="field">Sharpness<input id="ph-sharp" type="range" min="0" max="100" value="40" /></label>
         <label class="field" style="display:flex;gap:.6rem;align-items:center"><input id="ph-enh" type="checkbox" style="width:auto;margin:0" /> Enhance (purani ya dhundli photo ke liye)</label>
+        <label class="field" style="display:flex;gap:.6rem;align-items:center"><input id="ph-auto" type="checkbox" style="width:auto;margin:0" /> Auto colour &amp; levels (rang aur roshni khud theek karein)</label>
+        <label class="field">Warmth (rang garam / thanda)<input id="ph-warm" type="range" min="-40" max="40" value="0" /></label>
+        <label class="field">Denoise (dana / grain kam karein)<input id="ph-den" type="range" min="0" max="100" value="0" /></label>
+        <label class="field" style="display:flex;gap:.6rem;align-items:center"><input id="ph-dust" type="checkbox" style="width:auto;margin:0" /> Dust &amp; scratch remove (purani photo ke dhabbe)</label>
+        <label class="field" style="display:flex;gap:.6rem;align-items:center"><input id="ph-bw" type="checkbox" style="width:auto;margin:0" /> Black &amp; white (purani look)</label>
       </div>
 
       <div class="ph-right">
@@ -3417,9 +3436,13 @@ function phRender(canvas, W, H) {
   const x = (W - dw) / 2 + phOx * W, y = (H - dh) / 2 + phOy * H;
   ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high";
   const enh = $("ph-enh").checked;
-  ctx.filter = `brightness(${$("ph-bright").value / 100}) contrast(${enh ? 1.2 : 1.06}) saturate(${enh ? 1.1 : 1.05})`;
-  ctx.drawImage(src, x, y, dw, dh);
-  ctx.filter = "none";
+  const tmp = document.createElement("canvas"); tmp.width = W; tmp.height = H;
+  const tx = tmp.getContext("2d"); tx.imageSmoothingEnabled = true; tx.imageSmoothingQuality = "high";
+  tx.filter = `brightness(${$("ph-bright").value / 100}) contrast(${enh ? 1.2 : 1.06}) saturate(${enh ? 1.1 : 1.05})`;
+  tx.drawImage(src, x, y, dw, dh);
+  tx.filter = "none";
+  phPostFix(tx, W, H);
+  ctx.drawImage(tmp, 0, 0);
   if (phSuit) {
     const sw = W, sh = (phSuit.height / phSuit.width) * sw;
     ctx.drawImage(phSuit, 0, H - sh, sw, sh);
@@ -3485,7 +3508,7 @@ document.getElementById("ph-file").addEventListener("change", async (e) => {
   if (!f) return;
   try {
     phSrc = await loadImg(URL.createObjectURL(f));
-    phCut = null; phZoom = 1; phOx = 0; phOy = 0; $("ph-zoom").value = 1;
+    phCut = null; phMask = null; phMaskAuto = null; $("ph-editor").hidden = true; phZoom = 1; phOx = 0; phOy = 0; $("ph-zoom").value = 1;
     $("ph-remove").disabled = false;
     $("ph-status").textContent = "Photo upload ho gayi. Background hatane ke liye button dabayein.";
     phUpdate();
@@ -3495,18 +3518,22 @@ document.getElementById("ph-remove").addEventListener("click", async () => {
   if (!phSrc) return;
   const btn = document.getElementById("ph-remove");
   btn.disabled = true;
-  $("ph-status").textContent = "Background hata rahe hain... pehli dafa thoda time lagega (AI model load ho raha hai).";
+  $("ph-status").textContent = "Background hata rahe hain... pehli dafa AI model load hota hai, thoda time lagega.";
   try {
-    const blob = await mpRemoveBg(phSrc);
-    phCut = await loadImg(URL.createObjectURL(blob));
-    $("ph-status").textContent = "Background hat gaya. Ab background aur suit chunein.";
+    const r = await phAutoMask(phSrc);
+    phMask = phToAlphaCanvas(r.mask, r.w, r.h);
+    phMaskAuto = phCloneCanvas(phMask);
+    buildCut();
+    $("ph-editor").hidden = false;
+    drawEditor();
+    $("ph-status").textContent = "Background hat gaya. Agar kahin kami ho to neeche brush se theek karein.";
     phUpdate();
   } catch (err) {
     $("ph-status").textContent = "Background hatane mein masla aaya. Internet check karke dobara try karein.";
     toast("Background remove nahi hua: " + err.message, "err");
   } finally { btn.disabled = false; }
 });
-["ph-size", "ph-w", "ph-h", "ph-zoom", "ph-bright", "ph-sharp", "ph-enh"].forEach((id) => {
+["ph-size", "ph-w", "ph-h", "ph-zoom", "ph-bright", "ph-sharp", "ph-enh", "ph-warm", "ph-den", "ph-dust", "ph-auto", "ph-bw"].forEach((id) => {
   document.getElementById(id).addEventListener("input", (e) => { if (id === "ph-zoom") phZoom = +e.target.value; phUpdate(); });
 });
 const phCanvas = document.getElementById("ph-canvas");
@@ -4201,6 +4228,201 @@ document.getElementById("sa-list").addEventListener("click", async (e) => {
   try { await deleteDoc(doc(db, "subscriptions", dl.dataset.sdel)); toast("Subscription hata di gayi"); loadSubs(); }
   catch (err) { toast(err.message, "err"); }
 });
+
+// =====================================================
+// PHOTO EDITING PRO: refined mask, brush editor, old photo fixes
+// =====================================================
+let phMask = null, phMaskAuto = null;
+let phSegPro = null;
+function phBoxFilter(src, w, h, r) {
+  const out = new Float32Array(w * h), W1 = w + 1;
+  const integ = new Float64Array((w + 1) * (h + 1));
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    integ[(y + 1) * W1 + (x + 1)] = src[y * w + x] + integ[y * W1 + (x + 1)] + integ[(y + 1) * W1 + x] - integ[y * W1 + x];
+  }
+  for (let y = 0; y < h; y++) {
+    const y1 = Math.max(0, y - r), y2 = Math.min(h - 1, y + r);
+    for (let x = 0; x < w; x++) {
+      const x1 = Math.max(0, x - r), x2 = Math.min(w - 1, x + r);
+      const sum = integ[(y2 + 1) * W1 + (x2 + 1)] - integ[y1 * W1 + (x2 + 1)] - integ[(y2 + 1) * W1 + x1] + integ[y1 * W1 + x1];
+      out[y * w + x] = sum / ((x2 - x1 + 1) * (y2 - y1 + 1));
+    }
+  }
+  return out;
+}
+function phGuidedFilter(I, p, w, h, r, eps) {
+  const n = w * h;
+  const mI = phBoxFilter(I, w, h, r), mp = phBoxFilter(p, w, h, r);
+  const II = new Float32Array(n), Ip = new Float32Array(n);
+  for (let i = 0; i < n; i++) { II[i] = I[i] * I[i]; Ip[i] = I[i] * p[i]; }
+  const mII = phBoxFilter(II, w, h, r), mIp = phBoxFilter(Ip, w, h, r);
+  const a = new Float32Array(n), b = new Float32Array(n);
+  for (let i = 0; i < n; i++) {
+    const varI = mII[i] - mI[i] * mI[i], cov = mIp[i] - mI[i] * mp[i];
+    a[i] = cov / (varI + eps);
+    b[i] = mp[i] - a[i] * mI[i];
+  }
+  const ma = phBoxFilter(a, w, h, r), mb = phBoxFilter(b, w, h, r);
+  const q = new Float32Array(n);
+  for (let i = 0; i < n; i++) q[i] = ma[i] * I[i] + mb[i];
+  return q;
+}
+async function phAutoMask(img) {
+  if (!phSegPro) {
+    const vision = await import("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/+esm");
+    const fileset = await vision.FilesetResolver.forVisionTasks("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm");
+    phSegPro = await vision.ImageSegmenter.createFromOptions(fileset, {
+      baseOptions: { modelAssetPath: "https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_segmenter/float16/latest/selfie_segmenter.tflite", delegate: "CPU" },
+      runningMode: "IMAGE", outputConfidenceMasks: true, outputCategoryMask: false
+    });
+  }
+  const sw = img.naturalWidth || img.width, sh = img.naturalHeight || img.height;
+  const sc = Math.min(1, 1000 / Math.max(sw, sh));
+  const tw = Math.round(sw * sc), th = Math.round(sh * sc);
+  const small = document.createElement("canvas"); small.width = tw; small.height = th;
+  const sx = small.getContext("2d"); sx.drawImage(img, 0, 0, tw, th);
+  const res = phSegPro.segment(small);
+  const m = res.confidenceMasks.length > 1 ? res.confidenceMasks[1] : res.confidenceMasks[0];
+  const mv = m.getAsFloat32Array(), mw = m.width, mh = m.height;
+  const p = new Float32Array(tw * th);
+  for (let y = 0; y < th; y++) {
+    const fy = (y + 0.5) * mh / th - 0.5, y0 = Math.max(0, Math.floor(fy)), y1 = Math.min(mh - 1, y0 + 1), wy = Math.min(1, Math.max(0, fy - y0));
+    for (let x = 0; x < tw; x++) {
+      const fx = (x + 0.5) * mw / tw - 0.5, x0 = Math.max(0, Math.floor(fx)), x1 = Math.min(mw - 1, x0 + 1), wx = Math.min(1, Math.max(0, fx - x0));
+      const a = mv[y0 * mw + x0], b = mv[y0 * mw + x1], c = mv[y1 * mw + x0], d = mv[y1 * mw + x1];
+      p[y * tw + x] = (a * (1 - wx) + b * wx) * (1 - wy) + (c * (1 - wx) + d * wx) * wy;
+    }
+  }
+  const px = sx.getImageData(0, 0, tw, th).data, I = new Float32Array(tw * th);
+  for (let i = 0; i < tw * th; i++) I[i] = (0.299 * px[i * 4] + 0.587 * px[i * 4 + 1] + 0.114 * px[i * 4 + 2]) / 255;
+  const r = Math.max(2, Math.round(Math.min(tw, th) / 110));
+  const q = phGuidedFilter(I, p, tw, th, r, 0.001);
+  for (let i = 0; i < q.length; i++) q[i] = Math.min(1, Math.max(0, (q[i] - 0.2) / 0.6));
+  if (res.close) res.close();
+  return { mask: q, w: tw, h: th };
+}
+function phToAlphaCanvas(q, w, h) {
+  const c = document.createElement("canvas"); c.width = w; c.height = h;
+  const x = c.getContext("2d"), im = x.createImageData(w, h), d = im.data;
+  for (let i = 0; i < w * h; i++) { d[i * 4] = 255; d[i * 4 + 1] = 255; d[i * 4 + 2] = 255; d[i * 4 + 3] = Math.round(q[i] * 255); }
+  x.putImageData(im, 0, 0);
+  return c;
+}
+function phCloneCanvas(c) { const n = document.createElement("canvas"); n.width = c.width; n.height = c.height; n.getContext("2d").drawImage(c, 0, 0); return n; }
+function buildCut() {
+  if (!phSrc || !phMask) return;
+  const w = phSrc.naturalWidth || phSrc.width, h = phSrc.naturalHeight || phSrc.height;
+  const c = document.createElement("canvas"); c.width = w; c.height = h;
+  const x = c.getContext("2d");
+  x.drawImage(phSrc, 0, 0, w, h);
+  x.globalCompositeOperation = "destination-in";
+  x.imageSmoothingEnabled = true; x.imageSmoothingQuality = "high";
+  x.filter = "blur(0.6px)";
+  x.drawImage(phMask, 0, 0, w, h);
+  x.filter = "none"; x.globalCompositeOperation = "source-over";
+  phCut = c;
+}
+function drawEditor() {
+  if (!phMask || !phSrc) return;
+  const ec = $("ph-edit"), w = phMask.width, h = phMask.height;
+  ec.width = w; ec.height = h;
+  const x = ec.getContext("2d");
+  x.clearRect(0, 0, w, h);
+  x.drawImage(phSrc, 0, 0, w, h);
+  const tmp = document.createElement("canvas"); tmp.width = w; tmp.height = h;
+  const tx = tmp.getContext("2d");
+  tx.fillStyle = "#ef4444"; tx.fillRect(0, 0, w, h);
+  tx.globalCompositeOperation = "destination-out"; tx.drawImage(phMask, 0, 0);
+  x.globalAlpha = 0.55; x.drawImage(tmp, 0, 0); x.globalAlpha = 1;
+}
+let brushLast = null, brushing = false;
+function brushAt(e) {
+  const ec = $("ph-edit"), r = ec.getBoundingClientRect();
+  const sx = ec.width / r.width, sy = ec.height / r.height;
+  const x = (e.clientX - r.left) * sx, y = (e.clientY - r.top) * sy;
+  const rad = (+$("ph-bsize").value) * sx;
+  const ctx = phMask.getContext("2d");
+  ctx.save();
+  ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.lineWidth = rad * 2;
+  if ($("ph-mode").value === "erase") { ctx.globalCompositeOperation = "destination-out"; ctx.strokeStyle = "#000"; }
+  else { ctx.globalCompositeOperation = "source-over"; ctx.strokeStyle = "#fff"; }
+  ctx.beginPath();
+  if (brushLast) { ctx.moveTo(brushLast.x, brushLast.y); ctx.lineTo(x, y); }
+  else { ctx.moveTo(x, y); ctx.lineTo(x + 0.01, y + 0.01); }
+  ctx.stroke(); ctx.restore();
+  brushLast = { x, y };
+  drawEditor();
+}
+const phEdit = document.getElementById("ph-edit");
+phEdit.addEventListener("pointerdown", (e) => { if (!phMask) return; brushing = true; brushLast = null; phEdit.setPointerCapture(e.pointerId); brushAt(e); });
+phEdit.addEventListener("pointermove", (e) => { if (brushing) brushAt(e); });
+const endBrush = () => { if (!brushing) return; brushing = false; brushLast = null; buildCut(); phUpdate(); };
+phEdit.addEventListener("pointerup", endBrush);
+phEdit.addEventListener("pointercancel", endBrush);
+document.getElementById("ph-reset").addEventListener("click", () => {
+  if (!phMaskAuto) return;
+  phMask = phCloneCanvas(phMaskAuto); buildCut(); drawEditor(); phUpdate();
+  toast("Auto mask wapas laya gaya");
+});
+function phPostFix(c, W, H) {
+  const auto = $("ph-auto").checked, warm = +$("ph-warm").value, den = +$("ph-den").value, dust = $("ph-dust").checked, bw = $("ph-bw").checked;
+  if (!auto && !warm && !den && !dust && !bw) return;
+  const im = c.getImageData(0, 0, W, H), d = im.data, n = W * H;
+  const ok = (i) => d[i * 4 + 3] >= 250;
+  if (auto) {
+    let sr = 0, sg = 0, sb = 0, cnt = 0;
+    for (let i = 0; i < n; i++) if (ok(i)) { sr += d[i * 4]; sg += d[i * 4 + 1]; sb += d[i * 4 + 2]; cnt++; }
+    if (cnt) {
+      const avg = (sr + sg + sb) / (3 * cnt);
+      const gr = Math.min(1.25, Math.max(0.8, avg / (sr / cnt || 1)));
+      const gg = Math.min(1.25, Math.max(0.8, avg / (sg / cnt || 1)));
+      const gb = Math.min(1.25, Math.max(0.8, avg / (sb / cnt || 1)));
+      for (let i = 0; i < n; i++) if (ok(i)) { d[i * 4] *= gr; d[i * 4 + 1] *= gg; d[i * 4 + 2] *= gb; }
+    }
+    for (let ch = 0; ch < 3; ch++) {
+      const hist = new Uint32Array(256); let tot = 0;
+      for (let i = 0; i < n; i++) if (ok(i)) { hist[d[i * 4 + ch]]++; tot++; }
+      if (!tot) continue;
+      let lo = 0, hi = 255, acc = 0;
+      for (let v = 0; v < 256; v++) { acc += hist[v]; if (acc >= tot * 0.01) { lo = v; break; } }
+      acc = 0;
+      for (let v = 255; v >= 0; v--) { acc += hist[v]; if (acc >= tot * 0.01) { hi = v; break; } }
+      if (hi - lo > 20) {
+        const sc = 255 / (hi - lo);
+        for (let i = 0; i < n; i++) if (ok(i)) d[i * 4 + ch] = (d[i * 4 + ch] - lo) * sc;
+      }
+    }
+  }
+  if (warm) {
+    const a = warm * 0.6;
+    for (let i = 0; i < n; i++) if (ok(i)) { d[i * 4] += a; d[i * 4 + 2] -= a; }
+  }
+  if (den > 0 || dust) {
+    const src = new Uint8ClampedArray(d);
+    const k = den / 200;
+    for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) {
+      const i = y * W + x;
+      if (!ok(i)) continue;
+      for (let ch = 0; ch < 3; ch++) {
+        const nb = [];
+        for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) nb.push(src[((y + dy) * W + (x + dx)) * 4 + ch]);
+        nb.sort((p, q) => p - q);
+        const med = nb[4], avg = nb.reduce((s, v) => s + v, 0) / 9;
+        let v = src[i * 4 + ch];
+        if (dust && Math.abs(v - med) > 28) v = med;
+        if (den > 0) v = v * (1 - k) + avg * k;
+        d[i * 4 + ch] = v;
+      }
+    }
+  }
+  if (bw) {
+    for (let i = 0; i < n; i++) if (ok(i)) {
+      const g = 0.299 * d[i * 4] + 0.587 * d[i * 4 + 1] + 0.114 * d[i * 4 + 2];
+      d[i * 4] = d[i * 4 + 1] = d[i * 4 + 2] = g;
+    }
+  }
+  c.putImageData(im, 0, 0);
+}
 
 // ---------- start ----------
 try { route(); } catch (e) { showErr(e.message); }

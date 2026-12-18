@@ -656,6 +656,21 @@ html,body{overflow-x:hidden}
 #p-admin .pg-row,#p-admin .adm-row{border-radius:20px!important;background:linear-gradient(180deg,#fff,#f8fffd)!important;border:1px solid #d1fae5!important}
 @media(max-width:640px){#p-admin .panel{padding:1.2rem!important}#p-admin .stat strong{font-size:1.8rem!important}}
 
+/* ---------- MENU ON PC/WINDOW (override: show full menu from 1101px) ---------- */
+@media(min-width:1101px){
+  .menu{display:none!important}
+  .mob-only{display:none!important}
+  .links{position:static!important;transform:none!important;visibility:visible!important;opacity:1!important;display:flex!important;flex:1;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:center!important;gap:.15rem!important;background:none!important;box-shadow:none!important;padding:0!important;max-height:none!important;overflow:visible!important;border:none!important;width:auto!important}
+  .links a{font-size:.9rem!important;padding:.45rem .5rem!important;white-space:nowrap!important;border-bottom:none!important;display:inline-flex!important}
+  .links a::after{display:block}
+  .links a.btn{padding:.55rem .95rem!important;margin:0 .15rem!important}
+}
+@media(min-width:1101px) and (max-width:1360px){
+  .brand strong{font-size:.98rem}
+  .brand small{display:none}
+  .nav-in{gap:.8rem!important}
+}
+
 /* ---------- ANIMATION ---------- */
 html.js .rv:not(.in){opacity:0;translate:0 40px}
 .rv{transition:opacity .8s ease,translate .8s cubic-bezier(.2,.7,.2,1),transform .3s,box-shadow .3s}

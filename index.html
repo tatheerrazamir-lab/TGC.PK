@@ -697,6 +697,11 @@ html,body{overflow-x:hidden}
 .brand .logo{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
 .brand:hover .logo{transform:rotate(-6deg) scale(1.06)}
 
+.ph-access{background:linear-gradient(135deg,#ecfeff,#fff7ed);border:1px solid #ccfbf1;border-radius:16px;padding:.9rem 1.1rem;margin:0 0 1.2rem;color:var(--ink);line-height:1.6;font-size:.95rem}
+.sub-form input{width:100%;margin:.35rem 0;padding:.85rem 1rem;border-radius:14px;border:none;font:inherit;background:#fff;color:var(--ink)}
+.sub-form .btn{width:100%;margin-top:.4rem}
+.sub-status{margin:.9rem 0 0;color:#fef3c7;font-size:.92rem;line-height:1.6}
+
 /* ---------- ANIMATION ---------- */
 html.js .rv:not(.in){opacity:0;translate:0 40px}
 .rv{transition:opacity .8s ease,translate .8s cubic-bezier(.2,.7,.2,1),transform .3s,box-shadow .3s}
@@ -961,6 +966,7 @@ html.js .rv:not(.in){opacity:0;translate:0 40px}
   <section class="sec">
     <div class="wrap ph-wrap">
       <div class="panel fx">
+        <div id="ph-access" class="ph-access"></div>
         <div class="fsec"><span class="fnum">1</span><h3>Upload photo</h3></div>
         <label class="field">Photo (any mobile photo)<input id="ph-file" type="file" accept="image/*" /></label>
         <button id="ph-remove" class="btn btn-ghost btn-sm" type="button" disabled>Remove background</button>
@@ -984,6 +990,7 @@ html.js .rv:not(.in){opacity:0;translate:0 40px}
         <label class="field">Zoom (drag the photo on the preview to position)<input id="ph-zoom" type="range" min="1" max="3" step="0.01" value="1" /></label>
         <label class="field">Brightness<input id="ph-bright" type="range" min="80" max="130" value="105" /></label>
         <label class="field">Sharpness<input id="ph-sharp" type="range" min="0" max="100" value="40" /></label>
+        <label class="field" style="display:flex;gap:.6rem;align-items:center"><input id="ph-enh" type="checkbox" style="width:auto;margin:0" /> Enhance (purani ya dhundli photo ke liye)</label>
       </div>
 
       <div class="ph-right">
@@ -1190,6 +1197,7 @@ html.js .rv:not(.in){opacity:0;translate:0 40px}
           <button class="tab" data-tab="news">News ticker</button>
           <button class="tab" data-tab="admissions">Admissions</button>
           <button class="tab" data-tab="people">Users &amp; activity</button>
+          <button class="tab" data-tab="subs">Subscriptions</button>
           <button class="tab" data-tab="settings">Shop settings</button>
         </div>
 
@@ -1419,6 +1427,19 @@ html.js .rv:not(.in){opacity:0;translate:0 40px}
           </div>
         </section>
 
+        <!-- Subscriptions -->
+        <section data-panel="subs" class="adm-grid" hidden>
+          <div class="panel">
+            <h2 class="form-h">Payment requests (Photo tool Rs. 300)</h2>
+            <p class="muted" style="margin:0 0 1rem">JazzCash payment check karke <b>Approve</b> dabayein. User ko 1 mahine ki access mil jayegi.</p>
+            <div id="sr-list" class="list"></div>
+          </div>
+          <div class="panel">
+            <h2 class="form-h">Active subscriptions</h2>
+            <div id="sa-list" class="list"></div>
+          </div>
+        </section>
+
         <!-- Settings -->
         <section data-panel="settings" class="adm-grid" hidden>
           <form id="set-form" class="panel">
@@ -1467,6 +1488,8 @@ html.js .rv:not(.in){opacity:0;translate:0 40px}
 
 <div id="lightbox" class="lightbox" hidden><button class="lb-x" id="lb-x" aria-label="Close"><svg class="ic" viewBox="0 0 24 24" style="width:20px;height:20px"><path d="M6 6l12 12M18 6L6 18"/></svg></button><img id="lb-img" alt="" /></div>
 <a class="wa-float" data-wa="" href="#" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5A11 11 0 0 0 3.2 17.3L2 22l4.8-1.2A11 11 0 0 0 20.5 3.5zM12 20a8.6 8.6 0 0 1-4.4-1.2l-.3-.2-2.8.7.8-2.7-.2-.3A8.6 8.6 0 1 1 12 20zm4.7-6.4c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a7 7 0 0 1-3.5-3.1c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3 1 2.6 1.1 2.8.1.2 1.9 3 4.7 4.2 2.7 1.1 2.7.7 3.2.7a2.7 2.7 0 0 0 1.8-1.3c.2-.4.2-.7.2-.8-.1-.1-.3-.2-.6-.3z"/></svg></a>
+
+<div id="sub-pop" class="sale-pop" hidden><div class="sale-card" role="dialog" aria-modal="true" aria-label="Premium photo tool"><button class="sale-x" id="sub-x" aria-label="Close">&times;</button><span class="sale-badge">PREMIUM PHOTO TOOL</span><h2 class="sp-title">Rs. 300 / 1 month</h2><p id="sub-text">Aap ke 5 free uses khatam ho gaye hain. 1 mahine ke liye unlimited photo editing ke liye payment karein.</p><div class="cvp-box"><div><small>JazzCash number</small><b>0319 3833546</b></div><div><small>Account title</small><b>Tatheer Raza</b></div></div><form id="sub-form" class="sub-form"><input id="sub-txn" placeholder="Transaction ID" required /><input id="sub-phone" placeholder="Phone (jis se payment ki)" required /><button class="btn btn-main" type="submit">Submit payment request</button></form><p id="sub-status" class="sub-status"></p><button class="btn btn-ghost btn-sm" id="sub-check" type="button" style="margin-top:.6rem">Check my access</button></div></div>
 
 <div id="cv-pop" class="sale-pop" hidden>
   <div class="sale-card" role="dialog" aria-modal="true" aria-label="CV Maker fee">
@@ -2364,7 +2387,7 @@ function route() {
   if (page === "cv") loadCvFromStore();
   if (page === "blog") loadBlog();
   if (page === "blogpost") showBlogPost(decodeURIComponent(path.slice(5)));
-  if (page === "photo") { loadAssets(true); phUpdate(); }
+  if (page === "photo") { loadAssets(true); phUpdate(); refreshPhotoAccess(); }
   if (page === "cv") setTimeout(() => { $("cv-pop").hidden = false; }, 700);
   else $("cv-pop").hidden = true;
   if (page === "home") setTimeout(() => { showPromo(); $("sale-pop").hidden = false; }, 1200);
@@ -2382,7 +2405,7 @@ const closeSale = () => { $("sale-pop").hidden = true; };
 $("sale-x").addEventListener("click", closeSale);
 $("sale-go").addEventListener("click", closeSale);
 $("sale-pop").addEventListener("click", (e) => { if (e.target.id === "sale-pop") closeSale(); });
-document.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeSale(); $("cv-pop").hidden = true; } });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeSale(); $("cv-pop").hidden = true; $("sub-pop").hidden = true; } });
 const closeCvPop = () => { $("cv-pop").hidden = true; };
 $("cv-pop-x").addEventListener("click", closeCvPop);
 $("cv-pop-ok").addEventListener("click", closeCvPop);
@@ -2446,6 +2469,7 @@ $$(".tab").forEach((t) => t.addEventListener("click", () => {
   if (adminTab === "news") loadAdminNews();
   if (adminTab === "admissions") renderAdmRows();
   if (adminTab === "people") loadPeople();
+  if (adminTab === "subs") loadSubs();
   if (adminTab === "banner") fillBannerForm();
 }));
 
@@ -3017,7 +3041,7 @@ onAuthStateChanged(auth, (u) => {
   const g = isGoogle(u);
   $("g-signin").hidden = g;
   $("u-box").hidden = !g;
-  if (g) { $("u-name").textContent = u.displayName || u.email; saveUser(u); }
+  if (g) { $("u-name").textContent = u.displayName || u.email; saveUser(u); refreshPhotoAccess(); }
 });
 $("g-signin").addEventListener("click", async () => {
   try { await signInWithPopup(auth, gProvider); toast("Signed in"); }
@@ -3392,7 +3416,8 @@ function phRender(canvas, W, H) {
   const dw = src.width * base, dh = src.height * base;
   const x = (W - dw) / 2 + phOx * W, y = (H - dh) / 2 + phOy * H;
   ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high";
-  ctx.filter = `brightness(${$("ph-bright").value / 100}) contrast(1.06) saturate(1.05)`;
+  const enh = $("ph-enh").checked;
+  ctx.filter = `brightness(${$("ph-bright").value / 100}) contrast(${enh ? 1.2 : 1.06}) saturate(${enh ? 1.1 : 1.05})`;
   ctx.drawImage(src, x, y, dw, dh);
   ctx.filter = "none";
   if (phSuit) {
@@ -3400,7 +3425,7 @@ function phRender(canvas, W, H) {
     ctx.drawImage(phSuit, 0, H - sh, sw, sh);
   }
   const s = $("ph-sharp").value / 100;
-  if (s > 0) phSharpen(ctx, W, H, s * 0.7);
+  if (s > 0 || enh) phSharpen(ctx, W, H, Math.max(s, enh ? 0.5 : 0) * 0.7 * (enh ? 1.6 : 1));
 }
 function phUpdate() {
   $("ph-custom").hidden = $("ph-size").value !== "custom";
@@ -3481,7 +3506,7 @@ document.getElementById("ph-remove").addEventListener("click", async () => {
     toast("Background remove nahi hua: " + err.message, "err");
   } finally { btn.disabled = false; }
 });
-["ph-size", "ph-w", "ph-h", "ph-zoom", "ph-bright", "ph-sharp"].forEach((id) => {
+["ph-size", "ph-w", "ph-h", "ph-zoom", "ph-bright", "ph-sharp", "ph-enh"].forEach((id) => {
   document.getElementById(id).addEventListener("input", (e) => { if (id === "ph-zoom") phZoom = +e.target.value; phUpdate(); });
 });
 const phCanvas = document.getElementById("ph-canvas");
@@ -3509,10 +3534,10 @@ function phExport(type) {
     a.click();
   }, type === "png" ? "image/png" : "image/jpeg", 0.95);
 }
-document.getElementById("ph-png").addEventListener("click", () => { const u = requireUser(); if (!u) return; logActivity(u, "Photo download (PNG)"); phExport("png"); });
-document.getElementById("ph-jpg").addEventListener("click", () => { const u = requireUser(); if (!u) return; logActivity(u, "Photo download (JPG)"); phExport("jpg"); });
-document.getElementById("ph-print").addEventListener("click", () => {
-  const pu = requireUser(); if (!pu) return; logActivity(pu, "Photo print (A4)");
+document.getElementById("ph-png").addEventListener("click", async () => { const u = await photoAllowed(); if (!u) return; await recordPhotoUse(u, "Photo download (PNG)"); phExport("png"); });
+document.getElementById("ph-jpg").addEventListener("click", async () => { const u = await photoAllowed(); if (!u) return; await recordPhotoUse(u, "Photo download (JPG)"); phExport("jpg"); });
+document.getElementById("ph-print").addEventListener("click", async () => {
+  const pu = await photoAllowed(); if (!pu) return; await recordPhotoUse(pu, "Photo print (A4)");
   if (!phSrc) { toast("Pehle photo upload karein", "err"); return; }
   const copies = Math.max(1, Math.min(200, parseInt($("ph-copies").value, 10) || 1));
   const { W, H, mw, mh } = phDims();
@@ -4048,6 +4073,134 @@ async function loadPeople() {
       <div style="text-align:right"><span class="badge ${/CV/.test(a.action) ? "done" : "on"}">${esc(a.action)}</span><br/><small class="muted">${fmtWhen(a.createdAt)}</small></div>
     </div></div>`).join("") : `<p class="empty">Abhi koi activity nahi.</p>`;
 }
+
+// =====================================================
+// PHOTO TOOL: 5 free uses per account, then Rs. 300 / month
+// =====================================================
+const FREE_PHOTO_USES = 5;
+let photoUsesCount = 0;
+let subUntil = null;
+const subActive = () => !!subUntil && subUntil > new Date();
+async function refreshPhotoAccess() {
+  const box = $("ph-access");
+  if (!box) return;
+  const u = auth.currentUser;
+  if (!u || !isGoogle(u)) {
+    subUntil = null; photoUsesCount = 0;
+    box.innerHTML = `<b>${FREE_PHOTO_USES} free uses</b> milenge. Pehle Google se sign in karein.`;
+    return;
+  }
+  try {
+    const s = await getDoc(doc(db, "subscriptions", u.uid));
+    subUntil = s.exists() && s.data().until ? fmtTime(s.data().until) : null;
+    const uses = await getDocs(query(collection(db, "photouses"), where("uid", "==", u.uid)));
+    photoUsesCount = uses.size;
+  } catch (err) { console.error(err); }
+  if (subActive()) {
+    box.innerHTML = `<b>Subscription active</b>: unlimited, ${fmtWhen(subUntil)} tak.`;
+  } else {
+    const left = Math.max(0, FREE_PHOTO_USES - photoUsesCount);
+    box.innerHTML = `<b>Free uses: ${left} of ${FREE_PHOTO_USES} baqi</b>${left === 0 ? " · Ab Rs. 300 / month plan lena hoga." : ""}`;
+  }
+}
+async function photoAllowed() {
+  const u = requireUser();
+  if (!u) return null;
+  await refreshPhotoAccess();
+  if (subActive() || photoUsesCount < FREE_PHOTO_USES) return u;
+  openSubPop(u);
+  return null;
+}
+async function recordPhotoUse(u, action) {
+  try {
+    await addDoc(collection(db, "photouses"), { uid: u.uid, action, createdAt: serverTimestamp() });
+    photoUsesCount++;
+  } catch (err) { console.error(err); }
+  logActivity(u, action);
+  refreshPhotoAccess();
+}
+async function openSubPop(u) {
+  $("sub-pop").hidden = false;
+  $("sub-status").textContent = "";
+  $("sub-form").hidden = false;
+  try {
+    const q = await getDocs(query(collection(db, "subRequests"), where("uid", "==", u.uid)));
+    const pending = q.docs.map((d) => d.data()).find((x) => x.status === "requested");
+    if (pending) {
+      $("sub-form").hidden = true;
+      $("sub-status").textContent = "Aap ki payment request mil gayi hai. Admin check karke approve karega. Thori dair baad 'Check my access' dabayein.";
+    }
+  } catch {}
+}
+function closeSubPop() { $("sub-pop").hidden = true; }
+$("sub-x").addEventListener("click", closeSubPop);
+$("sub-pop").addEventListener("click", (e) => { if (e.target.id === "sub-pop") closeSubPop(); });
+$("sub-check").addEventListener("click", async () => {
+  await refreshPhotoAccess();
+  if (subActive()) { closeSubPop(); toast("Access mil gaya. Ab aap download ya print kar sakte hain."); }
+  else toast("Abhi access nahi mila. Admin approve karega to ye chalega.");
+});
+$("sub-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const u = auth.currentUser;
+  if (!u || !isGoogle(u)) { toast("Pehle Google se sign in karein", "err"); return; }
+  try {
+    await addDoc(collection(db, "subRequests"), {
+      uid: u.uid, name: u.displayName || "", email: u.email || "",
+      phone: $("sub-phone").value.trim(), txn: $("sub-txn").value.trim(),
+      plan: "Photo tool - 1 month", amount: 300, status: "requested", createdAt: serverTimestamp()
+    });
+    $("sub-form").hidden = true;
+    $("sub-status").textContent = "Payment request bhej di gayi. Admin approve karega, phir 'Check my access' dabayein.";
+    toast("Request bhej di gayi");
+  } catch (err) { toast(err.message || "Kuch ghalat ho gaya", "err"); }
+});
+
+// Admin: subscriptions
+async function loadSubs() {
+  let reqs = [], subs = [];
+  try {
+    reqs = (await getDocs(collection(db, "subRequests"))).docs.map((d) => ({ id: d.id, ...d.data() }));
+    subs = (await getDocs(collection(db, "subscriptions"))).docs.map((d) => ({ id: d.id, ...d.data() }));
+  } catch (err) { toast(err.message, "err"); }
+  reqs.sort((a, b) => ms(b.createdAt) - ms(a.createdAt));
+  $("sr-list").innerHTML = reqs.length ? reqs.map((r) => `
+    <div class="item"><div class="top"><div><strong>${esc(r.name || "User")}</strong><br/><small>${esc(r.email || "")} · ${esc(r.phone || "")}</small><br/><small>TXN: ${esc(r.txn || "")} · ${fmtWhen(r.createdAt)}</small></div>
+      <span class="badge ${r.status === "approved" ? "on" : r.status === "rejected" ? "off" : "new"}">${esc(r.status)}</span></div>
+      ${r.status === "requested" ? `<div class="acts"><button class="btn btn-main btn-sm" data-sapprove="${esc(r.id)}">Approve (1 month)</button><button class="btn btn-del btn-sm" data-sreject="${esc(r.id)}">Reject</button></div>` : ""}
+    </div>`).join("") : `<p class="empty">Abhi koi request nahi.</p>`;
+  $("sa-list").innerHTML = subs.length ? subs.map((s) => {
+    const on = fmtTime(s.until) > new Date();
+    return `<div class="item"><div class="top"><div><strong>${esc(s.name || "User")}</strong><br/><small>${esc(s.email || "")}</small></div>
+      <span class="badge ${on ? "on" : "off"}">${on ? "Active" : "Expired"}</span></div>
+      <div class="acts"><small class="muted">Till: ${fmtWhen(s.until)}</small><button class="btn btn-del btn-sm" data-sdel="${esc(s.id)}">Remove</button></div></div>`;
+  }).join("") : `<p class="empty">Abhi koi subscription nahi.</p>`;
+}
+document.getElementById("sr-list").addEventListener("click", async (e) => {
+  const ap = e.target.closest("[data-sapprove]"), rj = e.target.closest("[data-sreject]");
+  try {
+    if (ap) {
+      const snap = await getDoc(doc(db, "subRequests", ap.dataset.sapprove));
+      const d = snap.data();
+      const until = new Date(); until.setMonth(until.getMonth() + 1);
+      await setDoc(doc(db, "subscriptions", d.uid), { uid: d.uid, name: d.name || "", email: d.email || "", until, approvedAt: serverTimestamp() });
+      await updateDoc(doc(db, "subRequests", ap.dataset.sapprove), { status: "approved" });
+      toast("Approve ho gaya. 1 mahine ki access mil gayi.");
+    }
+    if (rj) {
+      await updateDoc(doc(db, "subRequests", rj.dataset.sreject), { status: "rejected" });
+      toast("Request reject ho gayi");
+    }
+    loadSubs();
+  } catch (err) { toast(err.message, "err"); }
+});
+document.getElementById("sa-list").addEventListener("click", async (e) => {
+  const dl = e.target.closest("[data-sdel]");
+  if (!dl) return;
+  if (!confirm("Ye subscription khatam karni hai?")) return;
+  try { await deleteDoc(doc(db, "subscriptions", dl.dataset.sdel)); toast("Subscription hata di gayi"); loadSubs(); }
+  catch (err) { toast(err.message, "err"); }
+});
 
 // ---------- start ----------
 try { route(); } catch (e) { showErr(e.message); }

@@ -842,13 +842,7 @@ html.js .rv:not(.in){opacity:0;translate:0 40px}
     </div>
   </section>
 
-  <section class="sec">
-    <div class="wrap">
-      <div class="sec-head rv"><span class="kicker">Recent work</span><h2>A glimpse of our portfolio</h2></div>
-      <div id="home-portfolio" class="grid"></div>
-      <div style="text-align:center;margin-top:2.4rem"><a class="btn btn-ghost" href="#services">See full portfolio</a></div>
-    </div>
-  </section>
+  
 
   <section class="sec" style="padding-top:0">
     <div class="wrap">
@@ -1601,7 +1595,7 @@ const auth = getAuth(app);
 document.documentElement.classList.add("js");
 
 // ---------- helpers ----------
-const $ = (id) => document.getElementById(id);
+const $ = (id) => document.getElementById(id) || document.createElement("div");
 const $$ = (sel) => [...document.querySelectorAll(sel)];
 const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const ms = (v) => (!v ? Date.now() : v.toMillis ? v.toMillis() : new Date(v).getTime());

@@ -705,6 +705,9 @@ html,body{overflow-x:hidden}
 .ph-editor{margin:.4rem 0 1rem;padding:.9rem;border:1.5px dashed #99f6e4;border-radius:20px;background:linear-gradient(180deg,#f0fdfa,#fff)}
 #ph-edit{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);touch-action:none;cursor:crosshair;display:block;background:repeating-conic-gradient(#f1f5f9 0 25%,#fff 0 50%) 50%/16px 16px}
 
+/* ---------- PORTFOLIO PAGE REMOVED ---------- */
+#p-portfolio,a[data-page="portfolio"],button[data-tab="portfolio"],[data-panel="portfolio"]{display:none!important}
+
 /* ---------- ANIMATION ---------- */
 html.js .rv:not(.in){opacity:0;translate:0 40px}
 .rv{transition:opacity .8s ease,translate .8s cubic-bezier(.2,.7,.2,1),transform .3s,box-shadow .3s}
@@ -742,7 +745,7 @@ html.js .rv:not(.in){opacity:0;translate:0 40px}
     <nav id="links" class="links">
       <a href="#home" data-page="home">Home</a>
       <a href="#services" data-page="services">Services</a>
-      <a href="#portfolio" data-page="portfolio">Portfolio</a>
+      <a href="#services" data-page="portfolio">Portfolio</a>
       <a href="#jobs" data-page="jobs">Jobs</a>
       <a href="#schemes" data-page="schemes">Schemes</a>
       <a href="#cv" data-page="cv">CV Maker</a>
@@ -786,7 +789,7 @@ html.js .rv:not(.in){opacity:0;translate:0 40px}
         <p class="lead" data-s="heroText">Logos, social media posts, printing, and online form services. Order in a few clicks and get your work done fast and professionally.</p>
         <div class="hero-btns">
           <a class="btn btn-main" href="#order">Place an order</a>
-          <a class="btn btn-ghost" href="#portfolio">See our work</a>
+          <a class="btn btn-ghost" href="#services">See our work</a>
           <a class="btn btn-wa" data-wa="" href="#">Chat on WhatsApp</a>
         </div>
       </div>
@@ -843,7 +846,7 @@ html.js .rv:not(.in){opacity:0;translate:0 40px}
     <div class="wrap">
       <div class="sec-head rv"><span class="kicker">Recent work</span><h2>A glimpse of our portfolio</h2></div>
       <div id="home-portfolio" class="grid"></div>
-      <div style="text-align:center;margin-top:2.4rem"><a class="btn btn-ghost" href="#portfolio">See full portfolio</a></div>
+      <div style="text-align:center;margin-top:2.4rem"><a class="btn btn-ghost" href="#services">See full portfolio</a></div>
     </div>
   </section>
 
@@ -1198,7 +1201,7 @@ html.js .rv:not(.in){opacity:0;translate:0 40px}
           <div class="stat"><span>New orders</span><strong id="st-new">0</strong></div>
           <div class="stat"><span>Total orders</span><strong id="st-orders">0</strong></div>
           <div class="stat"><span>Services</span><strong id="st-svc">0</strong></div>
-          <div class="stat"><span>Portfolio items</span><strong id="st-pf">0</strong></div>
+          
         </div>
         <div class="tabs">
           <button class="tab on" data-tab="orders">Orders</button>
@@ -1495,7 +1498,7 @@ html.js .rv:not(.in){opacity:0;translate:0 40px}
     </div>
     <div>
       <h4>Quick links</h4>
-      <ul><li><a href="#services">Services</a></li><li><a href="#portfolio">Portfolio</a></li><li><a href="#order">Order online</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul>
+      <ul><li><a href="#services">Services</a></li><li><a href="#services">Portfolio</a></li><li><a href="#order">Order online</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul>
     </div>
     <div>
       <h4>Contact</h4>
@@ -2392,7 +2395,7 @@ function orderAlertText() {
   ].join("\n");
 }
 // ---------- routing ----------
-const PAGES = ["home", "services", "portfolio", "jobs", "schemes", "courses", "cv", "photo", "order", "about", "contact", "admin", "blog"];
+const PAGES = ["home", "services", "jobs", "schemes", "courses", "cv", "photo", "order", "about", "contact", "admin", "blog"];
 function route() {
   const [path, qs] = location.hash.slice(1).split("?");
   const page = path.startsWith("blog/") ? "blogpost" : (PAGES.includes(path) ? path : "home");
@@ -3822,7 +3825,7 @@ function showPromo() {
 // =====================================================
 // PAGE STATUS (temporary off / maintenance with countdown)
 // =====================================================
-const PAGE_KEYS = [["home","Home"],["services","Services"],["portfolio","Portfolio"],["jobs","Jobs Update"],["schemes","Schemes"],["courses","Online Courses"],["cv","CV Maker"],["photo","Photo Editing"],["blog","Blog"],["order","Order"],["about","About"],["contact","Contact"]];
+const PAGE_KEYS = [["home","Home"],["services","Services"],["jobs","Jobs Update"],["schemes","Schemes"],["courses","Online Courses"],["cv","CV Maker"],["photo","Photo Editing"],["blog","Blog"],["order","Order"],["about","About"],["contact","Contact"]];
 let pageStatus = {};
 let curRouteKey = "home";
 let maintTimer = null;

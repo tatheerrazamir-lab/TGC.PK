@@ -787,6 +787,29 @@ body.season-autumn .nav{border-bottom:1px solid #fed7aa}
 .sb-txt{position:absolute;left:0;right:0;bottom:0;padding:1.4rem 1.6rem;background:linear-gradient(transparent,rgba(11,18,32,.7));color:#fff;font-weight:800;font-size:clamp(1.2rem,3vw,2.1rem);text-shadow:0 4px 18px rgba(0,0,0,.4)}
 @media(prefers-reduced-motion:reduce){.season-fx{display:none}}
 
+/* ---------- WHOLE SITE WINTER LOOK ---------- */
+body.season-winter{background:linear-gradient(180deg,#e6f3fb 0%,#f5fbff 40%,#eaf4fb 100%) fixed}
+body.season-winter .nav{background:rgba(255,255,255,.82)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid #bae6fd!important;box-shadow:0 10px 30px -18px rgba(3,105,161,.45)!important}
+body.season-winter .nav::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:6px;background:radial-gradient(circle at 10px 0,#fff 6px,transparent 7px) repeat-x 0 0/22px 6px;opacity:.9;pointer-events:none}
+body.season-winter .hero{background:linear-gradient(160deg,#0c4a6e 0%,#0369a1 55%,#38bdf8 120%)!important;position:relative;overflow:hidden}
+body.season-winter .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 15%,rgba(255,255,255,.35),transparent 40%),radial-gradient(circle at 10% 90%,rgba(255,255,255,.18),transparent 45%);pointer-events:none}
+body.season-winter .hero::after{content:"";position:absolute;left:-5%;right:-5%;bottom:-2px;height:90px;background:#f5fbff;border-radius:50% 50% 0 0/100% 100% 0 0;pointer-events:none}
+body.season-winter .sec-head h2{background:linear-gradient(90deg,#0c4a6e,#0369a1 55%,#38bdf8);-webkit-background-clip:text;background-clip:text;color:transparent}
+body.season-winter .sec-head .kicker{color:#0369a1!important;background:#e0f2fe;border:1px solid #bae6fd}
+body.season-winter .card,body.season-winter .panel,body.season-winter .ab-card,body.season-winter .lp-step,body.season-winter .urdu-guide{border:1px solid #cfe8f7!important;box-shadow:0 18px 40px -26px rgba(3,105,161,.4)!important}
+body.season-winter .card:hover{box-shadow:0 34px 60px -28px rgba(3,105,161,.5)!important}
+body.season-winter .chip{background:#fff;border-color:#bae6fd;color:#075985}
+body.season-winter .chip.on{background:linear-gradient(135deg,#0369a1,#38bdf8);color:#fff;border-color:transparent}
+body.season-winter .wrap h1,body.season-winter .phead h1{text-shadow:0 6px 24px rgba(3,105,161,.35)}
+body.season-winter .phead{background:linear-gradient(135deg,#0c4a6e,#0369a1 60%,#38bdf8)!important;position:relative;overflow:hidden}
+body.season-winter .phead::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 90% 10%,rgba(255,255,255,.3),transparent 35%);pointer-events:none}
+body.season-winter footer{background:linear-gradient(180deg,#0c4a6e,#082f49)!important}
+body.season-winter .news-bar{background:linear-gradient(90deg,#0c4a6e,#0369a1)!important}
+body.season-winter .adm-sec{background:linear-gradient(180deg,#eef8ff,transparent)}
+body.season-winter .lp-screen{box-shadow:inset 0 0 0 1px #7dd3fc}
+body.season-winter .season-fx{z-index:35}
+body.season-winter .sf.snow{box-shadow:0 0 10px rgba(186,230,253,.95)}
+
 /* ---------- ANIMATION ---------- */
 html.js .rv:not(.in){opacity:0;translate:0 40px}
 .rv{transition:opacity .8s ease,translate .8s cubic-bezier(.2,.7,.2,1),transform .3s,box-shadow .3s}
@@ -3290,7 +3313,7 @@ new MutationObserver((muts) => {
 }).observe(document.body, { childList: true, subtree: true });
 setLang("en");
 
-const THEMES5 = [{"id": "teal", "name": "Teal & Orange", "c": {"p0": "#0b4f4a", "p1": "#0f766e", "p2": "#14b8a6", "acc": "#f97316", "acc2": "#fb923c", "tint": "#ccfbf1", "tint2": "#f0fdfa"}}, {"id": "royal", "name": "Royal Blue & Gold", "c": {"p0": "#1e3a8a", "p1": "#1d4ed8", "p2": "#3b82f6", "acc": "#facc15", "acc2": "#fde047", "tint": "#dbeafe", "tint2": "#eff6ff"}}, {"id": "purple", "name": "Purple & Pink", "c": {"p0": "#3b0764", "p1": "#7e22ce", "p2": "#a855f7", "acc": "#ec4899", "acc2": "#f472b6", "tint": "#f3e8ff", "tint2": "#faf5ff"}}, {"id": "green", "name": "Green & Gold", "c": {"p0": "#14532d", "p1": "#15803d", "p2": "#22c55e", "acc": "#eab308", "acc2": "#facc15", "tint": "#dcfce7", "tint2": "#f0fdf4"}}, {"id": "dark", "name": "Dark Slate & Red", "c": {"p0": "#0f172a", "p1": "#1e293b", "p2": "#475569", "acc": "#ef4444", "acc2": "#f87171", "tint": "#e2e8f0", "tint2": "#f8fafc"}}];
+const THEMES5 = [{"id": "winter", "name": "Winter Frost", "c": {"p0": "#0c4a6e", "p1": "#0369a1", "p2": "#38bdf8", "acc": "#f97316", "acc2": "#fb923c", "tint": "#e0f2fe", "tint2": "#f0f9ff"}},{"id": "teal", "name": "Teal & Orange", "c": {"p0": "#0b4f4a", "p1": "#0f766e", "p2": "#14b8a6", "acc": "#f97316", "acc2": "#fb923c", "tint": "#ccfbf1", "tint2": "#f0fdfa"}}, {"id": "royal", "name": "Royal Blue & Gold", "c": {"p0": "#1e3a8a", "p1": "#1d4ed8", "p2": "#3b82f6", "acc": "#facc15", "acc2": "#fde047", "tint": "#dbeafe", "tint2": "#eff6ff"}}, {"id": "purple", "name": "Purple & Pink", "c": {"p0": "#3b0764", "p1": "#7e22ce", "p2": "#a855f7", "acc": "#ec4899", "acc2": "#f472b6", "tint": "#f3e8ff", "tint2": "#faf5ff"}}, {"id": "green", "name": "Green & Gold", "c": {"p0": "#14532d", "p1": "#15803d", "p2": "#22c55e", "acc": "#eab308", "acc2": "#facc15", "tint": "#dcfce7", "tint2": "#f0fdf4"}}, {"id": "dark", "name": "Dark Slate & Red", "c": {"p0": "#0f172a", "p1": "#1e293b", "p2": "#475569", "acc": "#ef4444", "acc2": "#f87171", "tint": "#e2e8f0", "tint2": "#f8fafc"}}];
 let curTheme = "teal";
 function applyTheme5(id) {
   const th = THEMES5.find((x) => x.id === id) || THEMES5[0];
@@ -3302,8 +3325,8 @@ function applyTheme5(id) {
 async function loadTheme5() {
   try {
     const s = await getDoc(doc(db, "settings", "theme"));
-    applyTheme5(s.exists() && s.data().id ? s.data().id : "teal");
-  } catch { applyTheme5("teal"); }
+    applyTheme5(s.exists() && s.data().id ? s.data().id : "winter");
+  } catch { applyTheme5("winter"); }
 }
 function renderThemeCards() {
   const g = document.getElementById("th-grid");
@@ -4640,7 +4663,7 @@ async function showDetail(coll, id) {
 // =====================================================
 // SEASON (winter / spring / summer / autumn effects + optional banner)
 // =====================================================
-let seasonCfg = { season: "none", showBanner: false, bannerTitle: "", banner: "" };
+let seasonCfg = { season: "winter", showBanner: false, bannerTitle: "", banner: "" };
 async function loadSeason() {
   try {
     const s = await getDoc(doc(db, "settings", "season"));

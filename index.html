@@ -820,6 +820,33 @@ body.season-winter footer::before{content:"";position:absolute;left:0;right:0;to
 body.season-winter .sec-head{position:relative}
 body.season-winter .card .thumb::after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;background:radial-gradient(circle at 10px 10px,#fff 9px,transparent 10px) 0 0/20px 10px repeat-x;opacity:.9}
 
+/* ---------- 3D PENGUIN (welcome) ---------- */
+.hero{position:relative}
+.pg-wrap{position:absolute;right:2%;bottom:3%;width:150px;height:200px;z-index:4;pointer-events:none;animation:pgBob 3.2s ease-in-out infinite}
+.pg-bubble{position:absolute;left:-30px;top:-6px;background:#fff;color:#0c4a6e;font-weight:700;font-size:.82rem;line-height:1.3;padding:9px 13px;border-radius:16px;box-shadow:0 14px 28px -12px rgba(0,0,0,.45);white-space:nowrap;animation:pgPop 8s ease-in-out infinite;transform-origin:bottom left}
+.pg-bubble::after{content:"";position:absolute;right:22px;bottom:-7px;width:14px;height:14px;background:#fff;transform:rotate(45deg)}
+.pg{position:absolute;left:12px;top:44px;width:120px;height:140px;transform-style:preserve-3d;animation:pgTurn 6s ease-in-out infinite}
+.pg-body{position:absolute;left:8px;top:6px;width:104px;height:124px;background:radial-gradient(circle at 36% 28%,#56657a,#1f2937 55%,#0b1220);border-radius:50% 50% 46% 46%/62% 62% 38% 38%;box-shadow:inset -12px -10px 18px rgba(0,0,0,.45),0 22px 34px -14px rgba(0,0,0,.6)}
+.pg-belly{position:absolute;left:28px;top:38px;width:62px;height:76px;background:radial-gradient(circle at 40% 30%,#ffffff,#e2e8f0 65%,#cbd5e1);border-radius:50% 50% 50% 50%/62% 62% 38% 38%;box-shadow:inset -4px -4px 8px rgba(0,0,0,.08)}
+.pg-eye{position:absolute;top:26px;width:15px;height:17px;background:#fff;border-radius:50%;box-shadow:inset -2px -2px 3px rgba(0,0,0,.15);transform-origin:center;animation:pgBlink 4s ease-in-out infinite}
+.pg-eye::after{content:"";position:absolute;left:5px;top:5px;width:7px;height:8px;background:#0b1220;border-radius:50%}
+.pg-eye.e1{left:34px}
+.pg-eye.e2{left:66px}
+.pg-beak{position:absolute;left:53px;top:50px;width:0;height:0;border-left:9px solid transparent;border-right:9px solid transparent;border-top:13px solid #f59e0b;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
+.pg-wing{position:absolute;top:58px;width:20px;height:52px;background:linear-gradient(160deg,#334155,#0b1220);border-radius:50% 50% 50% 50%/30% 30% 70% 70%;transform-origin:50% 0}
+.pg-wing.wl{left:-4px;transform:rotate(12deg)}
+.pg-wing.wr{right:-4px;transform-origin:50% 0;animation:pgWave 6s ease-in-out infinite}
+.pg-foot{position:absolute;bottom:0;width:30px;height:12px;background:linear-gradient(#fbbf24,#d97706);border-radius:0 0 14px 14px}
+.pg-foot.f1{left:30px}
+.pg-foot.f2{left:70px}
+@keyframes pgBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes pgTurn{0%,100%{transform:rotateY(-16deg)}50%{transform:rotateY(16deg)}}
+@keyframes pgWave{0%,100%{transform:rotate(0)}12%{transform:rotate(-72deg)}24%{transform:rotate(-22deg)}36%{transform:rotate(-72deg)}48%,100%{transform:rotate(0)}}
+@keyframes pgBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
+@keyframes pgPop{0%{opacity:0;transform:scale(.6)}8%,80%{opacity:1;transform:scale(1)}92%,100%{opacity:0;transform:scale(.9)}}
+@media(max-width:760px){.pg-wrap{width:110px;height:150px;right:0;bottom:0;transform:scale(.8);transform-origin:bottom right}}
+@media(prefers-reduced-motion:reduce){.pg-wrap,.pg,.pg-eye,.pg-wing.wr,.pg-bubble{animation:none!important}}
+
 /* ---------- ANIMATION ---------- */
 html.js .rv:not(.in){opacity:0;translate:0 40px}
 .rv{transition:opacity .8s ease,translate .8s cubic-bezier(.2,.7,.2,1),transform .3s,box-shadow .3s}
@@ -895,6 +922,21 @@ html.js .rv:not(.in){opacity:0;translate:0 40px}
     </div>
   </div>
   <section class="hero">
+  <div class="pg-wrap" aria-hidden="true">
+    <div class="pg-bubble">Welcome! Aap ka swagat hai</div>
+    <div class="pg">
+      <div class="pg-body"></div>
+      <div class="pg-belly"></div>
+      <div class="pg-eye e1"></div>
+      <div class="pg-eye e2"></div>
+      <div class="pg-beak"></div>
+      <div class="pg-wing wl"></div>
+      <div class="pg-wing wr"></div>
+      <div class="pg-foot f1"></div>
+      <div class="pg-foot f2"></div>
+    </div>
+  </div>
+  
     <div class="wrap hero-in">
       <div>
         <span class="pill">✦ <span data-s="shopName">Tatheer Graphic & Computer</span></span>

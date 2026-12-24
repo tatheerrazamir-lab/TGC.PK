@@ -868,6 +868,14 @@ body.season-winter .card .thumb::after{content:"";position:absolute;left:0;right
 .cv-bh b{font-size:1rem}
 .cv-del{background:#fee2e2;color:#b91c1c;border:none;border-radius:10px;padding:.35rem .7rem;font-weight:700;font-size:.8rem;cursor:pointer}
 
+/* ---------- CV TEMPLATE PICKER ---------- */
+.cv-tpl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin:.4rem 0 1.1rem}
+.cv-tpl{display:flex;align-items:center;gap:.5rem;text-align:left;background:#fff;border:1.5px solid #e2e8f0;border-radius:12px;padding:.5rem .6rem;font:600 .78rem Poppins,sans-serif;color:var(--ink2);cursor:pointer;transition:transform .2s,border-color .2s,box-shadow .2s}
+.cv-tpl:hover{transform:translateY(-2px);border-color:var(--p2)}
+.cv-tpl.on{border-color:var(--p1);background:linear-gradient(135deg,#ecfdf5,#fff7ed);box-shadow:0 10px 20px -14px var(--p1);color:var(--p0)}
+.cv-tpl-no{flex-shrink:0;width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,var(--p1),var(--p2));color:#fff;display:grid;place-items:center;font-size:.7rem;font-weight:800}
+@media(max-width:640px){.cv-tpl-grid{grid-template-columns:repeat(2,1fr)}}
+
 /* ---------- ANIMATION ---------- */
 html.js .rv:not(.in){opacity:0;translate:0 40px}
 .rv{transition:opacity .8s ease,translate .8s cubic-bezier(.2,.7,.2,1),transform .3s,box-shadow .3s}
@@ -1160,6 +1168,8 @@ html.js .rv:not(.in){opacity:0;translate:0 40px}
 
       <div class="cv-side">
         <div class="panel">
+          <h3 class="form-h">Choose a template (15)</h3>
+          <div id="cv-tpl" class="cv-tpl-grid"></div>
           <h3 class="form-h">Choose a colour</h3>
           <div id="cv-colors" class="cv-colors"></div>
           <div class="cv-frame-wrap"><iframe id="cv-frame" class="cv-frame" title="CV preview"></iframe></div>
@@ -3496,7 +3506,7 @@ function readCv() {
     edu: cvReadBlocks("#cv-edu-list .cv-entry", ["lvl", "deg", "sch", "per", "gpa"]),
     skills: $("cv-skills").value, langs: $("cv-langs").value,
     ref: { name: v("cv-r-name"), role: v("cv-r-role"), phone: v("cv-r-phone"), email: v("cv-r-email") },
-    photo: cvPhoto, color: cvColor
+    photo: cvPhoto, color: cvColor, template: cvTpl
   };
 }
 function fillCv(d) {
@@ -3507,8 +3517,8 @@ function fillCv(d) {
   set("cv-r-name", (d.ref || {}).name); set("cv-r-role", (d.ref || {}).role); set("cv-r-phone", (d.ref || {}).phone); set("cv-r-email", (d.ref || {}).email);
   $("cv-exp-list").innerHTML = (d.exp && d.exp.length ? d.exp : [{}]).map(cvExpBlock).join("");
   $("cv-edu-list").innerHTML = (d.edu && d.edu.length ? d.edu : [{}]).map(cvEduBlock).join("");
-  cvPhoto = d.photo || ""; cvColor = d.color || cvColor;
-  renderCvColors(); refreshCv();
+  cvPhoto = d.photo || ""; cvColor = d.color || cvColor; cvTpl = +d.template || 1;
+  renderCvTpl(); renderCvColors(); refreshCv();
 }
 function initCvBlocks() {
   if (!document.getElementById("cv-exp-list")) return;
@@ -3533,33 +3543,114 @@ function fitCvPreview() {
 }
 window.addEventListener("resize", fitCvPreview);
 
+// =====================================================
+// CV TEMPLATES (15 layouts)
+// =====================================================
+const CV_TEMPLATES = [
+  { n: "Classic Navy", layout: "side-left", header: "band", side: "light", font: "sans", head: "underline", photo: "circle" },
+  { n: "Teal Side Right", layout: "side-right", header: "band", side: "light", font: "sans", head: "underline", photo: "circle" },
+  { n: "Clean Single", layout: "single", header: "none", side: "light", font: "sans", head: "underline", photo: "square" },
+  { n: "Modern Stripe", layout: "side-left", header: "stripe", side: "light", font: "sans", head: "bar", photo: "square" },
+  { n: "Centered Classic", layout: "single", header: "center", side: "light", font: "sans", head: "plain", photo: "circle" },
+  { n: "Executive Dark", layout: "side-left", header: "band", side: "dark", font: "sans", head: "underline", photo: "circle" },
+  { n: "Minimal Lines", layout: "single", header: "minimal", side: "light", font: "sans", head: "line", photo: "none" },
+  { n: "Creative Split", layout: "side-right", header: "split", side: "light", font: "sans", head: "ribbon", photo: "circle" },
+  { n: "Compact Sidebar", layout: "side-left", header: "band", side: "light", narrow: true, font: "sans", head: "plain", photo: "circle" },
+  { n: "Bold Ribbon", layout: "single", header: "band", side: "light", font: "sans", head: "ribbon", photo: "square" },
+  { n: "Light Right", layout: "side-right", header: "none", side: "light", font: "sans", head: "bar", photo: "circle" },
+  { n: "Academic Serif", layout: "single", header: "center", side: "light", font: "serif", head: "underline", photo: "square" },
+  { n: "Tech Grey", layout: "side-left", header: "stripe", side: "dark", font: "mono", head: "bar", photo: "square" },
+  { n: "Elegant Serif", layout: "single", header: "minimal", side: "light", font: "serif", head: "line", photo: "circle" },
+  { n: "Corporate Blue", layout: "side-left", header: "band", side: "light", font: "sans", head: "bar", photo: "circle" }
+];
+let cvTpl = 1;
+function renderCvTpl() {
+  const g = document.getElementById("cv-tpl");
+  if (!g) return;
+  g.innerHTML = CV_TEMPLATES.map((T, i) => `<button type="button" class="cv-tpl${cvTpl === i + 1 ? " on" : ""}" data-tpl="${i + 1}"><span class="cv-tpl-no">${i + 1}</span><span>${esc(T.n)}</span></button>`).join("");
+}
+document.getElementById("cv-tpl").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-tpl]");
+  if (!b) return;
+  cvTpl = +b.dataset.tpl;
+  renderCvTpl(); refreshCv();
+});
+renderCvTpl();
+
 function cvHtml(d) {
+  const T = CV_TEMPLATES[((+d.template || 1) - 1) % CV_TEMPLATES.length] || CV_TEMPLATES[0];
   const c = d.color || "#2f3e56";
+  const fam = T.font === "serif" ? "Georgia,'Times New Roman',serif" : T.font === "mono" ? "'Courier New',Courier,monospace" : "Arial,Helvetica,sans-serif";
+  const dark = T.side === "dark";
+  const sideBg = dark ? "#1f2937" : "#e8eaee";
+  const sideTxt = dark ? "#f8fafc" : "#222";
+  const sideCol = dark ? "#ffffff" : c;
+  const radius = T.photo === "circle" ? "50%" : T.photo === "square" ? "4mm" : "0";
   const li = (arr) => arr.map((x) => `<li>${esc(x)}</li>`).join("");
+  const H = (title, col) => {
+    const k = T.head;
+    let st = `color:${col};margin:5mm 0 3mm;font-size:10.5pt;letter-spacing:2px;`;
+    if (k === "underline") st += `border-bottom:.7mm solid ${col};padding-bottom:1.4mm;`;
+    if (k === "bar") st += `border-left:1.8mm solid ${col};padding-left:2.5mm;`;
+    if (k === "ribbon") st += `background:${col};color:${dark && col === "#ffffff" ? "#1f2937" : "#fff"};padding:1.2mm 3mm;display:inline-block;`;
+    if (k === "line") st += `border-top:.3mm solid ${col};padding-top:1.6mm;`;
+    return `<h2 style="${st}">${title}</h2>`;
+  };
+  const photo = (size, extra) => T.photo === "none" ? "" :
+    `<div class="ph" style="width:${size}mm;height:${size}mm;border-radius:${radius};${extra || ""}">${d.photo ? `<img src="${d.photo}" alt="">` : ""}</div>`;
+  const nm = (align, col, sub) => `<div class="nm" style="text-align:${align}"><h1 style="color:${col}">${esc(d.name || "Your Name")}</h1><p style="color:${sub || "#555"}">${esc(d.title || "")}</p></div>`;
+
+  let header = "";
+  if (T.header === "band") header = `<div class="hd" style="background:${c};color:#fff;height:58mm;padding:0 14mm">${photo(42, "border:2.5mm solid #fff")}${nm("left", "#fff", "#e5e7eb")}</div>`;
+  else if (T.header === "stripe") header = `<div class="hd" style="border-left:14mm solid ${c};padding:12mm 14mm 10mm">${photo(40)}${nm("left", c)}</div>`;
+  else if (T.header === "center") header = `<div class="hd" style="flex-direction:column;text-align:center;padding:12mm 14mm 8mm;border-bottom:1.2mm solid ${c}">${photo(36, "margin:0 auto 4mm")}${nm("center", c)}</div>`;
+  else if (T.header === "minimal") header = `<div class="hd" style="flex-direction:column;align-items:flex-start;padding:14mm 14mm 6mm">${nm("left", c)}<div style="width:40mm;height:1mm;background:${c};margin-top:4mm"></div></div>`;
+  else if (T.header === "split") header = `<div class="hd" style="padding:0;height:58mm"><div style="width:50%;background:${c};display:flex;align-items:center;justify-content:center">${photo(40, "border:2.5mm solid #fff")}</div><div style="width:50%;padding:0 10mm;display:flex;align-items:center">${nm("left", c)}</div></div>`;
+  else header = `<div class="hd" style="justify-content:space-between;padding:14mm 14mm 10mm">${nm("left", c)}${photo(36)}</div>`;
+
+  const contactLines = [d.phone, d.email, d.address, d.web].filter(Boolean);
   const exp = (d.exp || []).filter((x) => x.co || x.role).map((x) => `
     <div class="item"><div class="row"><span class="co">${esc(x.co)}</span><span class="per">${esc(x.per)}</span></div>
     <div class="rl">${esc(x.role)}</div><ul>${li(cvLines(x.pts))}</ul></div>`).join("");
-  const edu = (d.edu || []).filter((x) => x.deg || x.sch).map((x) => `
-    <div class="item"><div class="row"><span class="co">${esc(x.deg)}</span><span class="per">${esc(x.per)}</span></div>
-    <div class="rl">${x.lvl ? esc(x.lvl) + " · " : ""}${esc(x.sch)}</div>${x.gpa ? `<div class="rl"><b>GPA:</b> ${esc(x.gpa)}</div>` : ""}</div>`).join("");
-  const photo = d.photo ? `<img src="${d.photo}" alt="" />` : "";
+  const edu = (d.edu || []).filter((x) => x.deg || x.sch || x.lvl).map((x) => `
+    <div class="item"><div class="row"><span class="co">${esc(x.lvl ? x.lvl + (x.deg ? " - " + x.deg : "") : x.deg)}</span><span class="per">${esc(x.per)}</span></div>
+    <div class="rl">${esc(x.sch)}</div>${x.gpa ? `<div class="rl"><b>GPA:</b> ${esc(x.gpa)}</div>` : ""}</div>`).join("");
   const ref = d.ref || {};
+  const refHtml = ref.name ? `<p class="ct"><b>${esc(ref.name)}</b></p>${ref.role ? `<p class="ct">${esc(ref.role)}</p>` : ""}${ref.phone ? `<p class="ct">${esc(ref.phone)}</p>` : ""}${ref.email ? `<p class="ct">${esc(ref.email)}</p>` : ""}` : "";
+  const profile = d.profile ? `${H("PROFILE", c)}<p>${esc(d.profile)}</p>` : "";
+  const expHtml = exp ? `${H("WORK EXPERIENCE", c)}${exp}` : "";
+  const eduHtml = edu ? `${H("EDUCATION", c)}${edu}` : "";
+  const main = `<main class="main" style="flex:1;padding:12mm 12mm 8mm 13mm">${profile}${expHtml}${eduHtml}</main>`;
+
+  let body;
+  if (T.layout === "single") {
+    const sk = cvLines(d.skills).length ? `${H("SKILLS", c)}<ul>${li(cvLines(d.skills))}</ul>` : "";
+    const lg = cvLines(d.langs).length ? `${H("LANGUAGES", c)}<ul>${li(cvLines(d.langs))}</ul>` : "";
+    const rf = refHtml ? `${H("REFERENCE", c)}${refHtml}` : "";
+    const ct = contactLines.length ? `<div style="padding:4mm 14mm 0;font-size:9.5pt;color:#444">${contactLines.map(esc).join("  |  ")}</div>` : "";
+    body = `${ct}<div class="bd" style="display:block;padding:0 14mm 10mm">${profile}${expHtml}${eduHtml}${sk}${lg}${rf}</div>`;
+  } else {
+    const w = T.narrow ? 60 : 72;
+    const side = `<aside class="side" style="background:${sideBg};color:${sideTxt};width:${w}mm;padding:${T.header === "band" ? "10mm" : "8mm"} 9mm 8mm 10mm">
+      ${H("CONTACT", sideCol)}${contactLines.map((x) => `<p class="ct">${esc(x)}</p>`).join("")}
+      ${H("SKILLS", sideCol)}<ul>${li(cvLines(d.skills))}</ul>
+      ${H("LANGUAGES", sideCol)}<ul>${li(cvLines(d.langs))}</ul>
+      ${refHtml ? H("REFERENCE", sideCol) + refHtml : ""}
+    </aside>`;
+    body = T.layout === "side-right" ? `<div class="bd" style="display:flex;flex:1">${main}${side}</div>` : `<div class="bd" style="display:flex;flex:1">${side}${main}</div>`;
+  }
+
   return `<!DOCTYPE html><html><head><meta charset="utf-8"><title>${esc(d.name || "CV")}</title><style>
   @page{size:A4;margin:0}
   *{box-sizing:border-box}
   body{margin:0;background:#fff}
-  .cv{width:210mm;height:297mm;position:relative;overflow:hidden;font-family:Arial,Helvetica,sans-serif;color:#222;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .hd{height:70mm;background:${c};position:relative;color:#fff}
-  .ph{position:absolute;left:14mm;top:40mm;width:48mm;height:48mm;border-radius:50%;border:2.5mm solid #fff;overflow:hidden;z-index:2;background:#cfd3da}
+  .cv{width:210mm;height:297mm;overflow:hidden;font-family:${fam};color:#222;background:#fff;display:flex;flex-direction:column;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .hd{display:flex;align-items:center;gap:8mm}
+  .nm h1{margin:0;font-size:28pt;letter-spacing:1px;line-height:1.1;text-transform:uppercase}
+  .nm p{margin:3mm 0 0;font-size:12pt;letter-spacing:2px;text-transform:uppercase}
+  .ph{overflow:hidden;background:#cfd3da;flex-shrink:0}
   .ph img{width:100%;height:100%;object-fit:cover;display:block}
-  .nm{position:absolute;left:72mm;top:22mm;right:12mm}
-  .nm h1{margin:0;font-size:30pt;letter-spacing:1px;line-height:1.1;text-transform:uppercase}
-  .nm p{margin:3mm 0 0;font-size:13pt;letter-spacing:2px;text-transform:uppercase}
-  .bd{display:flex;height:227mm}
-  .side{width:72mm;background:#e8eaee;padding:55mm 9mm 8mm 10mm}
-  .main{flex:1;padding:14mm 12mm 8mm 14mm}
-  h3,h2{margin:6mm 0 3mm;font-size:11pt;letter-spacing:2.5px;color:${c};border-bottom:.7mm solid ${c};padding-bottom:1.6mm}
-  .side h3:first-child,.main h2:first-child{margin-top:0}
+  h2{margin:5mm 0 3mm;font-weight:700}
   p{margin:0;font-size:9.5pt;line-height:1.55}
   ul{margin:0;padding-left:4mm;font-size:9.5pt;line-height:1.5}
   .side ul{list-style:disc}
@@ -3570,25 +3661,8 @@ function cvHtml(d) {
   .per{font-size:9pt;color:#555;white-space:nowrap}
   .rl{font-size:9.8pt;color:#444;margin-top:.8mm}
   </style></head><body><div class="cv">
-    <div class="hd"><div class="ph">${photo}</div>
-      <div class="nm"><h1>${esc(d.name || "Your Name")}</h1><p>${esc(d.title || "")}</p></div></div>
-    <div class="bd">
-      <aside class="side">
-        <h3>CONTACT</h3>
-        ${d.phone ? `<p class="ct">${esc(d.phone)}</p>` : ""}
-        ${d.email ? `<p class="ct">${esc(d.email)}</p>` : ""}
-        ${d.address ? `<p class="ct">${esc(d.address)}</p>` : ""}
-        ${d.web ? `<p class="ct">${esc(d.web)}</p>` : ""}
-        <h3>SKILLS</h3><ul>${li(cvLines(d.skills))}</ul>
-        <h3>LANGUAGES</h3><ul>${li(cvLines(d.langs))}</ul>
-        ${ref.name ? `<h3>REFERENCE</h3><p class="ct"><b>${esc(ref.name)}</b></p>${ref.role ? `<p class="ct">${esc(ref.role)}</p>` : ""}${ref.phone ? `<p class="ct">${esc(ref.phone)}</p>` : ""}${ref.email ? `<p class="ct">${esc(ref.email)}</p>` : ""}` : ""}
-      </aside>
-      <main class="main">
-        ${d.profile ? `<h2>PROFILE</h2><p>${esc(d.profile)}</p>` : ""}
-        ${exp ? `<h2>WORK EXPERIENCE</h2>${exp}` : ""}
-        ${edu ? `<h2>EDUCATION</h2>${edu}` : ""}
-      </main>
-    </div>
+    ${header}
+    ${body}
   </div></body></html>`;
 }
 function refreshCv() { $("cv-frame").srcdoc = cvHtml(readCv()); fitCvPreview(); }

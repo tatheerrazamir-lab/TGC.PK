@@ -905,6 +905,10 @@ body.season-winter .card .thumb::after{content:"";position:absolute;left:0;right
   .cv-search-panel,.cv-guide{grid-column:1}
 }
 
+/* ---------- GUIDE INSIDE THE RIGHT COLUMN (under the preview) ---------- */
+.cv-side{position:static!important}
+.cv-guide{grid-column:auto!important;order:0!important;margin-top:1.2rem}
+
 /* ---------- ANIMATION ---------- */
 html.js .rv:not(.in){opacity:0;translate:0 40px}
 .rv{transition:opacity .8s ease,translate .8s cubic-bezier(.2,.7,.2,1),transform .3s,box-shadow .3s}
@@ -1186,16 +1190,7 @@ html.js .rv:not(.in){opacity:0;translate:0 40px}
         <div class="row2"><label class="field">Role / company<input id="cv-r-role" type="text" /></label><label class="field">Phone<input id="cv-r-phone" type="text" /></label></div>
         <label class="field">Email<input id="cv-r-email" type="email" /></label>
       </form>
-      <div class="urdu-guide cv-guide">
-        <h3>CV کیسے بنائیں اور ڈاؤن لوڈ کریں؟</h3>
-        <div class="ug-step"><span class="ug-n">1</span><div><b>تفصیلات بھریں:</b> نام، فون اور ای میل ضروری ہیں۔ فوٹو بھی لگا سکتے ہیں (اختیاری)۔</div></div>
-        <div class="ug-step"><span class="ug-n">2</span><div><b>تجربہ اور تعلیم:</b> "+ Add experience" اور "+ Add education" سے جتنے چاہیں اندراجات شامل کریں۔ میٹرک سے پی ایچ ڈی تک ہر سطح کی تعلیم شامل ہو سکتی ہے۔</div></div>
-        <div class="ug-step"><span class="ug-n">3</span><div><b>مہارتیں، زبانیں اور حوالہ:</b> ہر مہارت اور ہر زبان ایک نئی لائن پر لکھیں۔</div></div>
-        <div class="ug-step"><span class="ug-n">4</span><div><b>ٹیمپلیٹ اور رنگ چنیں:</b> 15 ٹیمپلیٹس اور 15 رنگوں میں سے اپنی پسند چنیں۔ پیش نظارہ فوراً بدل جائے گا۔</div></div>
-        <div class="ug-step"><span class="ug-n">5</span><div><b>محفوظ کریں اور ادائیگی کریں:</b> "Save and get payment details" دبائیں۔ 250 روپے جاز کیش نمبر <b>0319 3833546</b> (تطہیر رضا) پر بھیجیں، پھر ٹرانزیکشن آئی ڈی لکھ کر درخواست بھیجیں۔</div></div>
-        <div class="ug-step"><span class="ug-n">6</span><div><b>ڈاؤن لوڈ کریں:</b> ایڈمن منظوری دے تو "Download CV (PDF)" دبائیں۔ پرنٹ ونڈو میں <b>Save as PDF</b> چنیں۔</div></div>
-        <p class="ug-note">اہم: CV محفوظ ہوتے ہی آپ کو ایک <b>CV کوڈ</b> ملے گا (جیسے TGC-4K7PX)۔ اسے سنبھال کر رکھیں۔ بعد میں اسی کوڈ سے تلاش کر کے CV واپس لے سکتے ہیں۔</p>
-      </div>
+      
 
       <div class="cv-side">
         <div class="panel">
@@ -1223,6 +1218,17 @@ html.js .rv:not(.in){opacity:0;translate:0 40px}
           <div class="acts-row"><button id="cv-check" class="btn btn-ghost" type="button">Check status</button><button id="cv-download" class="btn btn-main" type="button" disabled>Download CV (PDF)</button></div>
           <p class="muted" style="font-size:.82rem;margin:.8rem 0 0">In the print window, choose <b>Save as PDF</b> to download the file.</p>
         </div>
+      
+        <div class="urdu-guide cv-guide">
+        <h3>CV کیسے بنائیں اور ڈاؤن لوڈ کریں؟</h3>
+        <div class="ug-step"><span class="ug-n">1</span><div><b>تفصیلات بھریں:</b> نام، فون اور ای میل ضروری ہیں۔ فوٹو بھی لگا سکتے ہیں (اختیاری)۔</div></div>
+        <div class="ug-step"><span class="ug-n">2</span><div><b>تجربہ اور تعلیم:</b> "+ Add experience" اور "+ Add education" سے جتنے چاہیں اندراجات شامل کریں۔ میٹرک سے پی ایچ ڈی تک ہر سطح کی تعلیم شامل ہو سکتی ہے۔</div></div>
+        <div class="ug-step"><span class="ug-n">3</span><div><b>مہارتیں، زبانیں اور حوالہ:</b> ہر مہارت اور ہر زبان ایک نئی لائن پر لکھیں۔</div></div>
+        <div class="ug-step"><span class="ug-n">4</span><div><b>ٹیمپلیٹ اور رنگ چنیں:</b> 15 ٹیمپلیٹس اور 15 رنگوں میں سے اپنی پسند چنیں۔ پیش نظارہ فوراً بدل جائے گا۔</div></div>
+        <div class="ug-step"><span class="ug-n">5</span><div><b>محفوظ کریں اور ادائیگی کریں:</b> "Save and get payment details" دبائیں۔ 250 روپے جاز کیش نمبر <b>0319 3833546</b> (تطہیر رضا) پر بھیجیں، پھر ٹرانزیکشن آئی ڈی لکھ کر درخواست بھیجیں۔</div></div>
+        <div class="ug-step"><span class="ug-n">6</span><div><b>ڈاؤن لوڈ کریں:</b> ایڈمن منظوری دے تو "Download CV (PDF)" دبائیں۔ پرنٹ ونڈو میں <b>Save as PDF</b> چنیں۔</div></div>
+        <p class="ug-note">اہم: CV محفوظ ہوتے ہی آپ کو ایک <b>CV کوڈ</b> ملے گا (جیسے TGC-4K7PX)۔ اسے سنبھال کر رکھیں۔ بعد میں اسی کوڈ سے تلاش کر کے CV واپس لے سکتے ہیں۔</p>
+      </div>
       </div>
     </div>
   </section>

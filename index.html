@@ -861,6 +861,13 @@ body.season-winter .card .thumb::after{content:"";position:absolute;left:0;right
 @media(max-width:760px){.pg-wrap{zoom:1.05;right:0;bottom:0;width:170px;height:190px}.pg-bubble{left:auto;right:0;top:-44px;max-width:210px;white-space:normal;font-size:.75rem}.pg-bubble::after{right:auto;left:30px}}
 @media(prefers-reduced-motion:reduce){.pg-kid,.pg-kid .pg{animation:none!important}}
 
+/* ---------- CV PREVIEW: full A4 page, scaled to fit ---------- */
+.cv-frame-wrap{position:relative;width:100%;aspect-ratio:210/297;overflow:hidden;border:1px solid var(--line);border-radius:14px;background:#fff;margin:.4rem 0 1rem;box-shadow:0 18px 36px -24px rgba(11,18,32,.35)}
+.cv-frame{position:absolute;left:0;top:0;width:794px;height:1123px;border:0;margin:0;transform-origin:0 0;background:#fff}
+.cv-bh{display:flex;justify-content:space-between;align-items:center;margin-bottom:.6rem;color:var(--brand2)}
+.cv-bh b{font-size:1rem}
+.cv-del{background:#fee2e2;color:#b91c1c;border:none;border-radius:10px;padding:.35rem .7rem;font-weight:700;font-size:.8rem;cursor:pointer}
+
 /* ---------- ANIMATION ---------- */
 html.js .rv:not(.in){opacity:0;translate:0 40px}
 .rv{transition:opacity .8s ease,translate .8s cubic-bezier(.2,.7,.2,1),transform .3s,box-shadow .3s}
@@ -1137,9 +1144,11 @@ html.js .rv:not(.in){opacity:0;translate:0 40px}
         <div class="fsec"><span class="fnum">2</span><h3>Profile</h3></div>
         <label class="field">About you<textarea id="cv-profile" rows="4" placeholder="Short professional summary"></textarea></label>
         <div class="fsec"><span class="fnum">3</span><h3>Work experience</h3></div>
-        <div class="cv-block"><b>Experience 1</b><label class="field">Company<input id="cv-e0-co" type="text" /></label><label class="field">Role / Position<input id="cv-e0-role" type="text" /></label><label class="field">Period<input id="cv-e0-per" type="text" placeholder="2023 - Present" /></label><label class="field">Key points (one per line)<textarea id="cv-e0-pts" rows="3"></textarea></label></div><div class="cv-block"><b>Experience 2</b><label class="field">Company<input id="cv-e1-co" type="text" /></label><label class="field">Role / Position<input id="cv-e1-role" type="text" /></label><label class="field">Period<input id="cv-e1-per" type="text" placeholder="2023 - Present" /></label><label class="field">Key points (one per line)<textarea id="cv-e1-pts" rows="3"></textarea></label></div><div class="cv-block"><b>Experience 3</b><label class="field">Company<input id="cv-e2-co" type="text" /></label><label class="field">Role / Position<input id="cv-e2-role" type="text" /></label><label class="field">Period<input id="cv-e2-per" type="text" placeholder="2023 - Present" /></label><label class="field">Key points (one per line)<textarea id="cv-e2-pts" rows="3"></textarea></label></div>
-        <div class="fsec"><span class="fnum">4</span><h3>Education</h3></div>
-        <div class="cv-block"><b>Education 1</b><label class="field">Degree<input id="cv-d0-deg" type="text" /></label><label class="field">School / University<input id="cv-d0-sch" type="text" /></label><label class="field">Period<input id="cv-d0-per" type="text" /></label><label class="field">GPA (optional)<input id="cv-d0-gpa" type="text" /></label></div><div class="cv-block"><b>Education 2</b><label class="field">Degree<input id="cv-d1-deg" type="text" /></label><label class="field">School / University<input id="cv-d1-sch" type="text" /></label><label class="field">Period<input id="cv-d1-per" type="text" /></label><label class="field">GPA (optional)<input id="cv-d1-gpa" type="text" /></label></div>
+        <div id="cv-exp-list"></div>
+        <button type="button" id="cv-add-exp" class="btn btn-ghost btn-sm" style="margin-bottom:1.2rem">+ Add experience</button>
+        <div class="fsec"><span class="fnum">4</span><h3>Education (Matric se PhD tak)</h3></div>
+        <div id="cv-edu-list"></div>
+        <button type="button" id="cv-add-edu" class="btn btn-ghost btn-sm" style="margin-bottom:1.2rem">+ Add education</button>
         <div class="fsec"><span class="fnum">5</span><h3>Skills and languages</h3></div>
         <label class="field">Skills (one per line)<textarea id="cv-skills" rows="4"></textarea></label>
         <label class="field">Languages (one per line)<textarea id="cv-langs" rows="3" placeholder="English (Fluent)"></textarea></label>
@@ -1153,7 +1162,7 @@ html.js .rv:not(.in){opacity:0;translate:0 40px}
         <div class="panel">
           <h3 class="form-h">Choose a colour</h3>
           <div id="cv-colors" class="cv-colors"></div>
-          <iframe id="cv-frame" class="cv-frame" title="CV preview"></iframe>
+          <div class="cv-frame-wrap"><iframe id="cv-frame" class="cv-frame" title="CV preview"></iframe></div>
           <div class="cv-actions"><button id="cv-save" class="btn btn-main" type="button">Save and get payment details</button></div>
         </div>
         <div id="cv-pay" class="panel" hidden>
@@ -3444,13 +3453,47 @@ let cvColor = "#2f3e56";
 let cvPhoto = "";
 
 function cvLines(s) { return String(s || "").split(/\r?\n/).map((x) => x.trim()).filter(Boolean); }
+function cvExpBlock(x) {
+  x = x || {};
+  return `<div class="cv-block cv-entry">
+    <div class="cv-bh"><b>Experience</b><button type="button" class="cv-del" data-cvdel>Remove</button></div>
+    <label class="field">Company<input data-f="co" value="${esc(x.co || "")}" /></label>
+    <label class="field">Role / Position<input data-f="role" value="${esc(x.role || "")}" /></label>
+    <label class="field">Period<input data-f="per" value="${esc(x.per || "")}" placeholder="2023 - Present" /></label>
+    <label class="field">Key points (one per line)<textarea data-f="pts" rows="3">${esc(x.pts || "")}</textarea></label>
+  </div>`;
+}
+function cvEduBlock(x) {
+  x = x || {};
+  const opts = "";
+  return `<div class="cv-block cv-entry">
+    <div class="cv-bh"><b>Education</b><button type="button" class="cv-del" data-cvdel>Remove</button></div>
+    <label class="field">Level<select data-f="lvl">${cvLevelOpts(x.lvl)}</select></label>
+    <label class="field">Degree / Subject<input data-f="deg" value="${esc(x.deg || "")}" placeholder="e.g. Computer Science" /></label>
+    <label class="field">School / College / University<input data-f="sch" value="${esc(x.sch || "")}" /></label>
+    <div class="row2">
+      <label class="field">Year / Period<input data-f="per" value="${esc(x.per || "")}" placeholder="2019 - 2023" /></label>
+      <label class="field">GPA / Grade (optional)<input data-f="gpa" value="${esc(x.gpa || "")}" /></label>
+    </div>
+  </div>`;
+}
+function cvLevelOpts(sel) {
+  const list = ["Matric / SSC", "Intermediate / FSc / HSSC", "Diploma", "Bachelor", "Master", "MPhil", "PhD", "Other"];
+  return list.map((x) => `<option value="${x}"${x === sel ? " selected" : ""}>${x}</option>`).join("");
+}
+function cvReadBlocks(sel, fields) {
+  return [...document.querySelectorAll(sel)].map((b) => Object.fromEntries(fields.map((f) => {
+    const el = b.querySelector(`[data-f="${f}"]`);
+    return [f, el ? (f === "pts" ? el.value : el.value.trim()) : ""];
+  })));
+}
 function readCv() {
   const v = (id) => ($(id).value || "").trim();
   return {
     name: v("cv-name"), title: v("cv-title"), phone: v("cv-phone"), email: v("cv-email"),
     address: v("cv-address"), web: v("cv-web"), profile: $("cv-profile").value.trim(),
-    exp: [0, 1, 2].map((i) => ({ co: v(`cv-e${i}-co`), role: v(`cv-e${i}-role`), per: v(`cv-e${i}-per`), pts: $(`cv-e${i}-pts`).value })),
-    edu: [0, 1].map((i) => ({ deg: v(`cv-d${i}-deg`), sch: v(`cv-d${i}-sch`), per: v(`cv-d${i}-per`), gpa: v(`cv-d${i}-gpa`) })),
+    exp: cvReadBlocks("#cv-exp-list .cv-entry", ["co", "role", "per", "pts"]),
+    edu: cvReadBlocks("#cv-edu-list .cv-entry", ["lvl", "deg", "sch", "per", "gpa"]),
     skills: $("cv-skills").value, langs: $("cv-langs").value,
     ref: { name: v("cv-r-name"), role: v("cv-r-role"), phone: v("cv-r-phone"), email: v("cv-r-email") },
     photo: cvPhoto, color: cvColor
@@ -3460,13 +3503,36 @@ function fillCv(d) {
   const set = (id, val) => { $(id).value = val || ""; };
   set("cv-name", d.name); set("cv-title", d.title); set("cv-phone", d.phone); set("cv-email", d.email);
   set("cv-address", d.address); set("cv-web", d.web); set("cv-profile", d.profile);
-  (d.exp || []).forEach((e, i) => { set(`cv-e${i}-co`, e.co); set(`cv-e${i}-role`, e.role); set(`cv-e${i}-per`, e.per); set(`cv-e${i}-pts`, e.pts); });
-  (d.edu || []).forEach((e, i) => { set(`cv-d${i}-deg`, e.deg); set(`cv-d${i}-sch`, e.sch); set(`cv-d${i}-per`, e.per); set(`cv-d${i}-gpa`, e.gpa); });
   set("cv-skills", d.skills); set("cv-langs", d.langs);
   set("cv-r-name", (d.ref || {}).name); set("cv-r-role", (d.ref || {}).role); set("cv-r-phone", (d.ref || {}).phone); set("cv-r-email", (d.ref || {}).email);
+  $("cv-exp-list").innerHTML = (d.exp && d.exp.length ? d.exp : [{}]).map(cvExpBlock).join("");
+  $("cv-edu-list").innerHTML = (d.edu && d.edu.length ? d.edu : [{}]).map(cvEduBlock).join("");
   cvPhoto = d.photo || ""; cvColor = d.color || cvColor;
   renderCvColors(); refreshCv();
 }
+function initCvBlocks() {
+  if (!document.getElementById("cv-exp-list")) return;
+  if (!$("cv-exp-list").children.length) $("cv-exp-list").innerHTML = cvExpBlock({});
+  if (!$("cv-edu-list").children.length) $("cv-edu-list").innerHTML = cvEduBlock({});
+}
+document.getElementById("cv-add-exp").addEventListener("click", () => {
+  $("cv-exp-list").insertAdjacentHTML("beforeend", cvExpBlock({})); refreshCv();
+});
+document.getElementById("cv-add-edu").addEventListener("click", () => {
+  $("cv-edu-list").insertAdjacentHTML("beforeend", cvEduBlock({})); refreshCv();
+});
+document.getElementById("cv-form").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-cvdel]");
+  if (!b) return;
+  b.closest(".cv-entry").remove(); refreshCv();
+});
+function fitCvPreview() {
+  const f = $("cv-frame"), w = f.parentElement;
+  if (!w || !w.clientWidth) return;
+  f.style.transform = `scale(${w.clientWidth / 794})`;
+}
+window.addEventListener("resize", fitCvPreview);
+
 function cvHtml(d) {
   const c = d.color || "#2f3e56";
   const li = (arr) => arr.map((x) => `<li>${esc(x)}</li>`).join("");
@@ -3475,7 +3541,7 @@ function cvHtml(d) {
     <div class="rl">${esc(x.role)}</div><ul>${li(cvLines(x.pts))}</ul></div>`).join("");
   const edu = (d.edu || []).filter((x) => x.deg || x.sch).map((x) => `
     <div class="item"><div class="row"><span class="co">${esc(x.deg)}</span><span class="per">${esc(x.per)}</span></div>
-    <div class="rl">${esc(x.sch)}</div>${x.gpa ? `<div class="rl"><b>GPA:</b> ${esc(x.gpa)}</div>` : ""}</div>`).join("");
+    <div class="rl">${x.lvl ? esc(x.lvl) + " · " : ""}${esc(x.sch)}</div>${x.gpa ? `<div class="rl"><b>GPA:</b> ${esc(x.gpa)}</div>` : ""}</div>`).join("");
   const photo = d.photo ? `<img src="${d.photo}" alt="" />` : "";
   const ref = d.ref || {};
   return `<!DOCTYPE html><html><head><meta charset="utf-8"><title>${esc(d.name || "CV")}</title><style>
@@ -3525,7 +3591,7 @@ function cvHtml(d) {
     </div>
   </div></body></html>`;
 }
-function refreshCv() { $("cv-frame").srcdoc = cvHtml(readCv()); }
+function refreshCv() { $("cv-frame").srcdoc = cvHtml(readCv()); fitCvPreview(); }
 function renderCvColors() {
   $("cv-colors").innerHTML = CV_COLORS.map(([n, hex]) => `<button type="button" title="${n}" data-cvc="${hex}" class="${hex === cvColor ? "on" : ""}" style="background:${hex}"></button>`).join("");
 }
@@ -4814,6 +4880,7 @@ document.getElementById("sn-form").addEventListener("submit", async (e) => {
 });
 
 // ---------- start ----------
+initCvBlocks();
 try { route(); } catch (e) { showErr(e.message); }
 loadSettings();
 loadBanner();

@@ -885,6 +885,14 @@ body.season-winter .card .thumb::after{content:"";position:absolute;left:0;right
 .cv-code-line b{font-family:monospace;font-size:1.1rem;color:var(--brand2);letter-spacing:1px;background:#ecfdf5;padding:.2rem .6rem;border-radius:10px}
 #pg-root{display:none!important}
 
+/* ---------- CV PAGE ORDER: search -> preview -> details -> guide ---------- */
+.cv-wrap{display:flex;flex-direction:column;gap:1.6rem;max-width:860px}
+.cv-search-panel{order:0;padding:1.4rem!important}
+.cv-side{order:1;position:static;width:100%}
+#cv-form{order:2;width:100%}
+.cv-guide{order:3;margin-top:.4rem}
+.cv-search-row input{text-transform:uppercase}
+
 /* ---------- ANIMATION ---------- */
 html.js .rv:not(.in){opacity:0;translate:0 40px}
 .rv{transition:opacity .8s ease,translate .8s cubic-bezier(.2,.7,.2,1),transform .3s,box-shadow .3s}
@@ -1136,6 +1144,13 @@ html.js .rv:not(.in){opacity:0;translate:0 40px}
   <div class="phead"><div class="wrap"><h1>CV Maker</h1><p>Create a professional CV in minutes. Pick a colour, check the preview, then download after payment.</p></div></div>
   <section class="sec">
     <div class="wrap cv-wrap">
+      <div class="panel cv-search-panel" style="margin-bottom:1.6rem">
+        <h3 class="form-h" dir="rtl" style="font-family:'Noto Nastaliq Urdu',Tahoma,serif;font-size:1.3rem;justify-content:flex-start">اپنا CV کوڈ سے تلاش کریں</h3>
+        <div class="cv-search-row">
+          <input id="cv-search-code" maxlength="20" placeholder="مثال: TGC-4K7PX" autocomplete="off" />
+          <button id="cv-search-btn" class="btn btn-main" type="button">تلاش کریں</button>
+        </div>
+      </div>
       <form id="cv-form" class="panel fx">
         <div class="fsec"><span class="fnum">1</span><h3>Personal details</h3></div>
         <label class="field">Full name *<input id="cv-name" type="text" /></label>
@@ -1159,26 +1174,18 @@ html.js .rv:not(.in){opacity:0;translate:0 40px}
         <div class="row2"><label class="field">Role / company<input id="cv-r-role" type="text" /></label><label class="field">Phone<input id="cv-r-phone" type="text" /></label></div>
         <label class="field">Email<input id="cv-r-email" type="email" /></label>
       </form>
+      <div class="urdu-guide cv-guide">
+        <h3>CV کیسے بنائیں اور ڈاؤن لوڈ کریں؟</h3>
+        <div class="ug-step"><span class="ug-n">1</span><div><b>تفصیلات بھریں:</b> نام، فون اور ای میل ضروری ہیں۔ فوٹو بھی لگا سکتے ہیں (اختیاری)۔</div></div>
+        <div class="ug-step"><span class="ug-n">2</span><div><b>تجربہ اور تعلیم:</b> "+ Add experience" اور "+ Add education" سے جتنے چاہیں اندراجات شامل کریں۔ میٹرک سے پی ایچ ڈی تک ہر سطح کی تعلیم شامل ہو سکتی ہے۔</div></div>
+        <div class="ug-step"><span class="ug-n">3</span><div><b>مہارتیں، زبانیں اور حوالہ:</b> ہر مہارت اور ہر زبان ایک نئی لائن پر لکھیں۔</div></div>
+        <div class="ug-step"><span class="ug-n">4</span><div><b>ٹیمپلیٹ اور رنگ چنیں:</b> 15 ٹیمپلیٹس اور 15 رنگوں میں سے اپنی پسند چنیں۔ پیش نظارہ فوراً بدل جائے گا۔</div></div>
+        <div class="ug-step"><span class="ug-n">5</span><div><b>محفوظ کریں اور ادائیگی کریں:</b> "Save and get payment details" دبائیں۔ 250 روپے جاز کیش نمبر <b>0319 3833546</b> (تطہیر رضا) پر بھیجیں، پھر ٹرانزیکشن آئی ڈی لکھ کر درخواست بھیجیں۔</div></div>
+        <div class="ug-step"><span class="ug-n">6</span><div><b>ڈاؤن لوڈ کریں:</b> ایڈمن منظوری دے تو "Download CV (PDF)" دبائیں۔ پرنٹ ونڈو میں <b>Save as PDF</b> چنیں۔</div></div>
+        <p class="ug-note">اہم: CV محفوظ ہوتے ہی آپ کو ایک <b>CV کوڈ</b> ملے گا (جیسے TGC-4K7PX)۔ اسے سنبھال کر رکھیں۔ بعد میں اسی کوڈ سے تلاش کر کے CV واپس لے سکتے ہیں۔</p>
+      </div>
 
       <div class="cv-side">
-        <div class="urdu-guide cv-guide">
-          <h3>CV kaise banayein aur download karein؟</h3>
-          <div class="ug-step"><span class="ug-n">1</span><div><b>Details bharein:</b> naam, phone aur email zaroori hain. Photo bhi laga sakte hain (optional).</div></div>
-          <div class="ug-step"><span class="ug-n">2</span><div><b>Experience aur Education:</b> "+ Add experience" aur "+ Add education" se jitni chahen entries add karein. Matric se PhD tak har level mein.</div></div>
-          <div class="ug-step"><span class="ug-n">3</span><div><b>Skills, Languages aur Reference:</b> har skill aur language ek nayi line par likhein.</div></div>
-          <div class="ug-step"><span class="ug-n">4</span><div><b>Template aur colour chunein:</b> 15 templates aur 15 colours mein se apni pasand ka chunein. Preview foran badal jayega.</div></div>
-          <div class="ug-step"><span class="ug-n">5</span><div><b>Save karein aur payment karein:</b> "Save and get payment details" dabayein. Rs. 250 JazzCash <b>0319 3833546</b> (Tatheer Raza) par bhejein, phir transaction ID likh kar request bhejein.</div></div>
-          <div class="ug-step"><span class="ug-n">6</span><div><b>Download karein:</b> admin approve karne ke baad "Download CV (PDF)" dabayein. Print window mein <b>Save as PDF</b> chunein.</div></div>
-          <p class="ug-note">Zaroori: CV save hote hi aap ko ek <b>CV code</b> milega (jaise TGC-4K7PX). Ise sambhal kar rakhein. Baad mein is code se search karke apni CV wapas le sakte hain.</p>
-        </div>
-        <div class="panel cv-search-panel">
-          <h3 class="form-h">Apna CV code se dhoondein</h3>
-          <div class="cv-search-row">
-            <input id="cv-search-code" maxlength="20" placeholder="e.g. TGC-4K7PX" autocomplete="off" />
-            <button id="cv-search-btn" class="btn btn-main" type="button">Search CV</button>
-          </div>
-        </div>
-        
         <div class="panel">
           <h3 class="form-h">Choose a template (15)</h3>
           <div id="cv-tpl" class="cv-tpl-grid"></div>

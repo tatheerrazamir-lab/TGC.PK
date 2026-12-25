@@ -1663,17 +1663,20 @@ html.js .rv:not(.in){opacity:0;translate:0 40px}
             </label>
             <label class="field" id="jb-cat-other-wrap" hidden>Other category name<input id="jb-cat-other" maxlength="60" placeholder="e.g. Health Department" /></label>
             <label class="field">Job title *<input id="jb-title" required maxlength="150" /></label>
-            <label class="field">Organization *<input id="jb-org" required maxlength="150" /></label>
-            <div class="row2">
-              <label class="field">Location<input id="jb-location" maxlength="100" /></label>
+                        <div class="row2">
               <label class="field">Total posts<input id="jb-vacancies" maxlength="30" /></label>
             </div>
             <div class="row2">
-              <label class="field">Qualification<input id="jb-qual" maxlength="120" /></label>
+              <label class="field">Education<input id="jb-qual" maxlength="200" placeholder="Matric, Intermediate, Graduation..." /></label>
               <label class="field">Age limit<input id="jb-age" maxlength="80" /></label>
             </div>
             <div class="row2">
-              <label class="field">Last date *<input id="jb-last" type="date" required /></label>
+              <label class="field">Department<input id="jb-dept" maxlength="150" placeholder="e.g. District Health Office" /></label>
+            <label class="field">Gender<select id="jb-gender"><option>Males &amp; Females</option><option>Males</option><option>Females</option></select></label>
+            <label class="field">Apply procedure<select id="jb-proc"><option>Online Registration</option><option>Offline (Form)</option><option>Email</option><option>Walk-in</option><option>Other</option></select></label>
+            <label class="field">Domicile<input id="jb-domicile" maxlength="100" value="Overall Pakistan" /></label>
+            <label class="field">Job type<select id="jb-jobtype"><option>Permanent</option><option>Contract Base</option><option>Temporary</option><option>Part-time</option><option>Internship</option><option>Other</option></select></label>
+            <label class="field">Last date *<input id="jb-last" type="date" required /></label>
               <label class="field">Status<select id="jb-status"><option value="open">Open</option><option value="closed">Closed</option></select></label>
             </div>
             <label class="field">Online apply link<input id="jb-link" type="url" maxlength="300" placeholder="https://..." /></label>
@@ -3309,7 +3312,7 @@ function fillJob(j) {
   if (known.includes(jc)) { $("jb-cat").value = jc; $("jb-cat-other").value = ""; }
   else { $("jb-cat").value = "Other"; $("jb-cat-other").value = jc; }
   $("jb-cat-other-wrap").hidden = $("jb-cat").value !== "Other";
-  $("jb-title").value = j.title || ""; $("jb-org").value = j.org || ""; $("jb-location").value = j.location || "";
+  $("jb-title").value = j.title || ""; $("jb-dept").value = j.dept || j.org || ""; $("jb-gender").value = j.gender || "Males & Females"; $("jb-proc").value = j.proc || "Online Registration"; $("jb-domicile").value = j.domicile || "Overall Pakistan"; $("jb-jobtype").value = j.jobType || "Permanent"; 
   $("jb-vacancies").value = j.vacancies || ""; $("jb-qual").value = j.qualification || ""; $("jb-age").value = j.age || "";
   $("jb-last").value = j.lastDate || ""; $("jb-status").value = j.status || "open"; $("jb-link").value = j.link || "";
   $("jb-details").value = j.details || ""; $("jb-adv").value = j.advantages || ""; $("jb-published").checked = !!j.published;
@@ -3329,7 +3332,7 @@ $("jb-form").addEventListener("submit", async (e) => {
   try {
     const f = $("jb-image").files[0];
     const payload = {
-      title: $("jb-title").value.trim(), org: $("jb-org").value.trim(), location: $("jb-location").value.trim(),
+      title: $("jb-title").value.trim(), org: $("jb-dept").value.trim(), dept: $("jb-dept").value.trim(), gender: $("jb-gender").value, proc: $("jb-proc").value, domicile: $("jb-domicile").value.trim(), jobType: $("jb-jobtype").value,
       vacancies: $("jb-vacancies").value.trim(), qualification: $("jb-qual").value.trim(), age: $("jb-age").value.trim(),
       category: jobCatValue(), lastDate: $("jb-last").value, status: $("jb-status").value, link: $("jb-link").value.trim(),
       details: $("jb-details").value.trim(), advantages: $("jb-adv").value.trim(), published: $("jb-published").checked,
@@ -4986,7 +4989,7 @@ async function showDetail(coll, id) {
     if (img) { $(pre + "-img").src = img; $(pre + "-img").hidden = false; }
     if (coll === "jobs") {
       $(pre + "-meta").textContent = `${d.category || d.org || "Job"}${d.org ? " · " + d.org : ""}`;
-      $(pre + "-facts").innerHTML = [["Total posts", d.vacancies], ["Location", d.location], ["Qualification", d.qualification], ["Age", d.age], ["Last date", fmtDay(d.lastDate)]]
+      $(pre + "-facts").innerHTML = [["Department", d.dept || d.org], ["Gender", d.gender], ["Total posts", d.vacancies], ["Education", d.qualification], ["Age limit", d.age], ["Apply procedure", d.proc], ["Domicile", d.domicile], ["Job type", d.jobType], ["Last date", fmtDay(d.lastDate)]]
         .filter(([, v]) => v && v !== "—")
         .map(([k, v]) => `<div><small>${k}</small><strong>${esc(v)}</strong></div>`).join("");
       $(pre + "-body").innerHTML = normRich(d.details) + adviceHtml(d.advantages);

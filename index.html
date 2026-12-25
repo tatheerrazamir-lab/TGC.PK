@@ -952,6 +952,7 @@ html.js .rv:not(.in){opacity:0;translate:0 40px}
       <a href="#cv" data-page="cv">CV Maker</a>
       <a href="#photo" data-page="photo">Photo Editing</a>
       <a href="#about" data-page="about">About</a>
+      <a href="#careers" data-page="careers">Careers</a>
       <a href="#blog" data-page="blog">Blog</a>
       <a href="#contact" data-page="contact">Contact</a>
       <a href="#order" data-page="order" class="btn btn-main btn-sm" style="color:#fff">Order Now</a>
@@ -1331,6 +1332,16 @@ html.js .rv:not(.in){opacity:0;translate:0 40px}
   </section>
 </main>
 
+<!-- ================= CAREERS ================= -->
+<main id="p-careers" class="page" hidden>
+  <div class="phead"><div class="wrap"><h1>Careers</h1><p>Hamari team mein shamil hon. Khali posts yahan dikhayi jati hain.</p></div></div>
+  <section class="sec">
+    <div class="wrap">
+      <div id="ca-list" class="grid"></div>
+    </div>
+  </section>
+</main>
+
 <!-- ================= BLOG ================= -->
 <main id="p-blog" class="page" hidden>
   <div class="phead"><div class="wrap"><h1>Blog</h1><p>Tips on graphic design, CV writing, computer skills, jobs and schemes. New posts every day.</p></div></div>
@@ -1516,6 +1527,7 @@ html.js .rv:not(.in){opacity:0;translate:0 40px}
           <button class="tab" data-tab="people">Users &amp; activity</button>
           <button class="tab" data-tab="subs">Subscriptions</button>
           <button class="tab" data-tab="season">Season</button>
+          <button class="tab" data-tab="careers">Careers</button>
           <button class="tab" data-tab="settings">Shop settings</button>
         </div>
 
@@ -1773,6 +1785,32 @@ html.js .rv:not(.in){opacity:0;translate:0 40px}
             <button class="btn btn-main" type="submit">Save season</button>
           </form>
           <div class="panel"><h2 class="form-h">Preview tips</h2><p class="muted">Winter: barfbari aur neela mausam. Summer: roshan aur garam. Spring: halka rang. Autumn: sunehri patte. Banner ke liye landscape image (chauri) behtar hai.</p></div>
+        </section>
+
+        <!-- Careers -->
+        <section data-panel="careers" class="adm-grid" hidden>
+          <form id="ca-form" class="panel fx">
+            <h2 class="form-h" id="ca-h">Add job opening</h2>
+            <input type="hidden" id="ca-id" />
+            <label class="field">Position title *<input id="ca-title" required maxlength="120" placeholder="e.g. Graphic Designer" /></label>
+            <div class="row2">
+              <label class="field">Type<select id="ca-type"><option>Full-time</option><option>Part-time</option><option>Remote</option><option>Internship</option></select></label>
+              <label class="field">Location<input id="ca-loc" maxlength="80" placeholder="Faisalabad / Remote" /></label>
+            </div>
+            <label class="field">Short summary (card par dikhega)<textarea id="ca-sum" rows="2" maxlength="300"></textarea></label>
+            <label class="field">Full description (## heading, - bullet istemal kar sakte hain)<textarea id="ca-desc" rows="7" maxlength="8000"></textarea></label>
+            <label class="field">Requirements (ek line mein ek)<textarea id="ca-req" rows="4" maxlength="2000"></textarea></label>
+            <div class="row2">
+              <label class="field">Apply via<select id="ca-via"><option value="whatsapp">WhatsApp</option><option value="email">Email</option><option value="link">Link</option></select></label>
+              <label class="field">Contact (number / email / link)<input id="ca-contact" maxlength="200" /></label>
+            </div>
+            <div class="row2">
+              <label class="field">Last date (optional)<input id="ca-last" type="date" /></label>
+              <label class="field" style="display:flex;gap:.6rem;align-items:center"><input id="ca-open" type="checkbox" checked style="width:auto;margin:0" /> Hiring open</label>
+            </div>
+            <div style="display:flex;gap:.6rem"><button class="btn btn-main" type="submit">Save position</button><button class="btn btn-ghost" type="button" id="ca-clear">Clear</button></div>
+          </form>
+          <div class="panel"><h2 class="form-h">All positions</h2><div id="ca-admin" class="list"></div></div>
         </section>
 
         <!-- Settings -->
@@ -2709,7 +2747,7 @@ function orderAlertText() {
   ].join("\n");
 }
 // ---------- routing ----------
-const PAGES = ["home", "services", "jobs", "schemes", "courses", "cv", "photo", "order", "about", "contact", "admin", "blog"];
+const PAGES = ["home", "services", "jobs", "schemes", "courses", "cv", "photo", "order", "about", "contact", "admin", "blog", "careers"];
 function route() {
   const [path, qs] = location.hash.slice(1).split("?");
   const page = path.startsWith("blog/") ? "blogpost" : path.startsWith("job/") ? "jobpost" : path.startsWith("scheme/") ? "schemepost" : (PAGES.includes(path) ? path : "home");
@@ -2722,6 +2760,7 @@ function route() {
   if (page === "courses") renderCourses();
   if (page === "cv") loadCvFromStore();
   if (page === "blog") loadBlog();
+  if (page === "careers") loadCareers();
   if (page === "blogpost") showBlogPost(decodeURIComponent(path.slice(5)));
   if (page === "jobpost") showDetail("jobs", decodeURIComponent(path.slice(4)));
   if (page === "schemepost") showDetail("posts", decodeURIComponent(path.slice(7)));
@@ -2732,7 +2771,7 @@ function route() {
   else $("sale-pop").hidden = true;
   if (page === "jobs" || page === "schemes") loadPublicContent();
   if (page === "admin") checkAdmin();
-  const titles = { home: "", services: "Services", portfolio: "Portfolio", jobs: "Jobs", schemes: "Government Schemes", courses: "Online Courses", blog: "Blog", blogpost: "Blog", cv: "CV Maker", photo: "Photo Editing", order: "Order", about: "About", contact: "Contact", admin: "Admin" };
+  const titles = { home: "", services: "Services", portfolio: "Portfolio", jobs: "Jobs", schemes: "Government Schemes", courses: "Online Courses", blog: "Blog", blogpost: "Blog", careers: "Careers", cv: "CV Maker", photo: "Photo Editing", order: "Order", about: "About", contact: "Contact", admin: "Admin" };
   document.title = titles[page] ? `${titles[page]} | ${settings.shopName}` : settings.shopName;
   window.scrollTo(0, 0);
   setTimeout(revealNow, 50);
@@ -2809,6 +2848,7 @@ $$(".tab").forEach((t) => t.addEventListener("click", () => {
   if (adminTab === "people") loadPeople();
   if (adminTab === "subs") loadSubs();
   if (adminTab === "season") loadAdmSeason();
+  if (adminTab === "careers") loadAdminCareers();
   if (adminTab === "banner") fillBannerForm();
 }));
 
@@ -4266,7 +4306,7 @@ function showPromo() {
 // =====================================================
 // PAGE STATUS (temporary off / maintenance with countdown)
 // =====================================================
-const PAGE_KEYS = [["home","Home"],["services","Services"],["jobs","Jobs Update"],["schemes","Schemes"],["courses","Online Courses"],["cv","CV Maker"],["photo","Photo Editing"],["blog","Blog"],["order","Order"],["about","About"],["contact","Contact"]];
+const PAGE_KEYS = [["home","Home"],["services","Services"],["jobs","Jobs Update"],["schemes","Schemes"],["courses","Online Courses"],["cv","CV Maker"],["photo","Photo Editing"],["blog","Blog"],["order","Order"],["about","About"],["careers","Careers"],["contact","Contact"]];
 let pageStatus = {};
 let curRouteKey = "home";
 let maintTimer = null;
@@ -5021,6 +5061,100 @@ document.getElementById("cv-admin-q").addEventListener("input", (e) => {
   document.querySelectorAll("#cv-admin-list .item").forEach((el) => {
     el.style.display = !q || (el.dataset.q || "").includes(q) ? "" : "none";
   });
+});
+
+// =====================================================
+// CAREERS (public list + admin manage)
+// =====================================================
+let careersPub = [], adminCareers = [];
+async function loadCareers() {
+  try {
+    const s = await getDocs(query(collection(db, "careers"), where("open", "==", true)));
+    careersPub = s.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => ms(b.createdAt) - ms(a.createdAt));
+  } catch { careersPub = []; }
+  renderCareers();
+}
+function careerApplyLink(c) {
+  const v = (c.contact || "").trim();
+  if (c.via === "email") return `mailto:${v}?subject=${encodeURIComponent("Apply: " + c.title)}`;
+  if (c.via === "link") return /^https?:\/\//.test(v) ? v : "#contact";
+  const num = (v || settings.whatsapp || "923193833546").replace(/\D/g, "");
+  return `https://wa.me/${num}?text=${encodeURIComponent("Assalam o alaikum, main " + c.title + " ke liye apply karna chahta/chahti hoon.")}`;
+}
+function renderCareers() {
+  $("ca-list").innerHTML = careersPub.length ? careersPub.map((c) => `
+    <article class="card">
+      <div class="body">
+        <span class="tag">${esc(c.type || "Job")}</span>
+        <h3>${esc(c.title)}</h3>
+        <p class="muted" style="margin:0">${esc(c.location || "")}${c.last ? " · Last date: " + esc(fmtDay(c.last)) : ""}</p>
+        <p>${esc(c.summary || "")}</p>
+        <details class="ca-more"><summary>Details dekhein</summary>
+          <div class="rich">${normRich(c.desc)}${cvLines(c.req).length ? "<ul>" + cvLines(c.req).map((x) => `<li>${esc(x)}</li>`).join("") + "</ul>" : ""}</div>
+        </details>
+        <div class="foot"><span></span><a class="btn btn-main btn-sm" target="_blank" rel="noopener" href="${esc(careerApplyLink(c))}">Apply now</a></div>
+      </div>
+    </article>`).join("") : `<p class="empty">Abhi koi khali post nahi hai. Baad mein dobara dekhein.</p>`;
+}
+async function loadAdminCareers() {
+  try {
+    const s = await getDocs(collection(db, "careers"));
+    adminCareers = s.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => ms(b.createdAt) - ms(a.createdAt));
+  } catch (err) { adminCareers = []; toast(err.message, "err"); }
+  $("ca-admin").innerHTML = adminCareers.length ? adminCareers.map((c) => `
+    <div class="item"><div class="top"><div><strong>${esc(c.title)}</strong><br/><small>${esc(c.type || "")} · ${esc(c.location || "")}</small></div>
+      <span class="badge ${c.open ? "on" : "off"}">${c.open ? "Open" : "Closed"}</span></div>
+      <div class="acts">
+        <button class="btn btn-ghost btn-sm" data-caedit="${esc(c.id)}">Edit</button>
+        <button class="btn btn-ghost btn-sm" data-catog="${esc(c.id)}">${c.open ? "Close" : "Open"}</button>
+        <button class="btn btn-del btn-sm" data-cadel="${esc(c.id)}">Delete</button>
+      </div></div>`).join("") : `<p class="empty">Abhi koi post nahi.</p>`;
+}
+function clearCareerForm() {
+  $("ca-form").reset(); $("ca-id").value = ""; $("ca-open").checked = true;
+  $("ca-h").textContent = "Add job opening";
+}
+document.getElementById("ca-clear").addEventListener("click", clearCareerForm);
+document.getElementById("ca-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const id = $("ca-id").value;
+  const payload = {
+    title: $("ca-title").value.trim(), type: $("ca-type").value, location: $("ca-loc").value.trim(),
+    summary: $("ca-sum").value.trim(), desc: $("ca-desc").value.trim(), req: $("ca-req").value.trim(),
+    via: $("ca-via").value, contact: $("ca-contact").value.trim(), last: $("ca-last").value || "",
+    open: $("ca-open").checked, updatedAt: serverTimestamp()
+  };
+  try {
+    if (id) await updateDoc(doc(db, "careers", id), payload);
+    else { payload.createdAt = serverTimestamp(); await addDoc(collection(db, "careers"), payload); }
+    toast("Post save ho gayi");
+    clearCareerForm(); loadAdminCareers(); loadCareers();
+  } catch (err) { toast(err.message || "Kuch ghalat ho gaya", "err"); }
+});
+document.getElementById("ca-admin").addEventListener("click", async (e) => {
+  const ed = e.target.closest("[data-caedit]"), tg = e.target.closest("[data-catog]"), dl = e.target.closest("[data-cadel]");
+  try {
+    if (ed) {
+      const c = adminCareers.find((x) => x.id === ed.dataset.caedit);
+      if (!c) return;
+      $("ca-id").value = c.id; $("ca-title").value = c.title || ""; $("ca-type").value = c.type || "Full-time";
+      $("ca-loc").value = c.location || ""; $("ca-sum").value = c.summary || ""; $("ca-desc").value = c.desc || "";
+      $("ca-req").value = c.req || ""; $("ca-via").value = c.via || "whatsapp"; $("ca-contact").value = c.contact || "";
+      $("ca-last").value = c.last || ""; $("ca-open").checked = !!c.open; $("ca-h").textContent = "Edit position";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    if (tg) {
+      const c = adminCareers.find((x) => x.id === tg.dataset.catog);
+      if (c) await updateDoc(doc(db, "careers", c.id), { open: !c.open });
+      loadAdminCareers(); loadCareers();
+    }
+    if (dl) {
+      if (!confirm("Ye post delete karni hai?")) return;
+      await deleteDoc(doc(db, "careers", dl.dataset.cadel));
+      toast("Post delete ho gayi");
+      loadAdminCareers(); loadCareers();
+    }
+  } catch (err) { toast(err.message, "err"); }
 });
 
 // ---------- start ----------

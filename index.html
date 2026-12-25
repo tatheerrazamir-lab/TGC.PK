@@ -927,6 +927,43 @@ body.detail-mode .page .phead{padding-top:2.2rem}
 #p-admin .tab{display:inline-flex;align-items:center;gap:.45rem}
 #p-admin .tab svg{width:18px;height:18px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
+/* ---------- JOB SEARCH + DARK TECH LOOK ---------- */
+.js-grid{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:.8rem;align-items:end}
+.js-grid .btn{height:48px}
+.js-pop{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem;align-items:center}
+.js-pop button{background:#f8fafc;border:1px solid #e2e8f0;color:var(--ink2);border-radius:999px;padding:.4rem .9rem;font:600 .8rem Poppins,sans-serif;cursor:pointer}
+.js-pop button:hover{border-color:var(--p2);color:var(--p1)}
+@media(max-width:760px){.js-grid{grid-template-columns:1fr}}
+body.style-tech:not(.admin-mode){background:#0b1222!important;color:#e2e8f0}
+body.style-tech:not(.admin-mode) .nav{background:rgba(9,15,28,.88)!important;border-bottom:1px solid rgba(255,255,255,.08)!important}
+body.style-tech:not(.admin-mode) .nav .links a{color:#cbd5e1!important}
+body.style-tech:not(.admin-mode) .nav .links a.on,body.style-tech:not(.admin-mode) .nav .links a:hover{color:#86efac!important}
+body.style-tech:not(.admin-mode) .nav .brand strong{color:#f8fafc!important}
+body.style-tech:not(.admin-mode) .nav .brand small{color:#94a3b8!important}
+body.style-tech:not(.admin-mode) .hero{background:radial-gradient(circle at 18% 18%,rgba(74,222,128,.18),transparent 42%),radial-gradient(circle at 88% 80%,rgba(34,197,94,.12),transparent 40%),linear-gradient(160deg,#0b1222,#111c32 60%,#0b1222)!important}
+body.style-tech:not(.admin-mode) .hero h1{color:#f8fafc!important}
+body.style-tech:not(.admin-mode) .hero p{color:#94a3b8!important}
+body.style-tech:not(.admin-mode) .card,body.style-tech:not(.admin-mode) .panel,body.style-tech:not(.admin-mode) .stat,body.style-tech:not(.admin-mode) .ab-card,body.style-tech:not(.admin-mode) .lp-step,body.style-tech:not(.admin-mode) .urdu-guide{background:rgba(255,255,255,.04)!important;border:1px solid rgba(255,255,255,.08)!important;box-shadow:none!important;color:#e2e8f0}
+body.style-tech:not(.admin-mode) .card h3,body.style-tech:not(.admin-mode) .panel h2,body.style-tech:not(.admin-mode) .panel h3,body.style-tech:not(.admin-mode) .stat strong,body.style-tech:not(.admin-mode) .ab-card h3{color:#f8fafc!important}
+body.style-tech:not(.admin-mode) .card p,body.style-tech:not(.admin-mode) .muted,body.style-tech:not(.admin-mode) .stat span,body.style-tech:not(.admin-mode) .ab-card p{color:#94a3b8!important}
+body.style-tech:not(.admin-mode) .sec-head .kicker{background:rgba(74,222,128,.12)!important;color:#86efac!important;border:none!important}
+body.style-tech:not(.admin-mode) .sec-head h2{background:none!important;-webkit-text-fill-color:#f8fafc!important;color:#f8fafc!important}
+body.style-tech:not(.admin-mode) .btn-main{background:linear-gradient(135deg,#65a30d,#3f6212)!important;box-shadow:0 14px 26px -14px rgba(101,163,13,.85)!important}
+body.style-tech:not(.admin-mode) .btn-ghost{background:transparent!important;color:#e2e8f0!important;border:1.5px solid rgba(255,255,255,.2)!important}
+body.style-tech:not(.admin-mode) .field input,body.style-tech:not(.admin-mode) .field select,body.style-tech:not(.admin-mode) .field textarea{background:#131d33!important;color:#e2e8f0!important;border:1.5px solid rgba(255,255,255,.1)!important}
+body.style-tech:not(.admin-mode) .field label,body.style-tech:not(.admin-mode) .field{color:#cbd5e1}
+body.style-tech:not(.admin-mode) .chip{background:rgba(255,255,255,.05)!important;color:#cbd5e1!important;border-color:rgba(255,255,255,.12)!important}
+body.style-tech:not(.admin-mode) .chip.on{background:linear-gradient(135deg,#65a30d,#3f6212)!important;color:#fff!important}
+body.style-tech:not(.admin-mode) .tag{background:rgba(74,222,128,.12)!important;color:#86efac!important}
+body.style-tech:not(.admin-mode) .price{color:#86efac!important}
+body.style-tech:not(.admin-mode) .js-pop button{background:rgba(255,255,255,.05)!important;border-color:rgba(255,255,255,.12)!important;color:#cbd5e1!important}
+body.style-tech:not(.admin-mode) .phead{background:linear-gradient(160deg,#0b1222,#111c32)!important}
+body.style-tech:not(.admin-mode) .phead h1{color:#f8fafc!important}
+body.style-tech:not(.admin-mode) .phead p{color:#94a3b8!important}
+body.style-tech:not(.admin-mode) footer{background:#060b16!important}
+body.style-tech:not(.admin-mode) .news-bar{background:#0a1020!important}
+body.style-tech:not(.admin-mode) .rich-article{color:#e2e8f0}
+
 /* ---------- ANIMATION ---------- */
 html.js .rv:not(.in){opacity:0;translate:0 40px}
 .rv{transition:opacity .8s ease,translate .8s cubic-bezier(.2,.7,.2,1),transform .3s,box-shadow .3s}
@@ -1153,7 +1190,22 @@ html.js .rv:not(.in){opacity:0;translate:0 40px}
 <main id="p-jobs" class="page" hidden>
   <div class="phead"><div class="wrap"><h1>Jobs</h1><p>Latest government and private job announcements, with online apply links.</p></div></div>
   <section class="sec">
-    <div class="wrap"><div id="jobs-chips" class="chips" style="margin-bottom:1.6rem"></div>
+    <div class="wrap"><div class="job-search panel fx" style="margin-bottom:1.4rem">
+        <div class="js-grid">
+          <label class="field">Search<input id="js-q" maxlength="80" placeholder="Job title, department, keyword..." autocomplete="off" /></label>
+          <label class="field">Job type<select id="js-type"><option value="">All types</option><option>Permanent</option><option>Contract Base</option><option>Temporary</option><option>Part-time</option><option>Internship</option><option>Other</option></select></label>
+          <label class="field">Gender<select id="js-gender"><option value="">All</option><option>Males &amp; Females</option><option>Males</option><option>Females</option></select></label>
+          <button class="btn btn-main" id="js-clear" type="button">Clear</button>
+        </div>
+        <div class="js-pop"><span class="muted" style="font-size:.85rem">Popular:</span>
+          <button type="button" data-pq="Software Engineer">Software Engineer</button>
+          <button type="button" data-pq="Civil Engineer">Civil Engineer</button>
+          <button type="button" data-pq="Teacher">Teacher</button>
+          <button type="button" data-pq="Healthcare">Healthcare</button>
+          <button type="button" data-pq="Administration">Administration</button>
+        </div>
+      </div>
+      <div id="jobs-chips" class="chips" style="margin-bottom:1.6rem"></div>
     <div id="jobs-list" class="jobs-list"></div></div>
   </section>
 </main>
@@ -1685,6 +1737,10 @@ html.js .rv:not(.in){opacity:0;translate:0 40px}
             <h2 class="form-h">Website theme</h2>
             <p class="muted" style="margin:0">Choose one of the 5 themes. The chosen theme applies to the whole website.</p>
             <div id="th-grid" class="th-grid"></div>
+            <div class="panel" style="margin-top:1.2rem;box-shadow:none">
+              <label class="field" style="display:flex;gap:.6rem;align-items:center"><input id="style-tech" type="checkbox" style="width:auto;margin:0" /> Dark "Tech" look active karein (website ka naya andaz)</label>
+              <button id="style-save" class="btn btn-main" type="button" style="margin-top:.8rem">Save look</button>
+            </div>
           </div>
         </section>
 
@@ -3197,7 +3253,7 @@ function renderJobsPage() {
   const cats = ["All", ...new Set(jobsPub.map((j) => j.category || j.org).filter(Boolean))];
   $("jobs-chips").innerHTML = cats.map((c) => `<button class="chip ${c === jobCatFilter ? "on" : ""}" data-jc="${esc(c)}">${esc(c)}</button>`).join("");
   if (pubErr.jobs) { $("jobs-list").innerHTML = `<p class="empty">Jobs could not be loaded: ${esc(pubErr.jobs)}</p>`; return; }
-  const list = [...jobsPub].filter((j) => jobCatFilter === "All" || (j.category || j.org) === jobCatFilter).sort((a, b) => ms(b.createdAt) - ms(a.createdAt))
+  const list = [...jobsPub].filter((j) => (jobCatFilter === "All" || (j.category || j.org) === jobCatFilter) && jobMatch(j)).sort((a, b) => ms(b.createdAt) - ms(a.createdAt))
   $("jobs-list").innerHTML = list.length ? list.map((j) => {
     const closed = jobClosed(j);
     return `
@@ -5206,6 +5262,44 @@ document.querySelectorAll("#p-admin .tab").forEach((b) => {
   b.insertAdjacentHTML("afterbegin", `<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`);
 });
 
+// Jobs search (text + job type + gender)
+function jobMatch(j) {
+  const q = ($("js-q").value || "").trim().toLowerCase();
+  const ty = $("js-type").value || "", g = $("js-gender").value || "";
+  if (ty && (j.jobType || "") !== ty) return false;
+  if (g && (j.gender || "") !== g) return false;
+  if (!q) return true;
+  return `${j.title || ""} ${j.org || ""} ${j.dept || ""} ${j.category || ""} ${j.details || ""} ${j.qualification || ""}`.toLowerCase().includes(q);
+}
+["js-q", "js-type", "js-gender"].forEach((id) => document.getElementById(id).addEventListener("input", () => renderJobsPage()));
+document.getElementById("js-type").addEventListener("change", () => renderJobsPage());
+document.getElementById("js-gender").addEventListener("change", () => renderJobsPage());
+document.querySelector(".job-search").addEventListener("click", (e) => {
+  const p = e.target.closest("[data-pq]");
+  if (p) { $("js-q").value = p.dataset.pq; renderJobsPage(); return; }
+  if (e.target.closest("#js-clear")) { $("js-q").value = ""; $("js-type").value = ""; $("js-gender").value = ""; renderJobsPage(); }
+});
+
+// Dark "Tech" look: on/off from admin (default off)
+async function loadStyle() {
+  let tech = false;
+  try { const s = await getDoc(doc(db, "settings", "style")); tech = !!(s.exists() && s.data().tech); } catch {}
+  applyStyle(tech);
+}
+function applyStyle(tech) {
+  document.body.classList.toggle("style-tech", !!tech);
+  const cb = document.getElementById("style-tech");
+  if (cb) cb.checked = !!tech;
+}
+document.getElementById("style-save").addEventListener("click", async () => {
+  const tech = document.getElementById("style-tech").checked;
+  try {
+    await setDoc(doc(db, "settings", "style"), { tech, updatedAt: serverTimestamp() }, { merge: true });
+    applyStyle(tech);
+    toast(tech ? "Naya Tech look active ho gaya" : "Purana look wapas laya gaya");
+  } catch (err) { toast(err.message, "err"); }
+});
+
 // ---------- start ----------
 initCvBlocks();
 try { route(); } catch (e) { showErr(e.message); }
@@ -5216,6 +5310,7 @@ loadPageStatus();
 loadNews();
 loadAdmissions();
 loadSeason();
+loadStyle();
 Promise.resolve(loadCatalog()).then(renderAdmissions);
 loadPublicContent();
 revealNow();

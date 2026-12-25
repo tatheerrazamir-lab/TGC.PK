@@ -923,42 +923,9 @@ body.detail-mode .maint-box{display:none!important}
 body.detail-mode{background:#f4f7fb!important}
 body.detail-mode .page .phead{padding-top:2.2rem}
 
-/* ---------- ADMIN DASHBOARD (sidebar layout) ---------- */
-body.admin-mode .nav,body.admin-mode footer,body.admin-mode .news-bar,body.admin-mode .wa-float,body.admin-mode .season-banner,body.admin-mode .season-fx,body.admin-mode .pg-wrap{display:none!important}
-body.admin-mode{background:#f1f5f9!important}
-body.admin-mode #p-admin{padding:0!important;margin:0!important;max-width:none!important;width:100%!important}
-#dash-view{display:grid;grid-template-columns:270px 1fr;min-height:100vh;background:#f1f5f9;font-family:Poppins,sans-serif}
-#dash-view[hidden]{display:none!important}
-#dash-view::before{content:"";grid-column:1;grid-row:1/span 4;background:linear-gradient(180deg,#ffffff,#f8fafc);border-right:1px solid #e2e8f0}
-.adm-top{grid-column:2;grid-row:1;background:#fff;border-bottom:1px solid #e2e8f0;padding:1rem 1.6rem;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:5;box-shadow:0 6px 18px -16px rgba(11,18,32,.35)}
-.adm-top .wrap{display:flex!important;align-items:center;justify-content:space-between;width:100%;padding:0!important;max-width:none!important}
-.adm-top strong{color:#0b1220;font-size:1.05rem}
-.adm-top .muted{color:#64748b!important}
-.adm-wrap,.adm-wrap .wrap{display:contents!important}
-.stats{grid-column:2;grid-row:2;display:grid!important;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.1rem;padding:1.6rem 1.6rem 0}
-.tabs{grid-column:1;grid-row:1/span 4;position:sticky;top:0;height:100vh;overflow:auto;display:flex!important;flex-direction:column;gap:.3rem;padding:1.4rem 1rem;margin:0!important;background:transparent!important;border:none!important;box-shadow:none!important;backdrop-filter:none!important}
-.tabs::before{content:"TG Admin";display:block;font-weight:800;font-size:1.15rem;color:#0b1220;padding:.2rem .8rem 1.2rem;letter-spacing:.3px}
-.tab{width:100%;text-align:left;justify-content:flex-start;padding:.8rem 1rem!important;border-radius:14px!important;background:transparent!important;color:#475569!important;font-weight:600!important;font-size:.92rem!important;box-shadow:none!important;transform:none!important}
-.tab:hover{background:#f1f5f9!important;color:#0b1220!important;transform:none!important}
-.tab.on{background:linear-gradient(135deg,var(--p1),var(--p2))!important;color:#fff!important;box-shadow:0 12px 22px -14px var(--p1)!important}
-section[data-panel]{grid-column:2;grid-row:3;margin:0 1.6rem 1.6rem;align-self:start}
-section[data-panel][hidden]{display:none!important}
-.stat{border-left:5px solid var(--p2);background:#fff!important}
-.stat:nth-child(2){border-left-color:#f97316}
-.stat:nth-child(3){border-left-color:#8b5cf6}
-.stat:nth-child(4){border-left-color:#22c55e}
-.stat span{font-size:.78rem!important}
-.stat strong{font-size:2.1rem!important}
-@media(max-width:900px){
-  #dash-view{grid-template-columns:1fr}
-  #dash-view::before{display:none}
-  .adm-top{grid-column:1}
-  .tabs{grid-column:1;grid-row:auto;position:static;height:auto;flex-direction:row;overflow-x:auto;padding:.8rem;border-bottom:1px solid #e2e8f0;background:#fff!important}
-  .tabs::before{display:none}
-  .tab{width:auto;white-space:nowrap}
-  .stats,section[data-panel]{grid-column:1;grid-row:auto;margin:0 .8rem 1rem}
-  .stats{padding:1rem .8rem 0}
-}
+/* ---------- ADMIN TAB ICONS ---------- */
+#p-admin .tab{display:inline-flex;align-items:center;gap:.45rem}
+#p-admin .tab svg{width:18px;height:18px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
 /* ---------- ANIMATION ---------- */
 html.js .rv:not(.in){opacity:0;translate:0 40px}
@@ -5211,6 +5178,32 @@ document.getElementById("ca-admin").addEventListener("click", async (e) => {
       loadAdminCareers(); loadCareers();
     }
   } catch (err) { toast(err.message, "err"); }
+});
+
+// Admin tab icons
+const TAB_ICON = {
+  orders: '<path d="M6 6h15l-2 9H8z"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M6 6L5 3H2"/>',
+  services: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+  messages: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+  jobs: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M3 13h18"/>',
+  schemes: '<path d="M3 21h18M5 21V10M19 21V10M9 21V10M15 21V10M2 10l10-7 10 7z"/>',
+  theme: '<circle cx="12" cy="12" r="9"/><circle cx="8" cy="10" r="1"/><circle cx="12" cy="7" r="1"/><circle cx="16" cy="10" r="1"/>',
+  cvs: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',
+  assets: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/>',
+  blog: '<path d="M4 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-6a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h7z"/>',
+  pages: '<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',
+  news: '<path d="M3 11v2a1 1 0 0 0 1 1h2l6 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M16 9a4 4 0 0 1 0 6"/>',
+  admissions: '<path d="M2 9l10-5 10 5-10 5-10-5z"/><path d="M6 11v4c0 1.5 2.7 3 6 3s6-1.5 6-3v-4"/>',
+  season: '<path d="M12 2v20M2 12h20M5 5l14 14M19 5L5 19"/>',
+  subs: '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/>',
+  careers: '<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c.8-3 3-4.5 6-4.5s5.2 1.5 6 4.5M14 20c.5-2 2-3 3.5-3s3 1 3.5 3"/>',
+  people: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',
+  settings: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>'
+};
+document.querySelectorAll("#p-admin .tab").forEach((b) => {
+  if (b.querySelector("svg")) return;
+  const p = TAB_ICON[b.dataset.tab] || '<circle cx="12" cy="12" r="4"/>';
+  b.insertAdjacentHTML("afterbegin", `<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`);
 });
 
 // ---------- start ----------

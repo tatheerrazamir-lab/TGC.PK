@@ -964,6 +964,14 @@ body.style-tech:not(.admin-mode) footer{background:#060b16!important}
 body.style-tech:not(.admin-mode) .news-bar{background:#0a1020!important}
 body.style-tech:not(.admin-mode) .rich-article{color:#e2e8f0}
 
+/* ---------- FULL-WIDTH CONTENT (no empty side space) ---------- */
+.wrap{width:min(1760px,95%)!important}
+#p-schemes .panel,#p-schemes section .panel{max-width:none!important;width:100%}
+#p-schemes .panel{padding-left:1.4rem!important;padding-right:1.4rem!important}
+
+/* ---------- CV PAGE FULL WIDTH ---------- */
+.cv-wrap{max-width:none!important;width:100%!important;grid-template-columns:1fr 1fr!important}
+
 /* ---------- ANIMATION ---------- */
 html.js .rv:not(.in){opacity:0;translate:0 40px}
 .rv{transition:opacity .8s ease,translate .8s cubic-bezier(.2,.7,.2,1),transform .3s,box-shadow .3s}

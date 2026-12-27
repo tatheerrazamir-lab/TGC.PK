@@ -972,6 +972,21 @@ body.style-tech:not(.admin-mode) .rich-article{color:#e2e8f0}
 /* ---------- CV PAGE FULL WIDTH ---------- */
 .cv-wrap{max-width:none!important;width:100%!important;grid-template-columns:1fr 1fr!important}
 
+/* ---------- CV EN + ORDER TRACKING ---------- */
+.cv-guide-en{background:#fff;border-radius:22px;padding:1.6rem;border:1px solid var(--line);box-shadow:var(--shadow);font-family:Poppins,sans-serif;line-height:1.7;color:var(--ink)}
+.cv-guide-en h3{font-size:1.3rem;margin:0 0 .8rem;color:var(--brand2);font-weight:800}
+.cv-guide-en .ug-step{display:flex;gap:.9rem;align-items:flex-start;margin:.6rem 0;background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:.8rem 1rem}
+.cv-guide-en .ug-step>div{flex:1}
+.cv-guide-en .ug-n{flex-shrink:0;width:34px;height:34px;border-radius:12px;background:linear-gradient(135deg,var(--p1),var(--p2));color:#fff;display:grid;place-items:center;font-weight:800}
+.cv-guide-en .ug-note{background:#fff7ed;border-left:4px solid var(--accent);padding:.8rem 1rem;border-radius:14px;margin:1rem 0 0}
+.tk-row{display:flex;gap:.6rem;flex-wrap:wrap}
+.tk-row input{flex:1;min-width:200px;text-transform:uppercase;letter-spacing:1px}
+.tk-track{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.2rem}
+.tk-step{flex:1;min-width:150px;display:flex;align-items:center;gap:.6rem;background:#f8fafc;border:1px solid #e2e8f0;border-radius:16px;padding:.8rem 1rem;color:var(--muted)}
+.tk-step.on{background:linear-gradient(135deg,#ecfdf5,#f0fdfa);border-color:#99f6e4;color:var(--p0)}
+.tk-dot{width:30px;height:30px;border-radius:50%;background:#e2e8f0;display:grid;place-items:center;font-weight:800;flex-shrink:0}
+.tk-step.on .tk-dot{background:linear-gradient(135deg,var(--p1),var(--p2));color:#fff}
+
 /* ---------- ANIMATION ---------- */
 html.js .rv:not(.in){opacity:0;translate:0 40px}
 .rv{transition:opacity .8s ease,translate .8s cubic-bezier(.2,.7,.2,1),transform .3s,box-shadow .3s}
@@ -1017,6 +1032,7 @@ html.js .rv:not(.in){opacity:0;translate:0 40px}
       <a href="#about" data-page="about">About</a>
       <a href="#careers" data-page="careers">Careers</a>
       <a href="#blog" data-page="blog">Blog</a>
+      <a href="#track" data-page="track">Track order</a>
       <a href="#contact" data-page="contact">Contact</a>
       <a href="#order" data-page="order" class="btn btn-main btn-sm" style="color:#fff">Order Now</a>
       <button id="g-signin-m" class="mob-only" type="button">Sign in</button>
@@ -1240,10 +1256,10 @@ html.js .rv:not(.in){opacity:0;translate:0 40px}
   <section class="sec">
     <div class="wrap cv-wrap">
       <div class="panel cv-search-panel" style="margin-bottom:1.6rem">
-        <h3 class="form-h" dir="rtl" style="font-family:'Noto Nastaliq Urdu',Tahoma,serif;font-size:1.3rem;justify-content:flex-start">اپنا CV کوڈ سے تلاش کریں</h3>
+        <h3 class="form-h">Search your CV by code</h3>
         <div class="cv-search-row">
-          <input id="cv-search-code" maxlength="20" placeholder="مثال: TGC-4K7PX" autocomplete="off" />
-          <button id="cv-search-btn" class="btn btn-main" type="button">تلاش کریں</button>
+          <input id="cv-search-code" maxlength="20" placeholder="e.g. TGC-4K7PX" autocomplete="off" />
+          <button id="cv-search-btn" class="btn btn-main" type="button">Search CV</button>
         </div>
       </div>
       <form id="cv-form" class="panel fx">
@@ -1298,15 +1314,15 @@ html.js .rv:not(.in){opacity:0;translate:0 40px}
           <p class="muted" style="font-size:.82rem;margin:.8rem 0 0">In the print window, choose <b>Save as PDF</b> to download the file.</p>
         </div>
       
-        <div class="urdu-guide cv-guide">
-        <h3>CV کیسے بنائیں اور ڈاؤن لوڈ کریں؟</h3>
-        <div class="ug-step"><span class="ug-n">1</span><div><b>تفصیلات بھریں:</b> نام، فون اور ای میل ضروری ہیں۔ فوٹو بھی لگا سکتے ہیں (اختیاری)۔</div></div>
-        <div class="ug-step"><span class="ug-n">2</span><div><b>تجربہ اور تعلیم:</b> "+ Add experience" اور "+ Add education" سے جتنے چاہیں اندراجات شامل کریں۔ میٹرک سے پی ایچ ڈی تک ہر سطح کی تعلیم شامل ہو سکتی ہے۔</div></div>
-        <div class="ug-step"><span class="ug-n">3</span><div><b>مہارتیں، زبانیں اور حوالہ:</b> ہر مہارت اور ہر زبان ایک نئی لائن پر لکھیں۔</div></div>
-        <div class="ug-step"><span class="ug-n">4</span><div><b>ٹیمپلیٹ اور رنگ چنیں:</b> 15 ٹیمپلیٹس اور 15 رنگوں میں سے اپنی پسند چنیں۔ پیش نظارہ فوراً بدل جائے گا۔</div></div>
-        <div class="ug-step"><span class="ug-n">5</span><div><b>محفوظ کریں اور ادائیگی کریں:</b> "Save and get payment details" دبائیں۔ 250 روپے جاز کیش نمبر <b>0319 3833546</b> (تطہیر رضا) پر بھیجیں، پھر ٹرانزیکشن آئی ڈی لکھ کر درخواست بھیجیں۔</div></div>
-        <div class="ug-step"><span class="ug-n">6</span><div><b>ڈاؤن لوڈ کریں:</b> ایڈمن منظوری دے تو "Download CV (PDF)" دبائیں۔ پرنٹ ونڈو میں <b>Save as PDF</b> چنیں۔</div></div>
-        <p class="ug-note">اہم: CV محفوظ ہوتے ہی آپ کو ایک <b>CV کوڈ</b> ملے گا (جیسے TGC-4K7PX)۔ اسے سنبھال کر رکھیں۔ بعد میں اسی کوڈ سے تلاش کر کے CV واپس لے سکتے ہیں۔</p>
+        <div class="cv-guide-en">
+        <h3>How to make your CV and download it</h3>
+        <div class="ug-step"><span class="ug-n">1</span><div><b>Fill in your details:</b> name, phone and email are required. You can add a photo (optional).</div></div>
+        <div class="ug-step"><span class="ug-n">2</span><div><b>Experience and education:</b> use "+ Add experience" and "+ Add education" to add as many entries as you need, from Matric to PhD.</div></div>
+        <div class="ug-step"><span class="ug-n">3</span><div><b>Skills, languages and reference:</b> write each skill and each language on a new line.</div></div>
+        <div class="ug-step"><span class="ug-n">4</span><div><b>Choose a template and colour:</b> pick one of 15 templates and one of 15 colours. The preview updates instantly.</div></div>
+        <div class="ug-step"><span class="ug-n">5</span><div><b>Save and pay:</b> click "Save and get payment details". Send Rs. 250 via JazzCash to <b>0319 3833546</b> (Tatheer Raza), then submit your transaction ID.</div></div>
+        <div class="ug-step"><span class="ug-n">6</span><div><b>Download:</b> after admin approval, click "Download CV (PDF)". In the print window, choose <b>Save as PDF</b>.</div></div>
+        <p class="ug-note"><b>Important:</b> as soon as your CV is saved, you get a <b>CV code</b> (for example TGC-4K7PX). Keep it safe. You can use this code later to find and reload your CV.</p>
       </div>
       </div>
     </div>
@@ -1406,6 +1422,22 @@ html.js .rv:not(.in){opacity:0;translate:0 40px}
       <article class="panel rich-article" id="sp-body"></article>
       <div id="sp-acts" class="acts-row" style="margin-top:1.4rem;display:flex;gap:.7rem;flex-wrap:wrap"></div>
       <a href="#schemes" class="pp-back" style="display:inline-block;margin-top:1.6rem">&larr; All schemes</a>
+    </div>
+  </section>
+</main>
+
+<!-- ================= TRACK ORDER ================= -->
+<main id="p-track" class="page" hidden>
+  <div class="phead"><div class="wrap"><h1>Track your order</h1><p>Enter the tracking code you received after placing your order.</p></div></div>
+  <section class="sec">
+    <div class="wrap" style="max-width:760px">
+      <div class="panel fx">
+        <div class="tk-row">
+          <input id="tk-code" maxlength="20" placeholder="e.g. ORD-7K3P9" autocomplete="off" />
+          <button id="tk-btn" class="btn btn-main" type="button">Track</button>
+        </div>
+      </div>
+      <div id="tk-result" style="margin-top:1.4rem"></div>
     </div>
   </section>
 </main>
@@ -2753,7 +2785,10 @@ $("order-form").addEventListener("submit", async (e) => {
   btn.disabled = true;
   btn.textContent = "Submitting…";
   try {
-    await addDoc(collection(db, "orders"), {
+    let code = "", tries = 0;
+    do { code = genOrderCode(); tries++; } while ((await getDoc(doc(db, "orders", code))).exists() && tries < 6);
+    await setDoc(doc(db, "orders", code), {
+      code,
       name: $("o-name").value.trim(),
       phone: $("o-phone").value.trim(),
       email: $("o-email").value.trim(),
@@ -2765,6 +2800,8 @@ $("order-form").addEventListener("submit", async (e) => {
       status: "new",
       createdAt: serverTimestamp()
     });
+    if (!$("o-code")) $("o-done").insertAdjacentHTML("afterbegin", '<p style="margin:0 0 .6rem">Your order tracking code: <b id="o-code" style="font-family:monospace;font-size:1.15rem;letter-spacing:1px"></b><br/><small>Save this code. Use it on the <a href="#track">Track Order</a> page.</small></p>');
+    $("o-code").textContent = code;
     $("o-done").hidden = false;
     $("o-done").querySelector("[data-wa]").href = waLink(settings.whatsapp, `Hi, I placed an order for ${$("o-service").selectedOptions[0]?.text || "a service"}. My name is ${$("o-name").value.trim()}.`);
     notifyOwner(orderAlertText());
@@ -2832,7 +2869,7 @@ function orderAlertText() {
   ].join("\n");
 }
 // ---------- routing ----------
-const PAGES = ["home", "services", "jobs", "schemes", "courses", "cv", "photo", "order", "about", "contact", "admin", "blog", "careers"];
+const PAGES = ["home", "services", "jobs", "schemes", "courses", "cv", "photo", "order", "about", "contact", "admin", "blog", "careers", "track"];
 function route() {
   const [path, qs] = location.hash.slice(1).split("?");
   const page = path.startsWith("blog/") ? "blogpost" : path.startsWith("job/") ? "jobpost" : path.startsWith("scheme/") ? "schemepost" : (PAGES.includes(path) ? path : "home");
@@ -2858,7 +2895,7 @@ function route() {
   else $("sale-pop").hidden = true;
   if (page === "jobs" || page === "schemes") loadPublicContent();
   if (page === "admin") checkAdmin();
-  const titles = { home: "", services: "Services", portfolio: "Portfolio", jobs: "Jobs", schemes: "Government Schemes", courses: "Online Courses", blog: "Blog", blogpost: "Blog", careers: "Careers", cv: "CV Maker", photo: "Photo Editing", order: "Order", about: "About", contact: "Contact", admin: "Admin" };
+  const titles = { home: "", services: "Services", portfolio: "Portfolio", jobs: "Jobs", schemes: "Government Schemes", courses: "Online Courses", blog: "Blog", blogpost: "Blog", careers: "Careers", track: "Track order", cv: "CV Maker", photo: "Photo Editing", order: "Order", about: "About", contact: "Contact", admin: "Admin" };
   document.title = titles[page] ? `${titles[page]} | ${settings.shopName}` : settings.shopName;
   window.scrollTo(0, 0);
   setTimeout(revealNow, 50);
@@ -2971,7 +3008,7 @@ function renderOrders() {
     <div class="item" data-id="${esc(o.id)}">
       <div class="top"><div><strong>${esc(o.name)}</strong><br/><small>${esc(o.phone)}${o.email ? " · " + esc(o.email) : ""}</small></div>
         <span class="badge ${o.status === "new" ? "new" : o.status === "progress" ? "prog" : o.status === "done" ? "done" : "can"}">${STATUS_LABEL[o.status] || "New"}</span></div>
-      <small>${esc(o.service)} · ${fmt(o.createdAt)}${o.deadline ? " · Deadline: " + esc(o.deadline) : ""}${o.quantity ? " · Qty: " + esc(o.quantity) : ""}</small>
+      <small>${o.code ? "<b>" + esc(o.code) + "</b> · " : ""}${esc(o.service)} · ${fmt(o.createdAt)}${o.deadline ? " · Deadline: " + esc(o.deadline) : ""}${o.quantity ? " · Qty: " + esc(o.quantity) : ""}</small>
       <p>${esc(o.details)}</p>
       <div class="acts">
         <select class="status" data-status="${esc(o.id)}">${STATUS.map((s) => `<option value="${s}" ${o.status === s ? "selected" : ""}>${STATUS_LABEL[s]}</option>`).join("")}</select>
@@ -5307,6 +5344,49 @@ document.getElementById("style-save").addEventListener("click", async () => {
     toast(tech ? "Naya Tech look active ho gaya" : "Purana look wapas laya gaya");
   } catch (err) { toast(err.message, "err"); }
 });
+
+// =====================================================
+// ORDER TRACKING
+// =====================================================
+function genOrderCode() {
+  const chars = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+  let s = "ORD-";
+  for (let i = 0; i < 5; i++) s += chars[Math.floor(Math.random() * chars.length)];
+  return s;
+}
+const TRACK_STEPS = [["new", "Order received"], ["progress", "In progress"], ["done", "Completed"]];
+async function trackOrder(raw) {
+  const code = String(raw || "").trim().toUpperCase();
+  if (!code) { toast("Please enter your tracking code", "err"); return; }
+  $("tk-result").innerHTML = `<p class="muted">Checking...</p>`;
+  try {
+    const s = await getDoc(doc(db, "orders", code));
+    if (!s.exists()) {
+      $("tk-result").innerHTML = `<div class="panel"><p class="empty" style="margin:0">No order found for this code. Please check the code and try again.</p></div>`;
+      return;
+    }
+    const o = s.data();
+    const st = o.status || "new";
+    const idx = TRACK_STEPS.findIndex(([k]) => k === st);
+    const cancelled = idx < 0 && st !== "new";
+    const steps = TRACK_STEPS.map(([k, label], i) => {
+      const reached = !cancelled && idx >= i;
+      return `<div class="tk-step ${reached ? "on" : ""}"><span class="tk-dot">${reached ? "&#10003;" : i + 1}</span><b>${label}</b></div>`;
+    }).join("");
+    $("tk-result").innerHTML = `
+      <div class="panel">
+        <small class="muted">Tracking code</small>
+        <h2 style="margin:.2rem 0 .8rem;font-family:monospace;letter-spacing:1px">${esc(o.code || code)}</h2>
+        <p style="margin:.2rem 0"><b>Service:</b> ${esc(o.service || "-")}</p>
+        <p style="margin:.2rem 0"><b>Name:</b> ${esc(o.name || "-")}</p>
+        <p style="margin:.2rem 0"><b>Ordered on:</b> ${fmt(o.createdAt)}</p>
+        ${o.deadline ? `<p style="margin:.2rem 0"><b>Deadline:</b> ${esc(o.deadline)}</p>` : ""}
+        <div class="tk-track">${cancelled ? `<p style="margin:.6rem 0 0"><b>Status:</b> ${esc(STATUS_LABEL[st] || st)}</p>` : steps}</div>
+      </div>`;
+  } catch (err) { $("tk-result").innerHTML = ""; toast(err.message, "err"); }
+}
+document.getElementById("tk-btn").addEventListener("click", () => trackOrder($("tk-code").value));
+document.getElementById("tk-code").addEventListener("keydown", (e) => { if (e.key === "Enter") trackOrder($("tk-code").value); });
 
 // ---------- start ----------
 initCvBlocks();

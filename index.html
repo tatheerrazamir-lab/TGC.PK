@@ -1734,6 +1734,7 @@ html.js .rv:not(.in){opacity:0;translate:0 40px}
           <button class="tab" data-tab="careers">Careers</button>
           <button class="tab" data-tab="accounts">Accounts</button>
           <button class="tab" data-tab="reviews">Reviews</button>
+          <button class="tab" data-tab="ads">Ads maker</button>
           <button class="tab" data-tab="settings">Shop settings</button>
         </div>
 
@@ -2059,6 +2060,36 @@ html.js .rv:not(.in){opacity:0;translate:0 40px}
             <h2 class="form-h">Customer reviews</h2>
             <p class="muted" style="margin:0 0 1rem">Approve karein to review home page par dikhega.</p>
             <div id="rvw-list" class="list"></div>
+          </div>
+        </section>
+
+<!-- Ads maker -->
+        <section data-panel="ads" class="adm-grid" hidden>
+          <form id="ad-form" class="panel fx">
+            <h2 class="form-h">Ads maker (job post image)</h2>
+            <p class="muted" style="margin:0 0 1rem">Form bharein, preview dekhein, phir PNG download karke Instagram, TikTok, WhatsApp ya Facebook par upload karein. Logo aur website ka link khud lag jata hai.</p>
+            <label class="field">Preset job title (Army)<select id="ad-preset"></select></label>
+            <label class="field">Job title *<input id="ad-title" maxlength="80" /></label>
+            <label class="field">Organization<input id="ad-org" maxlength="60" value="Pakistan Army" /></label>
+            <div class="row2">
+              <label class="field">Total posts<input id="ad-posts" maxlength="20" placeholder="e.g. 500" /></label>
+              <label class="field">Last date<input id="ad-last" maxlength="30" placeholder="e.g. 15 Jan 2027" /></label>
+            </div>
+            <div class="row2">
+              <label class="field">Education<input id="ad-edu" maxlength="60" placeholder="e.g. Matric" /></label>
+              <label class="field">Age limit<input id="ad-age" maxlength="40" placeholder="e.g. 18 - 25 years" /></label>
+            </div>
+            <label class="field">Important points (ek line mein ek, max 4)<textarea id="ad-points" rows="3" maxlength="300" placeholder="Online apply karein&#10;Form fee: as per notification"></textarea></label>
+            <div class="row2">
+              <label class="field">Format<select id="ad-format"><option value="square">Instagram / Facebook post (1080 x 1080)</option><option value="story">Story / TikTok / Status (1080 x 1920)</option><option value="wide">Link preview (1200 x 630)</option></select></label>
+              <label class="field">Colours<select id="ad-color"><option value="#0f766e,#0b1220">Teal</option><option value="#14532d,#0b1220">Green</option><option value="#1e3a8a,#0b1220">Royal Blue</option><option value="#7c2d12,#0b1220">Maroon</option></select></label>
+            </div>
+            <div class="acts-row"><button id="ad-make" class="btn btn-main" type="button">Make preview</button><button id="ad-dl" class="btn btn-ghost" type="button">Download PNG</button></div>
+            <p class="muted" style="font-size:.85rem;margin:.8rem 0 0">Army ki details (last date, education, age) hamesha official notification se check karke likhein.</p>
+          </form>
+          <div class="panel">
+            <h2 class="form-h">Preview</h2>
+            <canvas id="ad-canvas" style="width:100%;height:auto;border-radius:14px;border:1px solid #e2e8f0;background:#fff"></canvas>
           </div>
         </section>
 
@@ -3114,6 +3145,7 @@ $$(".tab").forEach((t) => t.addEventListener("click", () => {
   if (adminTab === "accounts") loadAccounts();
   if (adminTab === "reviews") loadAdminReviews();
   if (adminTab === "banner") fillBannerForm();
+  if (adminTab === "ads") drawAd();
 }));
 
 async function loadAdmin() {
@@ -5716,6 +5748,163 @@ function printBill(o) {
   f.onload = () => { try { f.contentWindow.focus(); f.contentWindow.print(); } catch {} setTimeout(() => f.remove(), 5000); };
   document.body.appendChild(f);
 }
+
+// =====================================================
+// ADS MAKER (admin: job post image for social media)
+// =====================================================
+const AD_FORMATS = { square: [1080, 1080], story: [1080, 1920], wide: [1200, 630] };
+const AD_URL = "https://tatheergraphiccomputer.com";
+const ADS_PRESETS = ["Soldier General Duty (GD)", "Soldier Clerk", "Soldier Technical", "Soldier Electrician"];
+let adLogo = null, adT = null;
+function adLoadLogo() {
+  if (adLogo) return Promise.resolve(adLogo);
+  return new Promise((res) => {
+    const src = document.querySelector(".brand img.logo") ? document.querySelector(".brand img.logo").src : "";
+    if (!src) return res(null);
+    const im = new Image();
+    im.onload = () => { adLogo = im; res(im); };
+    im.onerror = () => res(null);
+    im.src = src;
+  });
+}
+function adWrap(ctx, text, maxW) {
+  const words = String(text || "").split(/\s+/).filter(Boolean);
+  const lines = [];
+  let cur = "";
+  for (const w of words) {
+    const t2 = cur ? cur + " " + w : w;
+    if (ctx.measureText(t2).width > maxW && cur) { lines.push(cur); cur = w; }
+    else cur = t2;
+  }
+  if (cur) lines.push(cur);
+  return lines;
+}
+function adTrunc(ctx, text, maxW) {
+  const full = String(text || "");
+  let t2 = full;
+  while (t2.length > 1 && ctx.measureText(t2 + "…").width > maxW) t2 = t2.slice(0, -1);
+  return t2 === full ? full : t2 + "…";
+}
+function adRR(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+function adVal() {
+  return {
+    title: $("ad-title").value.trim(), org: $("ad-org").value.trim(), posts: $("ad-posts").value.trim(),
+    last: $("ad-last").value.trim(), edu: $("ad-edu").value.trim(), age: $("ad-age").value.trim(),
+    points: $("ad-points").value.split(/\r?\n/).map((s) => s.trim()).filter(Boolean).slice(0, 4),
+    format: $("ad-format").value, colors: $("ad-color").value.split(",")
+  };
+}
+async function drawAd() {
+  const v = adVal();
+  const [W, H] = AD_FORMATS[v.format] || AD_FORMATS.square;
+  const cv = document.getElementById("ad-canvas");
+  cv.width = W; cv.height = H;
+  const ctx = cv.getContext("2d");
+  try { await document.fonts.ready; } catch (e) {}
+  const logo = await adLoadLogo();
+  const s = W / 1080, pad = 70 * s;
+  const font = (wt, px) => `${wt} ${Math.round(px * s)}px Poppins, Arial, sans-serif`;
+  const [c1, c2] = v.colors;
+  const g = ctx.createLinearGradient(0, 0, W, H);
+  g.addColorStop(0, c1 || "#0f766e");
+  g.addColorStop(1, c2 || "#0b1220");
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = "rgba(255,255,255,.10)";
+  ctx.beginPath(); ctx.arc(W * 0.92, H * 0.10, 260 * s, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.arc(W * 0.04, H * 0.92, 220 * s, 0, Math.PI * 2); ctx.fill();
+  ctx.textBaseline = "middle"; ctx.textAlign = "left";
+
+  // header: logo + shop name + tag
+  let y = pad;
+  ctx.fillStyle = "#fff"; adRR(ctx, pad, y, 104 * s, 104 * s, 24 * s); ctx.fill();
+  if (logo) ctx.drawImage(logo, pad + 8 * s, y + 8 * s, 88 * s, 88 * s);
+  ctx.fillStyle = "#fff"; ctx.font = font("800", 40);
+  ctx.fillText(adTrunc(ctx, settings.shopName || "Tatheer Graphic & Computer", W - pad * 2 - 420 * s), pad + 130 * s, y + 42 * s);
+  ctx.font = font("500", 26); ctx.fillStyle = "#fde68a";
+  ctx.fillText("Graphic design & online services", pad + 130 * s, y + 82 * s);
+  ctx.font = font("800", 28);
+  const tag = "JOB ALERT";
+  const tw = ctx.measureText(tag).width + 44 * s;
+  ctx.fillStyle = "#f97316"; adRR(ctx, W - pad - tw, y + 24 * s, tw, 56 * s, 28 * s); ctx.fill();
+  ctx.fillStyle = "#fff"; ctx.textAlign = "center";
+  ctx.fillText(tag, W - pad - tw / 2, y + 52 * s);
+  ctx.textAlign = "left";
+
+  // title block
+  y = pad + 160 * s;
+  ctx.fillStyle = "#fde68a"; ctx.font = font("700", 34);
+  ctx.fillText("NEW VACANCY", pad, y); y += 60 * s;
+  ctx.fillStyle = "#fff"; ctx.font = font("800", 92);
+  adWrap(ctx, (v.title || "Job Title").toUpperCase(), W - pad * 2).slice(0, 3).forEach((ln) => { ctx.fillText(ln, pad, y); y += 104 * s; });
+  if (v.org) {
+    ctx.font = font("600", 40); ctx.fillStyle = "rgba(255,255,255,.92)";
+    ctx.fillText(adTrunc(ctx, v.org, W - pad * 2), pad, y); y += 70 * s;
+  }
+  y += 30 * s;
+
+  // info boxes (2 x 2)
+  const info = [["Total posts", v.posts], ["Education", v.edu], ["Age limit", v.age], ["Last date", v.last]].filter((x) => x[1]);
+  const bw = (W - pad * 2 - 24 * s) / 2, bh = 130 * s;
+  info.forEach(([k, val], i) => {
+    const bx = pad + (i % 2) * (bw + 24 * s), by = y + Math.floor(i / 2) * (bh + 20 * s);
+    ctx.fillStyle = "rgba(255,255,255,.16)"; adRR(ctx, bx, by, bw, bh, 22 * s); ctx.fill();
+    ctx.fillStyle = "#fde68a"; ctx.font = font("600", 26);
+    ctx.fillText(k.toUpperCase(), bx + 28 * s, by + 38 * s);
+    ctx.fillStyle = "#fff"; ctx.font = font("800", 40);
+    ctx.fillText(adTrunc(ctx, val, bw - 56 * s), bx + 28 * s, by + 92 * s);
+  });
+  y += Math.ceil(info.length / 2) * (bh + 20 * s) + 20 * s;
+
+  // important points
+  if (v.points.length) {
+    ctx.fillStyle = "#fff"; ctx.font = font("700", 36);
+    ctx.fillText("Important points", pad, y); y += 56 * s;
+    ctx.font = font("500", 32);
+    v.points.forEach((p) => {
+      ctx.fillStyle = "#fde68a"; ctx.beginPath(); ctx.arc(pad + 10 * s, y, 8 * s, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#fff";
+      const lines = adWrap(ctx, p, W - pad * 2 - 50 * s).slice(0, 2);
+      lines.forEach((ln, j) => ctx.fillText(ln, pad + 36 * s, y + j * 44 * s));
+      y += lines.length * 44 * s + 14 * s;
+    });
+  }
+
+  // bottom: apply button + website link
+  const btnH = 120 * s, btnY = H - pad - btnH - 70 * s;
+  ctx.fillStyle = "#f97316"; adRR(ctx, pad, btnY, W - pad * 2, btnH, 30 * s); ctx.fill();
+  ctx.fillStyle = "#fff"; ctx.textAlign = "center"; ctx.font = font("800", 50);
+  ctx.fillText("APPLY NOW", W / 2, btnY + btnH / 2);
+  ctx.font = font("600", 34);
+  ctx.fillText("Apply karein: " + AD_URL, W / 2, btnY + btnH + 52 * s);
+  ctx.textAlign = "left";
+}
+function adDownload() {
+  drawAd().then(() => {
+    const cv = document.getElementById("ad-canvas");
+    const name = "job-ad-" + (adVal().title || "post").toLowerCase().replace(/[^a-z0-9]+/g, "-") + ".png";
+    cv.toBlob((b) => {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(b);
+      a.download = name;
+      a.click();
+    }, "image/png");
+  });
+}
+document.getElementById("ad-preset").innerHTML = '<option value="">Custom (khud likhein)</option>' + ADS_PRESETS.map((p) => `<option value="${esc(p)}">${esc(p)}</option>`).join("");
+document.getElementById("ad-preset").addEventListener("change", (e) => { if (e.target.value) $("ad-title").value = e.target.value; drawAd(); });
+document.getElementById("ad-form").addEventListener("submit", (e) => e.preventDefault());
+document.getElementById("ad-form").addEventListener("input", () => { clearTimeout(adT); adT = setTimeout(drawAd, 250); });
+document.getElementById("ad-form").addEventListener("change", drawAd);
+document.getElementById("ad-make").addEventListener("click", drawAd);
+document.getElementById("ad-dl").addEventListener("click", adDownload);
 
 // ---------- start ----------
 initCvBlocks();

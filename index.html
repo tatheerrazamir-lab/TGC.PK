@@ -987,6 +987,9 @@ body.style-tech:not(.admin-mode) .rich-article{color:#e2e8f0}
 .tk-dot{width:30px;height:30px;border-radius:50%;background:#e2e8f0;display:grid;place-items:center;font-weight:800;flex-shrink:0}
 .tk-step.on .tk-dot{background:linear-gradient(135deg,var(--p1),var(--p2));color:#fff}
 
+/* ---------- REVIEWS + ACCOUNTS ---------- */
+.rv-sec{padding-top:2.4rem}
+.rv-sec .card .body p{font-style:italic;color:var(--ink2)}
 /* ---------- ANIMATION ---------- */
 html.js .rv:not(.in){opacity:0;translate:0 40px}
 .rv{transition:opacity .8s ease,translate .8s cubic-bezier(.2,.7,.2,1),transform .3s,box-shadow .3s}
@@ -1093,6 +1096,13 @@ html.js .rv:not(.in){opacity:0;translate:0 40px}
     <div class="wrap">
       <div class="adm-head rv"><span class="kicker" id="adm-phase">Phase 1</span><h2 id="adm-head">Admission Open</h2><p class="muted">Seats limited hain. Pehle apply karne wale ko pehle jagah milegi.</p></div>
       <div id="adm-cards" class="grid"></div>
+    </div>
+  </section>
+
+  <section id="rv-sec" class="sec rv-sec" hidden>
+    <div class="wrap">
+      <div class="sec-head rv"><span class="kicker">Client reviews</span><h2>What our clients say</h2></div>
+      <div id="rv-cards" class="grid"></div>
     </div>
   </section>
 
@@ -1638,6 +1648,8 @@ html.js .rv:not(.in){opacity:0;translate:0 40px}
           <button class="tab" data-tab="subs">Subscriptions</button>
           <button class="tab" data-tab="season">Season</button>
           <button class="tab" data-tab="careers">Careers</button>
+          <button class="tab" data-tab="accounts">Accounts</button>
+          <button class="tab" data-tab="reviews">Reviews</button>
           <button class="tab" data-tab="settings">Shop settings</button>
         </div>
 
@@ -1928,6 +1940,42 @@ html.js .rv:not(.in){opacity:0;translate:0 40px}
             <div style="display:flex;gap:.6rem"><button class="btn btn-main" type="submit">Save position</button><button class="btn btn-ghost" type="button" id="ca-clear">Clear</button></div>
           </form>
           <div class="panel"><h2 class="form-h">All positions</h2><div id="ca-admin" class="list"></div></div>
+        </section>
+
+        <!-- Accounts -->
+        <section data-panel="accounts" class="adm-grid" hidden>
+          <div class="panel" style="grid-column:1/-1">
+            <h2 class="form-h">Summary</h2>
+            <div class="stats" id="ac-sum"></div>
+          </div>
+          <div class="panel">
+            <h2 class="form-h">Orders and payments</h2>
+            <p class="muted" style="margin:0 0 1rem">Amount likhein, <b>Paid</b> tick karein (JazzCash aane par), aur bill print karein.</p>
+            <div id="ac-orders" class="list"></div>
+          </div>
+          <div class="panel">
+            <h2 class="form-h">Add expense</h2>
+            <form id="ex-form">
+              <label class="field">Title *<input id="ex-title" required maxlength="120" placeholder="e.g. Internet bill" /></label>
+              <label class="field">Category<select id="ex-cat"><option>Internet</option><option>Printing</option><option>Ink and paper</option><option>Electricity</option><option>Rent</option><option>Software / Tools</option><option>Transport</option><option>Other</option></select></label>
+              <div class="row2">
+                <label class="field">Amount (Rs.) *<input id="ex-amt" type="number" min="0" required /></label>
+                <label class="field">Date<input id="ex-date" type="date" /></label>
+              </div>
+              <button class="btn btn-main" type="submit">Add expense</button>
+            </form>
+            <h2 class="form-h" style="margin-top:1.4rem">Expenses</h2>
+            <div id="ex-list" class="list"></div>
+          </div>
+        </section>
+
+        <!-- Reviews -->
+        <section data-panel="reviews" class="adm-grid" hidden>
+          <div class="panel" style="grid-column:1/-1">
+            <h2 class="form-h">Customer reviews</h2>
+            <p class="muted" style="margin:0 0 1rem">Approve karein to review home page par dikhega.</p>
+            <div id="rvw-list" class="list"></div>
+          </div>
         </section>
 
         <!-- Settings -->
@@ -2973,6 +3021,8 @@ $$(".tab").forEach((t) => t.addEventListener("click", () => {
   if (adminTab === "subs") loadSubs();
   if (adminTab === "season") loadAdmSeason();
   if (adminTab === "careers") loadAdminCareers();
+  if (adminTab === "accounts") loadAccounts();
+  if (adminTab === "reviews") loadAdminReviews();
   if (adminTab === "banner") fillBannerForm();
 }));
 
@@ -5382,11 +5432,171 @@ async function trackOrder(raw) {
         <p style="margin:.2rem 0"><b>Ordered on:</b> ${fmt(o.createdAt)}</p>
         ${o.deadline ? `<p style="margin:.2rem 0"><b>Deadline:</b> ${esc(o.deadline)}</p>` : ""}
         <div class="tk-track">${cancelled ? `<p style="margin:.6rem 0 0"><b>Status:</b> ${esc(STATUS_LABEL[st] || st)}</p>` : steps}</div>
-      </div>`;
+      </div>${st === "done" ? `<div class="panel" style="margin-top:1rem"><h3 class="form-h">Rate our service</h3><form id="rv-form" data-code="${esc(o.code || code)}"><label class="field">Rating<select id="rv-rating"><option value="5">5 - Excellent</option><option value="4">4 - Good</option><option value="3">3 - Average</option><option value="2">2 - Poor</option><option value="1">1 - Bad</option></select></label><label class="field">Your review<textarea id="rv-text" rows="3" maxlength="400" required></textarea></label><button class="btn btn-main" type="submit">Submit review</button><p class="muted" style="font-size:.85rem;margin:.6rem 0 0">Aap ka review admin approval ke baad website par dikhega.</p></form></div>` : ""}`;
   } catch (err) { $("tk-result").innerHTML = ""; toast(err.message, "err"); }
 }
 document.getElementById("tk-btn").addEventListener("click", () => trackOrder($("tk-code").value));
 document.getElementById("tk-code").addEventListener("keydown", (e) => { if (e.key === "Enter") trackOrder($("tk-code").value); });
+
+// =====================================================
+// REVIEWS
+// =====================================================
+const stars = (n) => "★".repeat(Math.max(0, Math.min(5, +n || 0))) + "☆".repeat(5 - Math.max(0, Math.min(5, +n || 0)));
+async function loadPublicReviews() {
+  let list = [];
+  try {
+    const s = await getDocs(query(collection(db, "reviews"), where("status", "==", "approved")));
+    list = s.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => ms(b.createdAt) - ms(a.createdAt)).slice(0, 6);
+  } catch {}
+  const sec = document.getElementById("rv-sec");
+  if (!sec) return;
+  sec.hidden = !list.length;
+  $("rv-cards").innerHTML = list.map((r) => `
+    <article class="card"><div class="body">
+      <span class="tag">${esc(r.service || "Customer")}</span>
+      <div style="color:#f59e0b;font-size:1.25rem;letter-spacing:2px">${stars(r.rating)}</div>
+      <p>"${esc(r.text)}"</p>
+      <div class="foot"><span></span><b>${esc(r.name || "Customer")}</b></div>
+    </div></article>`).join("");
+}
+document.getElementById("tk-result").addEventListener("submit", async (e) => {
+  if (e.target.id !== "rv-form") return;
+  e.preventDefault();
+  const code = e.target.dataset.code;
+  try {
+    const s = await getDoc(doc(db, "orders", code));
+    const o = s.data() || {};
+    await addDoc(collection(db, "reviews"), {
+      name: (o.name || "Customer").split(" ")[0], service: o.service || "",
+      rating: +$("rv-rating").value, text: $("rv-text").value.trim(),
+      orderCode: code, status: "pending", createdAt: serverTimestamp()
+    });
+    e.target.innerHTML = `<p style="margin:0"><b>Thank you!</b> Aap ka review admin approval ke baad dikhega.</p>`;
+    toast("Review bhej diya gaya");
+  } catch (err) { toast(err.message || "Review save nahi hua", "err"); }
+});
+
+// Admin: reviews
+async function loadAdminReviews() {
+  let list = [];
+  try {
+    list = (await getDocs(collection(db, "reviews"))).docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => ms(b.createdAt) - ms(a.createdAt));
+  } catch (err) { toast(err.message, "err"); }
+  $("rvw-list").innerHTML = list.length ? list.map((r) => `
+    <div class="item"><div class="top"><div><strong>${esc(r.name)}</strong> · <small>${esc(r.service || "")}${r.orderCode ? " · " + esc(r.orderCode) : ""}</small><br/><span style="color:#f59e0b">${stars(r.rating)}</span><p style="margin:.3rem 0 0">${esc(r.text)}</p></div>
+      <span class="badge ${r.status === "approved" ? "on" : "new"}">${r.status === "approved" ? "Live" : "Pending"}</span></div>
+      <div class="acts">
+        <button class="btn btn-ghost btn-sm" data-rvtog="${esc(r.id)}">${r.status === "approved" ? "Hide" : "Approve"}</button>
+        <button class="btn btn-del btn-sm" data-rvdel="${esc(r.id)}">Delete</button>
+      </div></div>`).join("") : `<p class="empty">Abhi koi review nahi.</p>`;
+}
+document.getElementById("rvw-list").addEventListener("click", async (e) => {
+  const tg = e.target.closest("[data-rvtog]"), dl = e.target.closest("[data-rvdel]");
+  try {
+    if (tg) {
+      const s = await getDoc(doc(db, "reviews", tg.dataset.rvtog));
+      await updateDoc(doc(db, "reviews", tg.dataset.rvtog), { status: s.data().status === "approved" ? "pending" : "approved" });
+    }
+    if (dl) { if (!confirm("Ye review delete karni hai?")) return; await deleteDoc(doc(db, "reviews", dl.dataset.rvdel)); }
+    loadAdminReviews(); loadPublicReviews();
+  } catch (err) { toast(err.message, "err"); }
+});
+
+// =====================================================
+// ACCOUNTS (payments, expenses, balance, bill)
+// =====================================================
+const parsePrice = (p) => { const m = String(p || "").replace(/,/g, "").match(/\d+/); return m ? +m[0] : 0; };
+const rs = (n) => "Rs. " + Number(n || 0).toLocaleString("en-PK");
+let acOrders = [];
+async function loadAccounts() {
+  let ords = [], exps = [];
+  try {
+    ords = (await getDocs(collection(db, "orders"))).docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => ms(b.createdAt) - ms(a.createdAt));
+    exps = (await getDocs(collection(db, "expenses"))).docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => ms(b.createdAt) - ms(a.createdAt));
+  } catch (err) { toast(err.message, "err"); }
+  acOrders = ords;
+  const live = ords.filter((o) => !["can", "cancel", "cancelled"].includes(o.status));
+  const amt = (o) => +(o.amount ?? parsePrice((liveServices().find((s) => s.id === o.serviceId) || {}).price)) || 0;
+  const received = ords.filter((o) => o.paid).reduce((s, o) => s + amt(o), 0);
+  const pending = live.filter((o) => !o.paid).reduce((s, o) => s + amt(o), 0);
+  const spent = exps.reduce((s, e) => s + (+e.amount || 0), 0);
+  $("ac-sum").innerHTML = [["Received (paid)", rs(received)], ["Pending (unpaid)", rs(pending)], ["Expenses", rs(spent)], ["Balance", rs(received - spent)]]
+    .map(([k, v]) => `<div class="stat"><span>${k}</span><strong>${v}</strong></div>`).join("");
+  $("ac-orders").innerHTML = ords.length ? ords.map((o) => `
+    <div class="item"><div class="top"><div><strong>${esc(o.name || "")}</strong><br/><small>${o.code ? `<b>${esc(o.code)}</b> · ` : ""}${esc(o.service || "")} · ${fmt(o.createdAt)}</small></div>
+      <span class="badge ${o.paid ? "on" : "new"}">${o.paid ? "Paid" : "Unpaid"}</span></div>
+      <div class="acts" style="align-items:flex-end">
+        <label class="field" style="margin:0;min-width:150px">Amount (Rs.)<input type="number" min="0" value="${amt(o)}" data-amt="${esc(o.id)}" style="padding:.5rem .8rem" /></label>
+        <label style="display:flex;gap:.4rem;align-items:center;font-weight:600"><input type="checkbox" data-paid="${esc(o.id)}" ${o.paid ? "checked" : ""} style="width:auto;margin:0" /> Paid</label>
+        <button class="btn btn-ghost btn-sm" data-bill="${esc(o.id)}">Print bill</button>
+      </div></div>`).join("") : `<p class="empty">Abhi koi order nahi.</p>`;
+  $("ex-list").innerHTML = exps.length ? exps.map((e) => `
+    <div class="item"><div class="top"><div><strong>${esc(e.title)}</strong><br/><small>${esc(e.category || "")} · ${esc(e.date || "")}</small></div>
+      <span class="badge off">${rs(e.amount)}</span></div>
+      <div class="acts"><button class="btn btn-del btn-sm" data-exdel="${esc(e.id)}">Delete</button></div></div>`).join("") : `<p class="empty">Abhi koi expense nahi.</p>`;
+}
+document.getElementById("ac-orders").addEventListener("change", async (e) => {
+  try {
+    if (e.target.dataset.amt) await updateDoc(doc(db, "orders", e.target.dataset.amt), { amount: +e.target.value || 0 });
+    if (e.target.dataset.paid) await updateDoc(doc(db, "orders", e.target.dataset.paid), { paid: e.target.checked, paidAt: e.target.checked ? serverTimestamp() : null });
+    loadAccounts();
+  } catch (err) { toast(err.message, "err"); }
+});
+document.getElementById("ac-orders").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-bill]");
+  if (!b) return;
+  const o = acOrders.find((x) => x.id === b.dataset.bill);
+  if (o) printBill(o);
+});
+document.getElementById("ex-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  try {
+    await addDoc(collection(db, "expenses"), {
+      title: $("ex-title").value.trim(), category: $("ex-cat").value, amount: +$("ex-amt").value || 0,
+      date: $("ex-date").value || "", createdAt: serverTimestamp()
+    });
+    e.target.reset();
+    toast("Expense add ho gaya");
+    loadAccounts();
+  } catch (err) { toast(err.message || "Kuch ghalat ho gaya", "err"); }
+});
+document.getElementById("ex-list").addEventListener("click", async (e) => {
+  const b = e.target.closest("[data-exdel]");
+  if (!b) return;
+  if (!confirm("Ye expense delete karni hai?")) return;
+  await deleteDoc(doc(db, "expenses", b.dataset.exdel));
+  loadAccounts();
+});
+function printBill(o) {
+  const amount = +(o.amount ?? parsePrice((liveServices().find((s) => s.id === o.serviceId) || {}).price)) || 0;
+  const shop = settings.shopName || "Tatheer Graphic & Computer";
+  const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>Bill ${esc(o.code || "")}</title><style>
+    @page{size:A4;margin:14mm}body{font-family:Arial,Helvetica,sans-serif;color:#111;margin:0}
+    .top{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #0f766e;padding-bottom:10px}
+    h1{margin:0;font-size:22pt;color:#0f766e}.muted{color:#555;font-size:10pt}
+    table{width:100%;border-collapse:collapse;margin-top:18px}th,td{border:1px solid #d1d5db;padding:9px 10px;text-align:left;font-size:11pt}
+    th{background:#ecfdf5}.right{text-align:right}.total td{font-weight:800;font-size:13pt}
+    .badge{display:inline-block;padding:4px 12px;border-radius:999px;font-weight:700;font-size:10pt}
+    .paid{background:#dcfce7;color:#166534}.unpaid{background:#fef3c7;color:#92400e}
+    .foot{margin-top:40px;font-size:9.5pt;color:#555;text-align:center}
+  </style></head><body>
+    <div class="top"><div><h1>${esc(shop)}</h1><div class="muted">Graphic design, printing and online services<br/>${esc(settings.phone || "03193833546")}</div></div>
+      <div style="text-align:right"><b style="font-size:13pt">BILL</b><div class="muted">Bill no: ${esc(o.code || o.id)}<br/>Date: ${esc(fmt(o.createdAt))}</div></div></div>
+    <p style="margin:18px 0 4px"><b>Customer:</b> ${esc(o.name || "")}</p>
+    <p style="margin:0 0 4px"><b>Phone:</b> ${esc(o.phone || "")}</p>
+    <table><thead><tr><th>Service</th><th class="right">Amount</th></tr></thead>
+      <tbody><tr><td>${esc(o.service || "")}${o.quantity ? " (Qty: " + esc(o.quantity) + ")" : ""}</td><td class="right">${rs(amount)}</td></tr>
+      <tr class="total"><td class="right">Total</td><td class="right">${rs(amount)}</td></tr></tbody></table>
+    <p style="margin:18px 0 0">Payment status: <span class="badge ${o.paid ? "paid" : "unpaid"}">${o.paid ? "PAID" : "UNPAID"}</span></p>
+    <p class="muted" style="margin-top:8px">Payment method: JazzCash 0319 3833546 (Tatheer Raza)</p>
+    <div class="foot">Thank you for choosing ${esc(shop)}.</div>
+  </body></html>`;
+  const f = document.createElement("iframe");
+  f.style.cssText = "position:fixed;right:0;bottom:0;width:0;height:0;border:0";
+  f.srcdoc = html;
+  f.onload = () => { try { f.contentWindow.focus(); f.contentWindow.print(); } catch {} setTimeout(() => f.remove(), 5000); };
+  document.body.appendChild(f);
+}
 
 // ---------- start ----------
 initCvBlocks();
@@ -5399,6 +5609,7 @@ loadNews();
 loadAdmissions();
 loadSeason();
 loadStyle();
+loadPublicReviews();
 Promise.resolve(loadCatalog()).then(renderAdmissions);
 loadPublicContent();
 revealNow();

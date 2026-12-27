@@ -1018,7 +1018,7 @@ html.js .rv:not(.in){opacity:0;translate:0 40px}
 <!-- GOOGLE ADSENSE: AdSense se mila hua poora code yahan paste karein (is marker ke neeche, <!-- GOOGLE ANALYTICS -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-E8JHM8903G"></script>
 <script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-E8JHM8903G');</script>
-</head> 
+</head> se pehle) -->
 </head>
 <body>
 
@@ -1452,6 +1452,7 @@ html.js .rv:not(.in){opacity:0;translate:0 40px}
         </div>
       </div>
       <div id="tk-result" style="margin-top:1.4rem"></div>
+      <div id="my-orders" style="margin-top:1.4rem"></div>
     </div>
   </section>
 </main>
@@ -2930,10 +2931,14 @@ $("order-form").addEventListener("submit", async (e) => {
       quantity: $("o-qty").value.trim(),
       details: $("o-details").value.trim(),
       status: "new",
+      uid: (auth.currentUser && isGoogle(auth.currentUser)) ? auth.currentUser.uid : "",
+      userEmail: (auth.currentUser && isGoogle(auth.currentUser)) ? (auth.currentUser.email || "") : "",
       createdAt: serverTimestamp()
     });
-    if (!$("o-code")) $("o-done").insertAdjacentHTML("afterbegin", '<p style="margin:0 0 .6rem">Your order tracking code: <b id="o-code" style="font-family:monospace;font-size:1.15rem;letter-spacing:1px"></b><br/><small>Save this code. Use it on the <a href="#track">Track Order</a> page.</small></p>');
-    $("o-code").textContent = code;
+    const oldBox = document.getElementById("o-code-box");
+    if (oldBox) oldBox.remove();
+    document.getElementById("o-done").insertAdjacentHTML("afterbegin",
+      `<p id="o-code-box" style="margin:0 0 .6rem">Your order tracking code: <b style="font-family:monospace;font-size:1.15rem;letter-spacing:1px">${esc(code)}</b><br/><small>Save this code. Use it on the <a href="#track">Track Order</a> page.</small></p>`);
     $("o-done").hidden = false;
     $("o-done").querySelector("[data-wa]").href = waLink(settings.whatsapp, `Hi, I placed an order for ${$("o-service").selectedOptions[0]?.text || "a service"}. My name is ${$("o-name").value.trim()}.`);
     notifyOwner(orderAlertText());
@@ -3017,6 +3022,7 @@ function route() {
   if (page === "cv") loadCvFromStore();
   if (page === "blog") loadBlog();
   if (page === "careers") loadCareers();
+  if (page === "track") loadMyOrders();
   if (page === "blogpost") showBlogPost(decodeURIComponent(path.slice(5)));
   if (page === "jobpost") showDetail("jobs", decodeURIComponent(path.slice(4)));
   if (page === "schemepost") showDetail("posts", decodeURIComponent(path.slice(7)));
@@ -3679,6 +3685,7 @@ onAuthStateChanged(auth, (u) => {
   $("g-signin").hidden = g;
   $("u-box").hidden = !g;
   if (g) { $("u-name").textContent = u.displayName || u.email; saveUser(u); refreshPhotoAccess(); }
+  if (!$("p-track").hidden) loadMyOrders();
 });
 $("g-signin").addEventListener("click", async () => {
   try { await signInWithPopup(auth, gProvider); toast("Signed in"); }
@@ -5525,6 +5532,34 @@ document.getElementById("tk-code").addEventListener("keydown", (e) => { if (e.ke
 // =====================================================
 // REVIEWS
 // =====================================================
+async function loadMyOrders() {
+  const box = document.getElementById("my-orders");
+  if (!box) return;
+  const u = auth.currentUser;
+  if (!u || !isGoogle(u)) {
+    box.innerHTML = `<div class="panel"><p class="muted" style="margin:0 0 .8rem">Google se sign in karein to aap ke sare orders yahan dikhein ge.</p><button class="btn btn-main btn-sm" type="button" data-gsignin>Sign in with Google</button></div>`;
+    return;
+  }
+  box.innerHTML = `<p class="muted">Aap ke orders load ho rahe hain...</p>`;
+  try {
+    const snap = await getDocs(query(collection(db, "orders"), where("uid", "==", u.uid)));
+    const list = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => ms(b.createdAt) - ms(a.createdAt));
+    box.innerHTML = list.length
+      ? `<div class="panel"><h3 class="form-h">Aap ke orders</h3>` + list.map((o) => `
+          <div class="item" style="margin-bottom:.6rem"><div class="top"><div><strong>${esc(o.service || "")}</strong><br/><small>${esc(o.code || o.id)} · ${fmt(o.createdAt)}</small></div>
+          <button class="btn btn-ghost btn-sm" type="button" data-mytrack="${esc(o.code || o.id)}">View status</button></div></div>`).join("") + `</div>`
+      : `<div class="panel"><p class="empty" style="margin:0">Abhi aap ka koi order nahi.</p></div>`;
+  } catch (err) {
+    box.innerHTML = `<p class="err">Orders load nahi hue: ${esc(err.message)}</p>`;
+  }
+}
+document.getElementById("my-orders").addEventListener("click", (e) => {
+  if (e.target.closest("[data-gsignin]")) { $("g-signin").click(); return; }
+  const b = e.target.closest("[data-mytrack]");
+  if (!b) return;
+  $("tk-code").value = b.dataset.mytrack;
+  trackOrder(b.dataset.mytrack);
+});
 const stars = (n) => "★".repeat(Math.max(0, Math.min(5, +n || 0))) + "☆".repeat(5 - Math.max(0, Math.min(5, +n || 0)));
 async function loadPublicReviews() {
   let list = [];

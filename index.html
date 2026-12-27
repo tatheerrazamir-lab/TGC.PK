@@ -2068,7 +2068,6 @@ html.js .rv:not(.in){opacity:0;translate:0 40px}
           <form id="ad-form" class="panel fx">
             <h2 class="form-h">Ads maker (job post image)</h2>
             <p class="muted" style="margin:0 0 1rem">Form bharein, preview dekhein, phir PNG download karke Instagram, TikTok, WhatsApp ya Facebook par upload karein. Logo aur website ka link khud lag jata hai.</p>
-            <label class="field">Preset job title (Army)<select id="ad-preset"></select></label>
             <label class="field">Job title *<input id="ad-title" maxlength="80" /></label>
             <label class="field">Organization<input id="ad-org" maxlength="60" value="Pakistan Army" /></label>
             <div class="row2">
@@ -2081,7 +2080,7 @@ html.js .rv:not(.in){opacity:0;translate:0 40px}
             </div>
             <label class="field">Important points (ek line mein ek, max 4)<textarea id="ad-points" rows="3" maxlength="300" placeholder="Online apply karein&#10;Form fee: as per notification"></textarea></label>
             <div class="row2">
-              <label class="field">Format<select id="ad-format"><option value="square">Instagram / Facebook post (1080 x 1080)</option><option value="story">Story / TikTok / Status (1080 x 1920)</option><option value="wide">Link preview (1200 x 630)</option></select></label>
+              <label class="field">Format<select id="ad-format"><option value="square">Instagram / Facebook post (1080 x 1080)</option><option value="story">Story / TikTok / Status (1080 x 1920)</option></select></label>
               <label class="field">Colours<select id="ad-color"><option value="#0f766e,#0b1220">Teal</option><option value="#14532d,#0b1220">Green</option><option value="#1e3a8a,#0b1220">Royal Blue</option><option value="#7c2d12,#0b1220">Maroon</option></select></label>
             </div>
             <div class="acts-row"><button id="ad-make" class="btn btn-main" type="button">Make preview</button><button id="ad-dl" class="btn btn-ghost" type="button">Download PNG</button></div>
@@ -5752,19 +5751,18 @@ function printBill(o) {
 // =====================================================
 // ADS MAKER (admin: job post image for social media)
 // =====================================================
-const AD_FORMATS = { square: [1080, 1080], story: [1080, 1920], wide: [1200, 630] };
+const AD_FORMATS = { square: [1080, 1080], story: [1080, 1920] };
 const AD_URL = "https://tatheergraphiccomputer.com";
-const ADS_PRESETS = ["Soldier General Duty (GD)", "Soldier Clerk", "Soldier Technical", "Soldier Electrician"];
 let adLogo = null, adT = null;
 function adLoadLogo() {
   if (adLogo) return Promise.resolve(adLogo);
   return new Promise((res) => {
-    const src = document.querySelector(".brand img.logo") ? document.querySelector(".brand img.logo").src : "";
-    if (!src) return res(null);
+    const el = document.querySelector(".brand img.logo");
+    if (!el || !el.src) return res(null);
     const im = new Image();
     im.onload = () => { adLogo = im; res(im); };
     im.onerror = () => res(null);
-    im.src = src;
+    im.src = el.src;
   });
 }
 function adWrap(ctx, text, maxW) {
@@ -5798,9 +5796,37 @@ function adVal() {
   return {
     title: $("ad-title").value.trim(), org: $("ad-org").value.trim(), posts: $("ad-posts").value.trim(),
     last: $("ad-last").value.trim(), edu: $("ad-edu").value.trim(), age: $("ad-age").value.trim(),
-    points: $("ad-points").value.split(/\r?\n/).map((s) => s.trim()).filter(Boolean).slice(0, 4),
+    points: $("ad-points").value.split(/\r?\n/).map((x) => x.trim()).filter(Boolean).slice(0, 4),
     format: $("ad-format").value, colors: $("ad-color").value.split(",")
   };
+}
+function adInfo(v) {
+  return [["Total posts", v.posts], ["Education", v.edu], ["Age limit", v.age], ["Last date", v.last]].filter((x) => x[1]);
+}
+// Zones (in 1080px units): header 0-150, content 190..(H-220), button at H-180, link below it
+function adLayout(ctx, v, s, W, H) {
+  const pad = 70 * s;
+  const headEnd = pad + 160 * s;
+  const botTop = H - pad - 220 * s;
+  const avail = botTop - headEnd - 40 * s;
+  const info = adInfo(v);
+  const boxH = 104 * s;
+  const boxBlock = info.length ? boxH : 0;
+  const titleText = (v.title || "Job Title").toUpperCase();
+  for (let fs = 100; fs >= 60; fs -= 4) {
+    for (let pts = v.points.length; pts >= 0; pts--) {
+      ctx.font = `800 ${Math.round(fs * s)}px Poppins, Arial, sans-serif`;
+      const lines = adWrap(ctx, titleText, W - pad * 2);
+      if (lines.length > 3) continue;
+      const titleH = lines.length * fs * s * 1.12;
+      const total = 50 * s + titleH + (v.org ? 56 * s : 0) + 36 * s + boxBlock + (pts ? 88 * s + pts * 56 * s : 0);
+      if (total <= avail) {
+        return { fs, lines, pts, info, boxH, boxBlock, total, start: headEnd + 40 * s + (avail - total) / 2 };
+      }
+    }
+  }
+  ctx.font = `800 ${Math.round(60 * s)}px Poppins, Arial, sans-serif`;
+  return { fs: 60, lines: adWrap(ctx, titleText, W - pad * 2).slice(0, 3), pts: 0, info, boxH, boxBlock: boxH, total: 0, start: headEnd + 40 * s };
 }
 async function drawAd() {
   const v = adVal();
@@ -5813,78 +5839,89 @@ async function drawAd() {
   const s = W / 1080, pad = 70 * s;
   const font = (wt, px) => `${wt} ${Math.round(px * s)}px Poppins, Arial, sans-serif`;
   const [c1, c2] = v.colors;
+  ctx.textAlign = "left"; ctx.textBaseline = "top";
+
+  // background
   const g = ctx.createLinearGradient(0, 0, W, H);
   g.addColorStop(0, c1 || "#0f766e");
   g.addColorStop(1, c2 || "#0b1220");
   ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-  ctx.fillStyle = "rgba(255,255,255,.10)";
-  ctx.beginPath(); ctx.arc(W * 0.92, H * 0.10, 260 * s, 0, Math.PI * 2); ctx.fill();
-  ctx.beginPath(); ctx.arc(W * 0.04, H * 0.92, 220 * s, 0, Math.PI * 2); ctx.fill();
-  ctx.textBaseline = "middle"; ctx.textAlign = "left";
+  ctx.fillStyle = "rgba(255,255,255,.07)";
+  ctx.beginPath(); ctx.arc(W * 0.95, H * 0.08, 300 * s, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.arc(W * 0.02, H * 0.95, 260 * s, 0, Math.PI * 2); ctx.fill();
 
-  // header: logo + shop name + tag
-  let y = pad;
-  ctx.fillStyle = "#fff"; adRR(ctx, pad, y, 104 * s, 104 * s, 24 * s); ctx.fill();
-  if (logo) ctx.drawImage(logo, pad + 8 * s, y + 8 * s, 88 * s, 88 * s);
-  ctx.fillStyle = "#fff"; ctx.font = font("800", 40);
-  ctx.fillText(adTrunc(ctx, settings.shopName || "Tatheer Graphic & Computer", W - pad * 2 - 420 * s), pad + 130 * s, y + 42 * s);
-  ctx.font = font("500", 26); ctx.fillStyle = "#fde68a";
-  ctx.fillText("Graphic design & online services", pad + 130 * s, y + 82 * s);
-  ctx.font = font("800", 28);
+  // header: logo, shop name, JOB ALERT tag, divider
+  ctx.fillStyle = "#fff"; adRR(ctx, pad, pad, 104 * s, 104 * s, 24 * s); ctx.fill();
+  if (logo) ctx.drawImage(logo, pad + 8 * s, pad + 8 * s, 88 * s, 88 * s);
   const tag = "JOB ALERT";
-  const tw = ctx.measureText(tag).width + 44 * s;
-  ctx.fillStyle = "#f97316"; adRR(ctx, W - pad - tw, y + 24 * s, tw, 56 * s, 28 * s); ctx.fill();
-  ctx.fillStyle = "#fff"; ctx.textAlign = "center";
-  ctx.fillText(tag, W - pad - tw / 2, y + 52 * s);
-  ctx.textAlign = "left";
+  ctx.font = font("800", 26);
+  const tw = ctx.measureText(tag).width + 48 * s;
+  const tagX = W - pad - tw;
+  ctx.fillStyle = "#f97316"; adRR(ctx, tagX, pad + 26 * s, tw, 52 * s, 26 * s); ctx.fill();
+  ctx.fillStyle = "#fff"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.fillText(tag, tagX + tw / 2, pad + 52 * s);
+  ctx.textAlign = "left"; ctx.textBaseline = "top";
+  ctx.fillStyle = "#fff"; ctx.font = font("800", 36);
+  ctx.fillText(adTrunc(ctx, settings.shopName || "Tatheer Graphic & Computer", tagX - (pad + 128 * s) - 30 * s), pad + 128 * s, pad + 36 * s);
+  ctx.font = font("500", 24); ctx.fillStyle = "#fde68a";
+  ctx.fillText("Graphic design & online services", pad + 128 * s, pad + 82 * s);
+  ctx.fillStyle = "rgba(255,255,255,.25)"; ctx.fillRect(pad, pad + 150 * s, W - pad * 2, 2 * s);
 
-  // title block
-  y = pad + 160 * s;
-  ctx.fillStyle = "#fde68a"; ctx.font = font("700", 34);
-  ctx.fillText("NEW VACANCY", pad, y); y += 60 * s;
-  ctx.fillStyle = "#fff"; ctx.font = font("800", 92);
-  adWrap(ctx, (v.title || "Job Title").toUpperCase(), W - pad * 2).slice(0, 3).forEach((ln) => { ctx.fillText(ln, pad, y); y += 104 * s; });
+  // content
+  const L = adLayout(ctx, v, s, W, H);
+  let y = L.start;
+  ctx.fillStyle = "#fde68a"; ctx.font = font("700", 28);
+  ctx.fillText("NEW VACANCY", pad, y);
+  y += 50 * s;
+  ctx.fillStyle = "#fff"; ctx.font = font("800", L.fs);
+  const lh = L.fs * s * 1.12;
+  L.lines.forEach((ln) => { ctx.fillText(ln, pad, y); y += lh; });
   if (v.org) {
-    ctx.font = font("600", 40); ctx.fillStyle = "rgba(255,255,255,.92)";
-    ctx.fillText(adTrunc(ctx, v.org, W - pad * 2), pad, y); y += 70 * s;
+    ctx.font = font("600", 36); ctx.fillStyle = "rgba(255,255,255,.9)";
+    ctx.fillText(adTrunc(ctx, v.org, W - pad * 2), pad, y + 2 * s);
+    y += 56 * s;
   }
-  y += 30 * s;
+  ctx.fillStyle = "#f97316"; adRR(ctx, pad, y + 4 * s, 120 * s, 8 * s, 4 * s); ctx.fill();
+  y += 36 * s;
 
-  // info boxes (2 x 2)
-  const info = [["Total posts", v.posts], ["Education", v.edu], ["Age limit", v.age], ["Last date", v.last]].filter((x) => x[1]);
-  const bw = (W - pad * 2 - 24 * s) / 2, bh = 130 * s;
-  info.forEach(([k, val], i) => {
-    const bx = pad + (i % 2) * (bw + 24 * s), by = y + Math.floor(i / 2) * (bh + 20 * s);
-    ctx.fillStyle = "rgba(255,255,255,.16)"; adRR(ctx, bx, by, bw, bh, 22 * s); ctx.fill();
-    ctx.fillStyle = "#fde68a"; ctx.font = font("600", 26);
-    ctx.fillText(k.toUpperCase(), bx + 28 * s, by + 38 * s);
-    ctx.fillStyle = "#fff"; ctx.font = font("800", 40);
-    ctx.fillText(adTrunc(ctx, val, bw - 56 * s), bx + 28 * s, by + 92 * s);
-  });
-  y += Math.ceil(info.length / 2) * (bh + 20 * s) + 20 * s;
+  // info boxes in one row
+  const n = L.info.length;
+  if (n) {
+    const gap = 16 * s, bw = (W - pad * 2 - gap * (n - 1)) / n;
+    L.info.forEach(([k, val], i) => {
+      const bx = pad + i * (bw + gap);
+      ctx.fillStyle = "rgba(255,255,255,.16)"; adRR(ctx, bx, y, bw, L.boxH, 20 * s); ctx.fill();
+      ctx.fillStyle = "#fde68a"; ctx.font = font("600", 20);
+      ctx.fillText(adTrunc(ctx, k.toUpperCase(), bw - 30 * s), bx + 18 * s, y + 18 * s);
+      ctx.fillStyle = "#fff"; ctx.font = font("800", 30);
+      ctx.fillText(adTrunc(ctx, val, bw - 30 * s), bx + 18 * s, y + 52 * s);
+    });
+    y += L.boxBlock;
+  }
 
-  // important points
-  if (v.points.length) {
-    ctx.fillStyle = "#fff"; ctx.font = font("700", 36);
-    ctx.fillText("Important points", pad, y); y += 56 * s;
-    ctx.font = font("500", 32);
-    v.points.forEach((p) => {
-      ctx.fillStyle = "#fde68a"; ctx.beginPath(); ctx.arc(pad + 10 * s, y, 8 * s, 0, Math.PI * 2); ctx.fill();
+  // points (one line each)
+  if (L.pts) {
+    y += 36 * s;
+    ctx.fillStyle = "#fff"; ctx.font = font("700", 32);
+    ctx.fillText("Important points", pad, y);
+    y += 52 * s;
+    ctx.font = font("500", 30);
+    v.points.slice(0, L.pts).forEach((p) => {
+      ctx.fillStyle = "#fde68a"; ctx.beginPath(); ctx.arc(pad + 9 * s, y + 16 * s, 7 * s, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = "#fff";
-      const lines = adWrap(ctx, p, W - pad * 2 - 50 * s).slice(0, 2);
-      lines.forEach((ln, j) => ctx.fillText(ln, pad + 36 * s, y + j * 44 * s));
-      y += lines.length * 44 * s + 14 * s;
+      ctx.fillText(adTrunc(ctx, p, W - pad * 2 - 40 * s), pad + 36 * s, y);
+      y += 56 * s;
     });
   }
 
-  // bottom: apply button + website link
-  const btnH = 120 * s, btnY = H - pad - btnH - 70 * s;
-  ctx.fillStyle = "#f97316"; adRR(ctx, pad, btnY, W - pad * 2, btnH, 30 * s); ctx.fill();
-  ctx.fillStyle = "#fff"; ctx.textAlign = "center"; ctx.font = font("800", 50);
+  // footer: button and website link
+  const btnH = 100 * s, btnY = H - pad - 180 * s;
+  ctx.fillStyle = "#f97316"; adRR(ctx, pad, btnY, W - pad * 2, btnH, 26 * s); ctx.fill();
+  ctx.fillStyle = "#fff"; ctx.font = font("800", 46); ctx.textAlign = "center"; ctx.textBaseline = "middle";
   ctx.fillText("APPLY NOW", W / 2, btnY + btnH / 2);
-  ctx.font = font("600", 34);
-  ctx.fillText("Apply karein: " + AD_URL, W / 2, btnY + btnH + 52 * s);
-  ctx.textAlign = "left";
+  ctx.font = font("600", 30);
+  ctx.fillText("Apply karein: " + AD_URL, W / 2, btnY + btnH + 46 * s);
+  ctx.textAlign = "left"; ctx.textBaseline = "top";
 }
 function adDownload() {
   drawAd().then(() => {
@@ -5898,8 +5935,6 @@ function adDownload() {
     }, "image/png");
   });
 }
-document.getElementById("ad-preset").innerHTML = '<option value="">Custom (khud likhein)</option>' + ADS_PRESETS.map((p) => `<option value="${esc(p)}">${esc(p)}</option>`).join("");
-document.getElementById("ad-preset").addEventListener("change", (e) => { if (e.target.value) $("ad-title").value = e.target.value; drawAd(); });
 document.getElementById("ad-form").addEventListener("submit", (e) => e.preventDefault());
 document.getElementById("ad-form").addEventListener("input", () => { clearTimeout(adT); adT = setTimeout(drawAd, 250); });
 document.getElementById("ad-form").addEventListener("change", drawAd);

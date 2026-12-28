@@ -1285,6 +1285,24 @@ html.js .rv:not(.in){opacity:0;translate:0 40px}
         <div class="row2"><label class="field">Phone *<input id="cv-phone" type="tel" /></label><label class="field">Email *<input id="cv-email" type="email" /></label></div>
         <div class="row2"><label class="field">Address<input id="cv-address" type="text" /></label><label class="field">Website<input id="cv-web" type="text" /></label></div>
         <label class="field">Photo (optional)<input id="cv-photo" type="file" accept="image/*" /></label>
+        <div id="cv-photo-tools" class="cv-block" hidden>
+          <b>Photo adjust karein</b>
+          <div class="row2">
+            <label class="field">Zoom (bada / chhota)<input id="cv-ph-zoom" type="range" min="100" max="300" value="100" /></label>
+            <label class="field">Brightness (roshni)<input id="cv-ph-b" type="range" min="60" max="140" value="100" /></label>
+          </div>
+          <div class="row2">
+            <label class="field">Left / Right<input id="cv-ph-x" type="range" min="-50" max="50" value="0" /></label>
+            <label class="field">Up / Down<input id="cv-ph-y" type="range" min="-50" max="50" value="0" /></label>
+          </div>
+          <div class="acts-row" style="align-items:center">
+            <img id="cv-photo-prev" alt="" style="width:90px;height:90px;object-fit:cover;border-radius:12px;border:1px solid #e2e8f0" />
+            <button type="button" class="btn btn-ghost btn-sm" data-rot>Rotate 90&deg;</button>
+            <button type="button" class="btn btn-ghost btn-sm" data-reset>Reset</button>
+            <button type="button" class="btn btn-del btn-sm" data-remove>Remove photo</button>
+          </div>
+          <p class="muted" style="font-size:.8rem;margin:.6rem 0 0">Chehra frame ke beech mein laane ke liye zoom aur move karein. Preview dekh kar hi save karein.</p>
+        </div>
         <div class="fsec"><span class="fnum">2</span><h3>Profile</h3></div>
         <label class="field">About you<textarea id="cv-profile" rows="4" placeholder="Short professional summary"></textarea></label>
         <div class="fsec"><span class="fnum">3</span><h3>Work experience</h3></div>
@@ -3895,7 +3913,7 @@ function fillCv(d) {
   set("cv-r-name", (d.ref || {}).name); set("cv-r-role", (d.ref || {}).role); set("cv-r-phone", (d.ref || {}).phone); set("cv-r-email", (d.ref || {}).email);
   $("cv-exp-list").innerHTML = (d.exp && d.exp.length ? d.exp : [{}]).map(cvExpBlock).join("");
   $("cv-edu-list").innerHTML = (d.edu && d.edu.length ? d.edu : [{}]).map(cvEduBlock).join("");
-  cvPhoto = d.photo || ""; cvColor = d.color || cvColor; cvTpl = +d.template || 1;
+  cvPhoto = d.photo || ""; cvSetPhotoRaw(d.photo || "", true); cvColor = d.color || cvColor; cvTpl = +d.template || 1;
   renderCvTpl(); renderCvColors(); refreshCv();
 }
 function initCvBlocks() {
@@ -4056,11 +4074,74 @@ document.getElementById("cv-colors").addEventListener("click", (e) => {
 });
 let cvTimer;
 document.getElementById("cv-form").addEventListener("input", () => { clearTimeout(cvTimer); cvTimer = setTimeout(refreshCv, 250); });
+// ---- CV photo: adjustable crop (square), saved baked into the photo ----
+let cvPhotoRaw = "", cvRawImg = null;
+let cvAdj = { zoom: 1, x: 0, y: 0, b: 100, rot: 0 };
+function cvShowTools(on) { const el = document.getElementById("cv-photo-tools"); if (el) el.hidden = !on; }
+function cvSyncSliders() {
+  $("cv-ph-zoom").value = Math.round(cvAdj.zoom * 100);
+  $("cv-ph-b").value = cvAdj.b;
+  $("cv-ph-x").value = cvAdj.x;
+  $("cv-ph-y").value = cvAdj.y;
+}
+async function cvSetPhotoRaw(dataUrl, keepBaked) {
+  cvPhotoRaw = dataUrl || "";
+  cvAdj = { zoom: 1, x: 0, y: 0, b: 100, rot: 0 };
+  cvSyncSliders();
+  if (!dataUrl) {
+    cvRawImg = null; cvPhoto = "";
+    cvShowTools(false);
+    $("cv-photo-prev").removeAttribute("src");
+    refreshCv();
+    return;
+  }
+  cvRawImg = await loadImg(dataUrl);
+  cvShowTools(true);
+  if (keepBaked) { $("cv-photo-prev").src = cvPhoto || dataUrl; refreshCv(); }
+  else cvBake();
+}
+function cvBake() {
+  if (!cvRawImg) return;
+  const N = 600, c = document.createElement("canvas");
+  c.width = N; c.height = N;
+  const x = c.getContext("2d");
+  x.fillStyle = "#fff"; x.fillRect(0, 0, N, N);
+  const im = cvRawImg, iw = im.naturalWidth, ih = im.naturalHeight;
+  const rot = cvAdj.rot, swap = rot % 180 !== 0;
+  const w0 = swap ? ih : iw, h0 = swap ? iw : ih;
+  const base = Math.max(N / w0, N / h0) * cvAdj.zoom;
+  const maxX = Math.max(0, (w0 * base - N) / 2), maxY = Math.max(0, (h0 * base - N) / 2);
+  const ox = (cvAdj.x / 50) * maxX, oy = (cvAdj.y / 50) * maxY;
+  x.filter = `brightness(${cvAdj.b}%)`;
+  x.translate(N / 2 + ox, N / 2 + oy);
+  x.rotate(rot * Math.PI / 180);
+  x.drawImage(im, -iw * base / 2, -ih * base / 2, iw * base, ih * base);
+  cvPhoto = c.toDataURL("image/jpeg", 0.9);
+  $("cv-photo-prev").src = cvPhoto;
+  refreshCv();
+}
 document.getElementById("cv-photo").addEventListener("change", async (e) => {
   const f = e.target.files[0];
   if (!f) return;
-  try { cvPhoto = await imageToDataUrl(f, 700, 0.85); refreshCv(); }
+  try { await cvSetPhotoRaw(await imageToDataUrl(f, 1000, 0.92)); }
   catch (err) { toast(err.message, "err"); }
+});
+document.getElementById("cv-photo-tools").addEventListener("input", (e) => {
+  const id = e.target.id;
+  if (id === "cv-ph-zoom") cvAdj.zoom = +e.target.value / 100;
+  if (id === "cv-ph-b") cvAdj.b = +e.target.value;
+  if (id === "cv-ph-x") cvAdj.x = +e.target.value;
+  if (id === "cv-ph-y") cvAdj.y = +e.target.value;
+  cvBake();
+});
+document.getElementById("cv-photo-tools").addEventListener("click", (e) => {
+  if (e.target.closest("[data-rot]")) { cvAdj.rot = (cvAdj.rot + 90) % 360; cvBake(); }
+  if (e.target.closest("[data-reset]")) { cvAdj = { zoom: 1, x: 0, y: 0, b: 100, rot: 0 }; cvSyncSliders(); cvBake(); }
+  if (e.target.closest("[data-remove]")) {
+    if (!confirm("Photo remove karni hai?")) return;
+    $("cv-photo").value = "";
+    cvSetPhotoRaw("");
+  }
 });
 function printCv(d) {
   const f = document.createElement("iframe");

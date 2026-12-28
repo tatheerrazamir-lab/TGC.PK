@@ -1639,6 +1639,12 @@ html.js .rv:not(.in){opacity:0;translate:0 40px}
         <label class="field">Service *
           <select id="o-service" required></select>
         </label>
+        <div id="o-jobs-box" class="pay-box" hidden>
+          <strong>Kis job ke liye apply karna hai?</strong>
+          <p>Ye service in jobs se related hai. Apni job chunein, ya list mein na ho to khali chhod dein.</p>
+          <label class="field" style="margin:0 0 .6rem"><select id="o-job"></select></label>
+          <div id="o-job-links" style="font-size:.9rem"></div>
+        </div>
         <div class="row2">
           <label class="field">Deadline (optional)<input id="o-deadline" type="date" /></label>
           <label class="field">Quantity (optional)<input id="o-qty" maxlength="20" placeholder="e.g. 100" /></label>
@@ -2969,6 +2975,30 @@ $("lb-x").addEventListener("click", closeLb);
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeLb(); });
 
 // ---------- order ----------
+const JOB_MAP = [
+  [/police/i, "Police"],
+  [/army|navy|air force/i, "Army, Navy & Air Force"],
+  [/nts|pts|fpsc|ppsc/i, "NTS / PTS / FPSC / PPSC"],
+  [/government jobs/i, "Government"],
+  [/private jobs/i, "Private"]
+];
+function relatedJobCat(title) {
+  const r = JOB_MAP.find(([re]) => re.test(title || ""));
+  return r ? r[1] : "";
+}
+function updateOrderJobs() {
+  const box = $("o-jobs-box");
+  const sid = $("o-service").value;
+  const svc = liveServices().find((s) => s.id === sid);
+  const cat = svc ? relatedJobCat(svc.title) : "";
+  const list = cat ? jobsPub.filter((j) => (j.category || j.org) === cat && !jobClosed(j)) : [];
+  if (!list.length) { box.hidden = true; $("o-job").innerHTML = ""; $("o-job-links").innerHTML = ""; return; }
+  box.hidden = false;
+  $("o-job").innerHTML = `<option value="">Abhi koi job nahi / Other</option>` +
+    list.map((j) => `<option value="${esc(j.id)}">${esc(j.title)}${j.status === "coming" ? " (Coming soon)" : ""}</option>`).join("");
+  $("o-job-links").innerHTML = "<b>Job ki detail:</b> " + list.map((j) =>
+    `<a href="#job/${esc(j.id)}" target="_blank" rel="noopener" style="color:var(--brand);font-weight:600;text-decoration:underline">${esc(j.title)}</a>`).join(" &nbsp;·&nbsp; ");
+}
 function buildOrderOptions() {
   const sel = $("o-service");
   const cur = sel.value;
@@ -2987,11 +3017,12 @@ function updateAmount() {
   }
   $("jc-amount").textContent = text;
 }
-document.getElementById("o-service").addEventListener("change", updateAmount);
+document.getElementById("o-service").addEventListener("change", () => { updateAmount(); updateOrderJobs(); });
 function prepareOrder(serviceId) {
   buildOrderOptions();
   if (serviceId) $("o-service").value = serviceId;
   updateAmount();
+  updateOrderJobs();
 }
 $("order-form").addEventListener("submit", async (e) => {
   e.preventDefault();
@@ -3010,6 +3041,8 @@ $("order-form").addEventListener("submit", async (e) => {
       phone: $("o-phone").value.trim(),
       email: $("o-email").value.trim(),
       serviceId: sid,
+      jobId: $("o-job").value || "",
+      jobTitle: $("o-job").value ? $("o-job").selectedOptions[0].text.replace(" (Coming soon)", "") : "",
       service: svc ? svc.title : "Other / not listed",
       deadline: $("o-deadline").value || "",
       quantity: $("o-qty").value.trim(),
@@ -3028,6 +3061,7 @@ $("order-form").addEventListener("submit", async (e) => {
     notifyOwner(orderAlertText());
     $("order-form").reset();
     buildOrderOptions();
+    updateOrderJobs();
   } catch (err) {
     $("o-err").textContent = "Order could not be submitted: " + err.message;
   } finally {
@@ -3083,6 +3117,7 @@ function orderAlertText() {
     "Phone: " + $("o-phone").value.trim(),
     "Email: " + ($("o-email").value.trim() || "-"),
     "Service: " + svc,
+    "Job: " + ($("o-job").value ? $("o-job").selectedOptions[0].text : "-"),
     "Amount: " + $("jc-amount").textContent,
     "Deadline: " + ($("o-deadline").value || "-"),
     "Quantity: " + ($("o-qty").value.trim() || "-"),
@@ -3233,7 +3268,7 @@ function renderOrders() {
     <div class="item" data-id="${esc(o.id)}">
       <div class="top"><div><strong>${esc(o.name)}</strong><br/><small>${esc(o.phone)}${o.email ? " · " + esc(o.email) : ""}</small></div>
         <span class="badge ${o.status === "new" ? "new" : o.status === "progress" ? "prog" : o.status === "done" ? "done" : "can"}">${STATUS_LABEL[o.status] || "New"}</span></div>
-      <small>${o.code ? "<b>" + esc(o.code) + "</b> · " : ""}${esc(o.service)} · ${fmt(o.createdAt)}${o.deadline ? " · Deadline: " + esc(o.deadline) : ""}${o.quantity ? " · Qty: " + esc(o.quantity) : ""}</small>
+      <small>${o.code ? "<b>" + esc(o.code) + "</b> · " : ""}${esc(o.service)}${o.jobTitle ? " · Job: " + esc(o.jobTitle) : ""} · ${fmt(o.createdAt)}${o.deadline ? " · Deadline: " + esc(o.deadline) : ""}${o.quantity ? " · Qty: " + esc(o.quantity) : ""}</small>
       <p>${esc(o.details)}</p>
       <div class="acts">
         <select class="status" data-status="${esc(o.id)}">${STATUS.map((s) => `<option value="${s}" ${o.status === s ? "selected" : ""}>${STATUS_LABEL[s]}</option>`).join("")}</select>

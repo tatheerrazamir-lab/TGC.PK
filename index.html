@@ -1288,7 +1288,7 @@ html.js .rv:not(.in){opacity:0;translate:0 40px}
         <div id="cv-photo-tools" class="cv-block" hidden>
           <b>Photo adjust karein</b>
           <div class="row2">
-            <label class="field">Zoom (bada / chhota)<input id="cv-ph-zoom" type="range" min="100" max="300" value="100" /></label>
+            <label class="field">Zoom (bada / chhota)<input id="cv-ph-zoom" type="range" min="50" max="300" value="100" /></label>
             <label class="field">Brightness (roshni)<input id="cv-ph-b" type="range" min="60" max="140" value="100" /></label>
           </div>
           <div class="row2">
@@ -1298,6 +1298,7 @@ html.js .rv:not(.in){opacity:0;translate:0 40px}
           <div class="acts-row" style="align-items:center">
             <img id="cv-photo-prev" alt="" style="width:90px;height:90px;object-fit:cover;border-radius:12px;border:1px solid #e2e8f0" />
             <button type="button" class="btn btn-ghost btn-sm" data-rot>Rotate 90&deg;</button>
+            <button type="button" class="btn btn-ghost btn-sm" data-fit>Poori photo</button>
             <button type="button" class="btn btn-ghost btn-sm" data-reset>Reset</button>
             <button type="button" class="btn btn-del btn-sm" data-remove>Remove photo</button>
           </div>
@@ -4110,8 +4111,7 @@ function cvBake() {
   const rot = cvAdj.rot, swap = rot % 180 !== 0;
   const w0 = swap ? ih : iw, h0 = swap ? iw : ih;
   const base = Math.max(N / w0, N / h0) * cvAdj.zoom;
-  const maxX = Math.max(0, (w0 * base - N) / 2), maxY = Math.max(0, (h0 * base - N) / 2);
-  const ox = (cvAdj.x / 50) * maxX, oy = (cvAdj.y / 50) * maxY;
+  const ox = (cvAdj.x / 50) * (N / 2), oy = (cvAdj.y / 50) * (N / 2);
   x.filter = `brightness(${cvAdj.b}%)`;
   x.translate(N / 2 + ox, N / 2 + oy);
   x.rotate(rot * Math.PI / 180);
@@ -4137,6 +4137,15 @@ document.getElementById("cv-photo-tools").addEventListener("input", (e) => {
 document.getElementById("cv-photo-tools").addEventListener("click", (e) => {
   if (e.target.closest("[data-rot]")) { cvAdj.rot = (cvAdj.rot + 90) % 360; cvBake(); }
   if (e.target.closest("[data-reset]")) { cvAdj = { zoom: 1, x: 0, y: 0, b: 100, rot: 0 }; cvSyncSliders(); cvBake(); }
+  if (e.target.closest("[data-fit]") && cvRawImg) {
+    const N = 600, swap = cvAdj.rot % 180 !== 0;
+    const w0 = swap ? cvRawImg.naturalHeight : cvRawImg.naturalWidth;
+    const h0 = swap ? cvRawImg.naturalWidth : cvRawImg.naturalHeight;
+    const contain = Math.min(N / w0, N / h0), cover = Math.max(N / w0, N / h0);
+    cvAdj.zoom = Math.max(0.5, Math.min(3, contain / cover));
+    cvAdj.x = 0; cvAdj.y = 0;
+    cvSyncSliders(); cvBake();
+  }
   if (e.target.closest("[data-remove]")) {
     if (!confirm("Photo remove karni hai?")) return;
     $("cv-photo").value = "";

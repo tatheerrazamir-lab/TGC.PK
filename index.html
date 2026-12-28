@@ -5803,30 +5803,53 @@ function adVal() {
 function adInfo(v) {
   return [["Total posts", v.posts], ["Education", v.edu], ["Age limit", v.age], ["Last date", v.last]].filter((x) => x[1]);
 }
-// Zones (in 1080px units): header 0-150, content 190..(H-220), button at H-180, link below it
+// Info boxes in a 2 x 2 grid. Long values wrap (up to 2 lines); box height grows with the text.
+function adInfoBlock(ctx, v, s, W) {
+  const pad = 70 * s, gap = 16 * s, bw = (W - pad * 2 - gap) / 2;
+  const info = adInfo(v);
+  if (!info.length) return { px: 30, rows: [], block: 0, bw, gap };
+  let px = 30, items = [];
+  for (const p of [30, 26, 22]) {
+    ctx.font = `800 ${Math.round(p * s)}px Poppins, Arial, sans-serif`;
+    items = info.map(([k, val]) => ({ k, val, lines: adWrap(ctx, val, bw - 36 * s) }));
+    px = p;
+    if (Math.max(...items.map((i) => i.lines.length)) <= 2) break;
+  }
+  const rows = [];
+  for (let i = 0; i < items.length; i += 2) {
+    const pair = items.slice(i, i + 2);
+    const lines = Math.max(...pair.map((x) => x.lines.length));
+    const h = Math.max(100 * s, 50 * s + lines * px * s * 1.15 + 18 * s);
+    rows.push({ h, items: pair });
+  }
+  const block = rows.reduce((acc, r) => acc + r.h, 0) + Math.max(0, rows.length - 1) * gap;
+  return { px, rows, block, bw, gap };
+}
+// Zones (in 1080px units): header 0-150, content from 230 down to H-220, button at H-180
 function adLayout(ctx, v, s, W, H) {
   const pad = 70 * s;
   const headEnd = pad + 160 * s;
   const botTop = H - pad - 220 * s;
   const avail = botTop - headEnd - 40 * s;
-  const info = adInfo(v);
-  const boxH = 104 * s;
-  const boxBlock = info.length ? boxH : 0;
+  const ib = adInfoBlock(ctx, v, s, W);
   const titleText = (v.title || "Job Title").toUpperCase();
+  const orgOpts = v.org ? [true, false] : [false];
   for (let fs = 100; fs >= 60; fs -= 4) {
-    for (let pts = v.points.length; pts >= 0; pts--) {
-      ctx.font = `800 ${Math.round(fs * s)}px Poppins, Arial, sans-serif`;
-      const lines = adWrap(ctx, titleText, W - pad * 2);
-      if (lines.length > 3) continue;
-      const titleH = lines.length * fs * s * 1.12;
-      const total = 50 * s + titleH + (v.org ? 56 * s : 0) + 36 * s + boxBlock + (pts ? 88 * s + pts * 56 * s : 0);
-      if (total <= avail) {
-        return { fs, lines, pts, info, boxH, boxBlock, total, start: headEnd + 40 * s + (avail - total) / 2 };
+    for (const showOrg of orgOpts) {
+      for (let pts = v.points.length; pts >= 0; pts--) {
+        ctx.font = `800 ${Math.round(fs * s)}px Poppins, Arial, sans-serif`;
+        const lines = adWrap(ctx, titleText, W - pad * 2);
+        if (lines.length > 3) continue;
+        const titleH = lines.length * fs * s * 1.12;
+        const total = 50 * s + titleH + (showOrg ? 56 * s : 0) + 36 * s + ib.block + (pts ? 88 * s + pts * 56 * s : 0);
+        if (total <= avail) {
+          return { fs, lines, pts, showOrg, ib, total, start: headEnd + 40 * s + (avail - total) / 2 };
+        }
       }
     }
   }
   ctx.font = `800 ${Math.round(60 * s)}px Poppins, Arial, sans-serif`;
-  return { fs: 60, lines: adWrap(ctx, titleText, W - pad * 2).slice(0, 3), pts: 0, info, boxH, boxBlock: boxH, total: 0, start: headEnd + 40 * s };
+  return { fs: 60, lines: adWrap(ctx, titleText, W - pad * 2).slice(0, 3), pts: 0, showOrg: false, ib, total: 0, start: headEnd + 40 * s };
 }
 async function drawAd() {
   const v = adVal();
@@ -5876,7 +5899,7 @@ async function drawAd() {
   ctx.fillStyle = "#fff"; ctx.font = font("800", L.fs);
   const lh = L.fs * s * 1.12;
   L.lines.forEach((ln) => { ctx.fillText(ln, pad, y); y += lh; });
-  if (v.org) {
+  if (L.showOrg && v.org) {
     ctx.font = font("600", 36); ctx.fillStyle = "rgba(255,255,255,.9)";
     ctx.fillText(adTrunc(ctx, v.org, W - pad * 2), pad, y + 2 * s);
     y += 56 * s;
@@ -5884,19 +5907,22 @@ async function drawAd() {
   ctx.fillStyle = "#f97316"; adRR(ctx, pad, y + 4 * s, 120 * s, 8 * s, 4 * s); ctx.fill();
   y += 36 * s;
 
-  // info boxes in one row
-  const n = L.info.length;
-  if (n) {
-    const gap = 16 * s, bw = (W - pad * 2 - gap * (n - 1)) / n;
-    L.info.forEach(([k, val], i) => {
-      const bx = pad + i * (bw + gap);
-      ctx.fillStyle = "rgba(255,255,255,.16)"; adRR(ctx, bx, y, bw, L.boxH, 20 * s); ctx.fill();
-      ctx.fillStyle = "#fde68a"; ctx.font = font("600", 20);
-      ctx.fillText(adTrunc(ctx, k.toUpperCase(), bw - 30 * s), bx + 18 * s, y + 18 * s);
-      ctx.fillStyle = "#fff"; ctx.font = font("800", 30);
-      ctx.fillText(adTrunc(ctx, val, bw - 30 * s), bx + 18 * s, y + 52 * s);
+  // info boxes (2 x 2, height follows the text)
+  if (L.ib.rows.length) {
+    const { px, rows, bw, gap } = L.ib;
+    let ry = y;
+    rows.forEach((row) => {
+      row.items.forEach((it, col) => {
+        const bx = pad + col * (bw + gap);
+        ctx.fillStyle = "rgba(255,255,255,.16)"; adRR(ctx, bx, ry, bw, row.h, 20 * s); ctx.fill();
+        ctx.fillStyle = "#fde68a"; ctx.font = font("600", 20);
+        ctx.fillText(it.k.toUpperCase(), bx + 18 * s, ry + 16 * s);
+        ctx.fillStyle = "#fff"; ctx.font = font("800", px);
+        it.lines.forEach((ln, j) => ctx.fillText(ln, bx + 18 * s, ry + 50 * s + j * px * s * 1.15));
+      });
+      ry += row.h + gap;
     });
-    y += L.boxBlock;
+    y += L.ib.block;
   }
 
   // points (one line each)

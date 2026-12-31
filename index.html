@@ -1052,7 +1052,16 @@ html.js .rv:not(.in){opacity:0;translate:0 40px}
 <!-- GOOGLE ANALYTICS -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-E8JHM8903G"></script>
 <script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-E8JHM8903G');</script>
-</head> se pehle) -->
+<link rel="manifest" href="manifest.json" />
+<meta name="theme-color" content="#0f766e" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="Tatheer" />
+<link rel="apple-touch-icon" href="icon-180.png" />
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+}
+</script>
 </head>
 <body>
 
@@ -2198,6 +2207,7 @@ html.js .rv:not(.in){opacity:0;translate:0 40px}
   </div>
   <div class="wrap copy"><span data-s="shopName">Tatheer Graphic & Computer</span></div>
 <p style="text-align:center;margin:1.2rem 0 0;font-size:.9rem"><a href="#privacy" style="color:inherit">Privacy Policy</a> &nbsp;·&nbsp; <a href="#terms" style="color:inherit">Terms &amp; Conditions</a></p>
+<div style="text-align:center;margin:.8rem 0 0"><button id="pwa-install" class="btn btn-ghost btn-sm" type="button" hidden>App install karein</button></div>
 </footer>
 
 <div id="lightbox" class="lightbox" hidden><button class="lb-x" id="lb-x" aria-label="Close"><svg class="ic" viewBox="0 0 24 24" style="width:20px;height:20px"><path d="M6 6l12 12M18 6L6 18"/></svg></button><img id="lb-img" alt="" /></div>
@@ -6147,6 +6157,22 @@ document.getElementById("ad-form").addEventListener("input", () => { clearTimeou
 document.getElementById("ad-form").addEventListener("change", drawAd);
 document.getElementById("ad-make").addEventListener("click", drawAd);
 document.getElementById("ad-dl").addEventListener("click", adDownload);
+
+// ---------- PWA install button ----------
+let pwaPrompt = null;
+window.addEventListener("beforeinstallprompt", (e) => {
+  e.preventDefault();
+  pwaPrompt = e;
+  $("pwa-install").hidden = false;
+});
+document.getElementById("pwa-install").addEventListener("click", async () => {
+  if (!pwaPrompt) return;
+  pwaPrompt.prompt();
+  await pwaPrompt.userChoice;
+  pwaPrompt = null;
+  $("pwa-install").hidden = true;
+});
+window.addEventListener("appinstalled", () => { $("pwa-install").hidden = true; });
 
 // ---------- start ----------
 initCvBlocks();

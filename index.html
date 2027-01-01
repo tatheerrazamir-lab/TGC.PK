@@ -39,6 +39,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
 <style>
 :root{--ink:#0f172a;--ink2:#334155;--muted:#64748b;--line:#e2e8f0;--bg:#f8fafc;--card:#fff;--brand:#6d28d9;--brand2:#4c1d95;--accent:#f59e0b;--ok:#16a34a;--danger:#dc2626;--r:18px;--shadow:0 12px 32px -14px rgba(15,23,42,.22);--shadow-h:0 22px 44px -16px rgba(109,40,217,.35)}
 *{box-sizing:border-box}
@@ -1046,6 +1047,64 @@ html.js .rv:not(.in){opacity:0;translate:0 40px}
 .bd-table th,.bd-table td{border:1px solid #e2e8f0;padding:.6rem .8rem;text-align:left}
 .bd-table th{background:#ecfdf5;color:var(--brand2)}
 .bd-table tfoot td{background:#f8fafc}
+
+/* ===== BLACK & GOLD THEME (admin se on/off) ===== */
+html.theme-gold{--p0:#0b0b0b!important;--p1:#d4af37!important;--p2:#8f6f1c!important;--acc:#d4af37!important;--acc2:#f3d27a!important;--tint:#1d1708!important;--tint2:#120f08!important;--ink:#f4efe1!important;--ink2:#e6dcc0!important;--muted:#a59a80!important;--line:rgba(212,175,55,.22)!important;--brand:#d4af37!important;--brand2:#f3d27a!important;--bg:#070707!important;--shadow:0 18px 40px -22px rgba(0,0,0,.9)!important;--shadow-h:0 26px 50px -18px rgba(212,175,55,.35)!important}
+@keyframes goldZoom{from{transform:scale(1)}to{transform:scale(1.08)}}
+@keyframes goldShine{to{background-position:250% center}}
+html.theme-gold body:not(.admin-mode){background:#070707!important;color:#f4efe1!important;font-family:Inter,system-ui,sans-serif!important;font-size:16px;line-height:1.65}
+html.theme-gold body:not(.admin-mode) h1,html.theme-gold body:not(.admin-mode) h2,html.theme-gold body:not(.admin-mode) h3{font-family:"Playfair Display",Georgia,serif!important;color:#f4efe1!important;font-weight:700!important}
+html.theme-gold body:not(.admin-mode) .sec.alt{background-color:#0d0d0d!important}
+html.theme-gold body:not(.admin-mode) .sec{background-image:linear-gradient(90deg,transparent,rgba(212,175,55,.55),transparent);background-size:100% 1px;background-repeat:no-repeat;background-position:top center}
+html.theme-gold body:not(.admin-mode) .sec.alt{background-image:linear-gradient(90deg,transparent,rgba(212,175,55,.55),transparent);background-size:100% 1px;background-repeat:no-repeat;background-position:top center}
+html.theme-gold body:not(.admin-mode) .kicker,html.theme-gold body:not(.admin-mode) .sec-head .kicker,html.theme-gold body:not(.admin-mode) .label{color:#d4af37!important;letter-spacing:.25em!important;text-transform:uppercase;font-size:12px!important;font-weight:600!important;background:none!important;border:none!important;-webkit-text-fill-color:#d4af37!important}
+html.theme-gold body:not(.admin-mode) .hero{background:radial-gradient(60% 70% at 78% 20%,rgba(212,175,55,.2),transparent 60%),radial-gradient(40% 40% at 10% 90%,rgba(212,175,55,.08),transparent 60%),#070707!important}
+html.theme-gold body:not(.admin-mode) .hero::before{content:"";position:absolute;inset:-10%;background:radial-gradient(circle at 70% 30%,rgba(212,175,55,.16),transparent 40%)!important;animation:goldZoom 24s ease-in-out infinite alternate;pointer-events:none}
+html.theme-gold body:not(.admin-mode) .hero::after{content:"";position:absolute;left:10%;right:10%;bottom:0;height:1px;background:linear-gradient(90deg,transparent,#d4af37,transparent)!important}
+html.theme-gold body:not(.admin-mode) .hero h1{color:#f4efe1!important}
+html.theme-gold body:not(.admin-mode) .hero h1 span{background:linear-gradient(90deg,#8f6f1c,#f3d27a,#d4af37,#f3d27a,#8f6f1c)!important;background-size:250% auto!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important;animation:goldShine 5s linear infinite}
+html.theme-gold body:not(.admin-mode) .hero p.lead{font-family:"Cormorant Garamond",Georgia,serif!important;font-style:italic;font-size:clamp(20px,2.2vw,26px)!important;color:#f3d27a!important;line-height:1.4}
+html.theme-gold body:not(.admin-mode) .nav{background:rgba(7,7,7,.72)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid #d4af37!important;box-shadow:none!important}
+html.theme-gold body:not(.admin-mode) .links a{color:#f4efe1!important}
+html.theme-gold body:not(.admin-mode) .links a::after{background:linear-gradient(90deg,#8f6f1c,#d4af37)!important}
+html.theme-gold body:not(.admin-mode) .links a:hover,html.theme-gold body:not(.admin-mode) .links a.on:not(.btn){color:#f3d27a!important}
+html.theme-gold body:not(.admin-mode) .brand strong{background:linear-gradient(135deg,#f3d27a,#d4af37 45%,#8f6f1c);-webkit-background-clip:text;background-clip:text;color:transparent!important}
+html.theme-gold body:not(.admin-mode) .brand small{color:#a59a80!important}
+html.theme-gold body:not(.admin-mode) .links{background:#070707!important}
+html.theme-gold body:not(.admin-mode) .card,html.theme-gold body:not(.admin-mode) .feat,html.theme-gold body:not(.admin-mode) .info,html.theme-gold body:not(.admin-mode) .panel,html.theme-gold body:not(.admin-mode) .item,html.theme-gold body:not(.admin-mode) .stat,html.theme-gold body:not(.admin-mode) .job-card,html.theme-gold body:not(.admin-mode) .ab-card,html.theme-gold body:not(.admin-mode) .gov-block,html.theme-gold body:not(.admin-mode) .cta,html.theme-gold body:not(.admin-mode) .sch-card,html.theme-gold body:not(.admin-mode) .ht,html.theme-gold body:not(.admin-mode) .fx,html.theme-gold body:not(.admin-mode) .urdu-guide,html.theme-gold body:not(.admin-mode) .cv-guide-en,html.theme-gold body:not(.admin-mode) .rich-article,html.theme-gold body:not(.admin-mode) .ab-cta,html.theme-gold body:not(.admin-mode) .lp-step,html.theme-gold body:not(.admin-mode) .th-card,html.theme-gold body:not(.admin-mode) .empty,html.theme-gold body:not(.admin-mode) .pay-box{background:linear-gradient(160deg,#1b1b1b,#141414)!important;border:1px solid rgba(212,175,55,.22)!important;border-radius:20px!important;color:#f4efe1!important;box-shadow:0 18px 40px -24px rgba(0,0,0,.85)!important;backdrop-filter:none!important}
+html.theme-gold body:not(.admin-mode) .card:hover,html.theme-gold body:not(.admin-mode) .feat:hover,html.theme-gold body:not(.admin-mode) .job-card:hover,html.theme-gold body:not(.admin-mode) .ab-card:hover{transform:translateY(-8px)!important;box-shadow:0 26px 50px -18px rgba(212,175,55,.35)!important;border-color:rgba(212,175,55,.5)!important;background:linear-gradient(160deg,#1f1f1f,#161616)!important}
+html.theme-gold body:not(.admin-mode) .card h3,html.theme-gold body:not(.admin-mode) .feat h3,html.theme-gold body:not(.admin-mode) .info strong,html.theme-gold body:not(.admin-mode) .job-body h3,html.theme-gold body:not(.admin-mode) .ab-card h3,html.theme-gold body:not(.admin-mode) .ht h3{color:#f4efe1!important}
+html.theme-gold body:not(.admin-mode) .card p,html.theme-gold body:not(.admin-mode) .feat p,html.theme-gold body:not(.admin-mode) .info span,html.theme-gold body:not(.admin-mode) .muted,html.theme-gold body:not(.admin-mode) .sec-head p,html.theme-gold body:not(.admin-mode) .job-facts small,html.theme-gold body:not(.admin-mode) .ab-card p,html.theme-gold body:not(.admin-mode) .empty{color:#a59a80!important}
+html.theme-gold body:not(.admin-mode) .price,html.theme-gold body:not(.admin-mode) .grid .card .price{color:#f3d27a!important;background:transparent!important;border:1px solid rgba(212,175,55,.35)!important;border-radius:999px!important}
+html.theme-gold body:not(.admin-mode) .tag,html.theme-gold body:not(.admin-mode) .grid .card .tag,html.theme-gold body:not(.admin-mode) .job-card .tag,html.theme-gold body:not(.admin-mode) .chip{background:transparent!important;color:#f3d27a!important;border:1px solid rgba(212,175,55,.5)!important;border-radius:999px!important}
+html.theme-gold body:not(.admin-mode) .chip.on{background:linear-gradient(135deg,#f3d27a,#d4af37 45%,#8f6f1c)!important;color:#070707!important;border-color:transparent!important}
+html.theme-gold body:not(.admin-mode) .btn-main{background:linear-gradient(135deg,#f3d27a,#d4af37 45%,#8f6f1c)!important;color:#070707!important;border:1px solid transparent!important;box-shadow:0 12px 28px -12px rgba(212,175,55,.6)!important;min-height:44px}
+html.theme-gold body:not(.admin-mode) .btn-ghost{background:transparent!important;color:#f3d27a!important;border:1px solid #d4af37!important}
+html.theme-gold body:not(.admin-mode) .btn-ghost:hover{background:rgba(212,175,55,.08)!important}
+html.theme-gold body:not(.admin-mode) .btn{position:relative;overflow:hidden}
+html.theme-gold body:not(.admin-mode) .btn::after{content:"";position:absolute;top:0;left:-75%;width:50%;height:100%;background:linear-gradient(120deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);pointer-events:none}
+html.theme-gold body:not(.admin-mode) .btn:hover::after{left:125%;transition:left .8s}
+html.theme-gold body:not(.admin-mode) input,html.theme-gold body:not(.admin-mode) textarea,html.theme-gold body:not(.admin-mode) select{background:#0f0f0f!important;color:#f4efe1!important;border:1px solid rgba(212,175,55,.3)!important}
+html.theme-gold body:not(.admin-mode) input:focus,html.theme-gold body:not(.admin-mode) textarea:focus,html.theme-gold body:not(.admin-mode) select:focus{border-color:#d4af37!important;box-shadow:0 0 0 3px rgba(212,175,55,.18)!important}
+html.theme-gold body:not(.admin-mode) .footer{background:#050505!important;border-top:2px solid #d4af37!important;color:#a59a80!important}
+html.theme-gold body:not(.admin-mode) .footer h4{color:#f4efe1!important}
+html.theme-gold body:not(.admin-mode) .footer a:hover{color:#f3d27a!important}
+html.theme-gold body:not(.admin-mode) .copy{border-top:1px solid rgba(212,175,55,.22)!important}
+html.theme-gold body:not(.admin-mode) .cta{background:radial-gradient(circle at 50% 0%,rgba(212,175,55,.18),transparent 60%),#0d0d0d!important}
+html.theme-gold body:not(.admin-mode) .promo,html.theme-gold body:not(.admin-mode) .news-bar{background:#0d0d0d!important;border-bottom:1px solid rgba(212,175,55,.4)!important}
+html.theme-gold body:not(.admin-mode) .news-tag{background:linear-gradient(135deg,#f3d27a,#d4af37)!important;color:#070707!important}
+html.theme-gold body:not(.admin-mode) .phead{background:radial-gradient(60% 80% at 80% 0%,rgba(212,175,55,.18),transparent 60%),#0d0d0d!important;border-bottom:1px solid rgba(212,175,55,.4)!important}
+html.theme-gold body:not(.admin-mode) .phead h1{color:#f4efe1!important}
+html.theme-gold body:not(.admin-mode) .phead p{color:#a59a80!important}
+html.theme-gold body:not(.admin-mode) .svc-results{background:#141414!important;border:1px solid rgba(212,175,55,.22)!important}
+html.theme-gold body:not(.admin-mode) .svc-results a{color:#f4efe1!important;border-bottom:1px solid rgba(212,175,55,.12)!important}
+html.theme-gold body:not(.admin-mode) .svc-results a:hover{background:rgba(212,175,55,.08)!important}
+html.theme-gold body:not(.admin-mode) .svc-results span{color:#f3d27a!important}
+html.theme-gold body:not(.admin-mode) .ug-n{background:linear-gradient(135deg,#f3d27a,#d4af37 45%,#8f6f1c)!important;color:#070707!important}
+html.theme-gold body:not(.admin-mode) .ug-note{background:#1d1708!important;border-right:4px solid #d4af37!important;color:#e6dcc0!important}
+html.theme-gold body:not(.admin-mode) .cv-tpl{background:#141414!important;border-color:rgba(212,175,55,.22)!important;color:#f4efe1!important}
+html.theme-gold body:not(.admin-mode) .cv-tpl.on{border-color:#d4af37!important;background:#1d1708!important;color:#f3d27a!important}
+@media (prefers-reduced-motion: reduce){html.theme-gold *{animation:none!important;transition:none!important}}
 </style>
 <!-- GOOGLE ADSENSE -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7414591098386038" crossorigin="anonymous"></script>
@@ -1947,6 +2006,12 @@ if ("serviceWorker" in navigator) {
             <div class="panel" style="margin-top:1.2rem;box-shadow:none">
               <label class="field" style="display:flex;gap:.6rem;align-items:center"><input id="style-tech" type="checkbox" style="width:auto;margin:0" /> Dark "Tech" look active karein (website ka naya andaz)</label>
               <button id="style-save" class="btn btn-main" type="button" style="margin-top:.8rem">Save look</button>
+              <div style="margin-top:1.4rem;padding-top:1rem;border-top:1px dashed #e2e8f0">
+                <h3 class="form-h" style="margin:0 0 .6rem">Black &amp; Gold luxury theme</h3>
+                <p class="muted" style="margin:0 0 .8rem">On karne par poori website kaali aur sunehri ho jayegi. Off karne par purani theme wapas aa jayegi.</p>
+                <label class="field" style="display:flex;gap:.6rem;align-items:center"><input id="gold-on" type="checkbox" style="width:auto;margin:0" /> Black &amp; Gold theme active karein</label>
+                <button id="gold-save" class="btn btn-main" type="button" style="margin-top:.4rem">Save theme</button>
+              </div>
             </div>
           </div>
         </section>
@@ -6186,6 +6251,24 @@ document.getElementById("pwa-install").addEventListener("click", async () => {
 });
 window.addEventListener("appinstalled", () => { pwaPrompt = null; toast("App install ho gayi!"); });
 
+// ---------- BLACK & GOLD THEME switch ----------
+function applyGold(on) { document.documentElement.classList.toggle("theme-gold", !!on); }
+async function loadGold() {
+  let on = false;
+  try { const s = await getDoc(doc(db, "settings", "gold")); on = !!(s.exists() && s.data().on); } catch {}
+  applyGold(on);
+  const cb = document.getElementById("gold-on");
+  if (cb) cb.checked = on;
+}
+document.getElementById("gold-save").addEventListener("click", async () => {
+  const on = document.getElementById("gold-on").checked;
+  try {
+    await setDoc(doc(db, "settings", "gold"), { on, updatedAt: serverTimestamp() }, { merge: true });
+    applyGold(on);
+    toast(on ? "Black & Gold theme active" : "Purani theme wapas aa gayi");
+  } catch (err) { toast(err.message, "err"); }
+});
+
 // ---------- start ----------
 initCvBlocks();
 try { route(); } catch (e) { showErr(e.message); }
@@ -6197,6 +6280,7 @@ loadNews();
 loadAdmissions();
 loadSeason();
 loadStyle();
+loadGold();
 loadPublicReviews();
 Promise.resolve(loadCatalog()).then(renderAdmissions);
 loadPublicContent();

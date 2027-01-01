@@ -1105,6 +1105,17 @@ html.theme-gold body:not(.admin-mode) .ug-note{background:#1d1708!important;bord
 html.theme-gold body:not(.admin-mode) .cv-tpl{background:#141414!important;border-color:rgba(212,175,55,.22)!important;color:#f4efe1!important}
 html.theme-gold body:not(.admin-mode) .cv-tpl.on{border-color:#d4af37!important;background:#1d1708!important;color:#f3d27a!important}
 @media (prefers-reduced-motion: reduce){html.theme-gold *{animation:none!important;transition:none!important}}
+.bg-tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:22px}
+.bg-tools input{max-width:320px}
+.bg-grid{columns:3 280px;column-gap:18px}
+.bg-item{break-inside:avoid;margin:0 0 18px;border-radius:18px;overflow:hidden;position:relative;background:#fff;box-shadow:var(--shadow);border:1px solid #eef2f7}
+.bg-item img{width:100%;display:block;cursor:zoom-in}
+.bg-ov{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px}
+.bg-ov strong{font-size:.98rem;line-height:1.3}
+.bg-ov small{color:var(--muted)}
+.bg-badge{position:absolute;top:10px;left:10px;z-index:2;font-size:.7rem;font-weight:700;padding:4px 10px;border-radius:999px;background:#0b1220;color:#fff;letter-spacing:.08em}
+.bg-badge.pro{background:linear-gradient(135deg,#f3d27a,#d4af37,#8f6f1c);color:#070707}
+@media(max-width:760px){.bg-grid{columns:2 160px}}
 </style>
 <!-- GOOGLE ADSENSE -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7414591098386038" crossorigin="anonymous"></script>
@@ -1140,6 +1151,7 @@ if ("serviceWorker" in navigator) {
       <a href="#photo" data-page="photo">Photo Editing</a>
       <a href="#about" data-page="about">About</a>
       <a href="#careers" data-page="careers">Careers</a>
+      <a href="#backgrounds" data-page="backgrounds">Backgrounds</a>
       <a href="#blog" data-page="blog">Blog</a>
       <a href="#track" data-page="track">Track order</a>
       <a href="#contact" data-page="contact">Contact</a>
@@ -1667,6 +1679,18 @@ if ("serviceWorker" in navigator) {
   </section>
 </main>
 
+<!-- ================= BACKGROUNDS ================= -->
+<main id="p-backgrounds" class="page" hidden>
+  <div class="phead"><div class="wrap"><span class="kicker" style="color:#fde68a">Design library</span><h1>Backgrounds</h1><p>Free backgrounds turant download karein. Pro backgrounds ko unki rate par khareedein.</p></div></div>
+  <section class="sec">
+    <div class="wrap">
+      <div class="bg-tools"><input id="bg-q" type="search" placeholder="Background search karein..." autocomplete="off" /><div id="bg-types" class="chips" style="margin:0"></div></div>
+      <div id="bg-cats" class="chips" style="margin-bottom:1.6rem"></div>
+      <div id="bg-grid" class="bg-grid"></div>
+    </div>
+  </section>
+</main>
+
 <!-- ================= BLOG ================= -->
 <main id="p-blog" class="page" hidden>
   <div class="phead"><div class="wrap"><h1>Blog</h1><p>Tips on graphic design, CV writing, computer skills, jobs and schemes. New posts every day.</p></div></div>
@@ -1861,6 +1885,7 @@ if ("serviceWorker" in navigator) {
           <button class="tab" data-tab="careers">Careers</button>
           <button class="tab" data-tab="accounts">Accounts</button>
           <button class="tab" data-tab="reviews">Reviews</button>
+          <button class="tab" data-tab="bglib">Backgrounds</button>
           <button class="tab" data-tab="ads">Ads maker</button>
           <button class="tab" data-tab="settings">Shop settings</button>
         </div>
@@ -2199,6 +2224,30 @@ if ("serviceWorker" in navigator) {
           </div>
         </section>
 
+<!-- Backgrounds library -->
+        <section data-panel="bglib" class="adm-grid" hidden>
+          <form id="bgl-form" class="panel fx">
+            <h2 class="form-h">Background upload karein</h2>
+            <label class="field">Image (JPG / PNG) *<input id="bgl-file" type="file" accept="image/*" /></label>
+            <label class="field">Title *<input id="bgl-title" maxlength="80" placeholder="e.g. Golden Wedding Frame" /></label>
+            <div class="row2">
+              <label class="field">Category<input id="bgl-cat" list="bgl-cats" maxlength="40" placeholder="Wedding, Business, Islamic..." /></label>
+              <label class="field">Type<select id="bgl-type"><option value="free">Free (sab download kar sakein)</option><option value="paid">Pro (rate ke saath)</option></select></label>
+            </div>
+            <label class="field" id="bgl-price-wrap" hidden>Rate (Rs.)<input id="bgl-price" type="number" min="1" placeholder="e.g. 300" /></label>
+            <label class="field" style="display:flex;gap:.6rem;align-items:center"><input id="bgl-pub" type="checkbox" checked style="width:auto;margin:0" /> Website par dikhayein</label>
+            <datalist id="bgl-cats"></datalist>
+            <div class="acts-row"><button id="bgl-save" class="btn btn-main" type="submit">Save background</button></div>
+            <p class="muted" style="font-size:.85rem;margin:.8rem 0 0">Pro background par watermark wala preview dikhe ga. Asli file sirf khareed ne wale ko milegi.</p>
+          </form>
+          <div class="panel">
+            <h2 class="form-h">Backgrounds list</h2>
+            <div id="bgl-list" class="list"></div>
+            <h2 class="form-h" style="margin-top:1.4rem">Pro purchase requests</h2>
+            <div id="bgr-list" class="list"></div>
+          </div>
+        </section>
+
 <!-- Ads maker -->
         <section data-panel="ads" class="adm-grid" hidden>
           <form id="ad-form" class="panel fx">
@@ -2310,6 +2359,19 @@ if ("serviceWorker" in navigator) {
     <a class="btn btn-main" href="#home">Back to home</a>
   </div>
 </div>
+<div id="bg-buy" class="sale-pop" hidden><div class="sale-card" role="dialog" aria-modal="true" aria-label="Pro background">
+  <button class="sale-x" id="bg-buy-x" aria-label="Close">&times;</button>
+  <span class="sale-badge">PRO BACKGROUND</span>
+  <h2 class="sp-title" id="bg-buy-price"></h2>
+  <p id="bg-buy-title"></p>
+  <div class="cvp-box"><div><small>JazzCash number</small><b>0319 3833546</b></div><div><small>Account title</small><b>Tatheer Raza</b></div></div>
+  <form id="bg-buy-form" class="sub-form">
+    <input id="bg-buy-txn" placeholder="Transaction ID" required />
+    <input id="bg-buy-phone" placeholder="Phone (jis se payment ki)" required />
+    <button class="btn btn-main" type="submit">Request bhejein</button>
+  </form>
+  <p id="bg-buy-status" class="sub-status"></p>
+</div></div>
 <div id="season-fx" class="season-fx" aria-hidden="true"></div>
 <div id="toast" class="toast"></div>
 
@@ -3201,7 +3263,7 @@ function orderAlertText() {
   ].join("\n");
 }
 // ---------- routing ----------
-const PAGES = ["home", "services", "jobs", "schemes", "courses", "cv", "photo", "order", "about", "contact", "admin", "blog", "careers", "track", "privacy", "terms"];
+const PAGES = ["home", "services", "jobs", "schemes", "courses", "cv", "photo", "order", "about", "contact", "admin", "blog", "careers", "track", "privacy", "terms", "backgrounds"];
 function route() {
   const [path, qs] = location.hash.slice(1).split("?");
   const page = path.startsWith("blog/") ? "blogpost" : path.startsWith("job/") ? "jobpost" : path.startsWith("scheme/") ? "schemepost" : (PAGES.includes(path) ? path : "home");
@@ -3217,6 +3279,7 @@ function route() {
   if (page === "cv") loadCvFromStore();
   if (page === "blog") loadBlog();
   if (page === "careers") loadCareers();
+  if (page === "backgrounds") loadBgLib();
   if (page === "track") loadMyOrders();
   if (page === "blogpost") showBlogPost(decodeURIComponent(path.slice(5)));
   if (page === "jobpost") showDetail("jobs", decodeURIComponent(path.slice(4)));
@@ -3310,6 +3373,7 @@ $$(".tab").forEach((t) => t.addEventListener("click", () => {
   if (adminTab === "reviews") loadAdminReviews();
   if (adminTab === "banner") fillBannerForm();
   if (adminTab === "ads") drawAd();
+  if (adminTab === "bglib") loadBgAdmin();
 }));
 
 async function loadAdmin() {
@@ -6266,6 +6330,192 @@ document.getElementById("gold-save").addEventListener("click", async () => {
     await setDoc(doc(db, "settings", "gold"), { on, updatedAt: serverTimestamp() }, { merge: true });
     applyGold(on);
     toast(on ? "Black & Gold theme active" : "Purani theme wapas aa gayi");
+  } catch (err) { toast(err.message, "err"); }
+});
+
+// ---------- DESIGN LIBRARY (free + pro backgrounds) ----------
+let bgItems = [], bgAccess = new Set(), bgType = "all", bgCat = "All", bgQ = "", bgBuying = null;
+async function loadBgLib() {
+  try {
+    const s = await getDocs(query(collection(db, "bgLibrary"), where("published", "==", true)));
+    bgItems = s.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => ms(b.createdAt) - ms(a.createdAt));
+  } catch (err) { bgItems = []; toast("Backgrounds load nahi hue: " + err.message, "err"); }
+  await loadBgAccess();
+  renderBgLib();
+}
+async function loadBgAccess() {
+  bgAccess = new Set();
+  const u = auth.currentUser;
+  if (!u || !isGoogle(u)) return;
+  try {
+    const s = await getDocs(query(collection(db, "bgAccess"), where("uid", "==", u.uid)));
+    s.docs.forEach((d) => bgAccess.add(d.data().itemId));
+  } catch {}
+}
+function renderBgLib() {
+  const cats = ["All", ...new Set(bgItems.map((b) => b.category).filter(Boolean))];
+  $("bg-cats").innerHTML = cats.map((c) => `<button class="chip ${c === bgCat ? "on" : ""}" data-bc="${esc(c)}">${esc(c)}</button>`).join("");
+  $("bg-types").innerHTML = [["all", "All"], ["free", "Free"], ["paid", "Pro"]].map(([k, l]) => `<button class="chip ${k === bgType ? "on" : ""}" data-bt="${k}">${l}</button>`).join("");
+  const q = bgQ.trim().toLowerCase();
+  const list = bgItems.filter((b) => (bgType === "all" || b.type === bgType) && (bgCat === "All" || b.category === bgCat) && (!q || (b.title || "").toLowerCase().includes(q)));
+  $("bg-grid").innerHTML = list.length ? list.map((b) => {
+    const paid = b.type === "paid";
+    const owned = !paid || bgAccess.has(b.id);
+    const label = owned ? "Download" : `Buy Rs. ${esc(b.price)}`;
+    return `<article class="bg-item">
+      <span class="bg-badge ${paid ? "pro" : ""}">${paid ? "PRO" : "FREE"}</span>
+      <img src="${b.thumb || b.image}" loading="lazy" alt="${esc(b.title)}" data-bgopen="${esc(b.id)}" />
+      <div class="bg-ov"><strong>${esc(b.title)}</strong><small>${esc(b.category || "")}${paid && owned ? " · aap ke paas hai" : ""}</small>
+        <button class="btn ${owned ? "btn-main" : "btn-ghost"} btn-sm" data-bgdl="${esc(b.id)}">${label}</button></div>
+    </article>`;
+  }).join("") : `<p class="empty">Abhi koi background nahi hai.</p>`;
+}
+function bgFileName(b) { return "tatheer-" + String(b.title || "background").toLowerCase().replace(/[^a-z0-9]+/g, "-") + ".jpg"; }
+function bgSave(dataUrl, name) { const a = document.createElement("a"); a.href = dataUrl; a.download = name; a.click(); }
+async function bgDownload(id) {
+  const b = bgItems.find((x) => x.id === id);
+  if (!b) return;
+  if (b.type !== "paid") {
+    bgSave(b.image, bgFileName(b));
+    const u = auth.currentUser;
+    if (u && isGoogle(u)) logActivity(u, "Background download (free)", b.title || "");
+    return;
+  }
+  const u = requireUser();
+  if (!u) return;
+  if (!bgAccess.has(id)) { openBgBuy(b); return; }
+  try {
+    const s = await getDoc(doc(db, "bgFiles", id));
+    if (!s.exists()) throw new Error("File nahi mili");
+    bgSave(s.data().data, bgFileName(b));
+    logActivity(u, "Background download (pro)", b.title || "");
+  } catch (err) { toast("Download nahi hua: " + err.message, "err"); }
+}
+function openBgBuy(b) {
+  bgBuying = b;
+  $("bg-buy-price").textContent = `Rs. ${b.price}`;
+  $("bg-buy-title").textContent = b.title || "";
+  $("bg-buy-form").hidden = false;
+  $("bg-buy-status").textContent = "";
+  $("bg-buy").hidden = false;
+}
+document.getElementById("bg-buy-x").addEventListener("click", () => { $("bg-buy").hidden = true; });
+document.getElementById("bg-buy").addEventListener("click", (e) => { if (e.target.id === "bg-buy") $("bg-buy").hidden = true; });
+document.getElementById("bg-buy-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const u = requireUser();
+  if (!u || !bgBuying) return;
+  try {
+    await addDoc(collection(db, "bgRequests"), {
+      uid: u.uid, name: u.displayName || "", email: u.email || "",
+      itemId: bgBuying.id, itemTitle: bgBuying.title || "", price: bgBuying.price || 0,
+      txn: $("bg-buy-txn").value.trim(), phone: $("bg-buy-phone").value.trim(),
+      status: "requested", createdAt: serverTimestamp()
+    });
+    $("bg-buy-form").hidden = true;
+    $("bg-buy-status").textContent = "Request bhej di gayi. Admin payment check karke approve karega, phir page par wapas aakar Download dabayein.";
+    toast("Request bhej di gayi");
+  } catch (err) { toast(err.message || "Kuch ghalat ho gaya", "err"); }
+});
+document.getElementById("p-backgrounds").addEventListener("click", (e) => {
+  const c = e.target.closest("[data-bc]"); if (c) { bgCat = c.dataset.bc; renderBgLib(); return; }
+  const t2 = e.target.closest("[data-bt]"); if (t2) { bgType = t2.dataset.bt; renderBgLib(); return; }
+  const d = e.target.closest("[data-bgdl]"); if (d) { bgDownload(d.dataset.bgdl); return; }
+  const o = e.target.closest("[data-bgopen]");
+  if (o) { const b = bgItems.find((x) => x.id === o.dataset.bgopen); if (b) { $("lb-img").src = b.thumb || b.image; $("lightbox").hidden = false; } }
+});
+document.getElementById("bg-q").addEventListener("input", (e) => { bgQ = e.target.value; renderBgLib(); });
+
+// Admin: backgrounds
+let bglAdmin = [], bgrAdmin = [];
+async function bgWatermark(dataUrl) {
+  const im = await loadImg(dataUrl);
+  const s = Math.min(1, 800 / im.naturalWidth);
+  const w = Math.round(im.naturalWidth * s), h = Math.round(im.naturalHeight * s);
+  const c = document.createElement("canvas");
+  c.width = w; c.height = h;
+  const x = c.getContext("2d");
+  x.drawImage(im, 0, 0, w, h);
+  x.save();
+  x.translate(w / 2, h / 2);
+  x.rotate(-Math.PI / 6);
+  x.font = `700 ${Math.round(w / 9)}px Poppins, Arial, sans-serif`;
+  x.fillStyle = "rgba(212,175,55,.38)";
+  x.textAlign = "center"; x.textBaseline = "middle";
+  for (let yy = -h; yy < h; yy += h / 3) for (let xx = -w; xx < w; xx += w * 0.9) x.fillText("TATHEER PRO", xx, yy);
+  x.restore();
+  return c.toDataURL("image/jpeg", 0.72);
+}
+async function loadBgAdmin() {
+  try { bglAdmin = (await getDocs(collection(db, "bgLibrary"))).docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => ms(b.createdAt) - ms(a.createdAt)); }
+  catch (err) { toast(err.message, "err"); }
+  try { bgrAdmin = (await getDocs(collection(db, "bgRequests"))).docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => ms(b.createdAt) - ms(a.createdAt)); }
+  catch (err) { toast(err.message, "err"); }
+  $("bgl-cats").innerHTML = [...new Set(bglAdmin.map((b) => b.category).filter(Boolean))].map((c) => `<option value="${esc(c)}">`).join("");
+  $("bgl-list").innerHTML = bglAdmin.length ? bglAdmin.map((b) => `
+    <div class="item"><div class="top" style="align-items:center"><div style="display:flex;gap:.7rem;align-items:center">
+      <img src="${b.thumb || b.image}" alt="" style="width:64px;height:64px;object-fit:cover;border-radius:10px;border:1px solid #e2e8f0" />
+      <div><strong>${esc(b.title)}</strong><br/><small>${esc(b.category || "")} · ${b.type === "paid" ? "Pro Rs. " + esc(b.price) : "Free"}</small></div></div>
+      <span class="badge ${b.published ? "on" : "off"}">${b.published ? "Live" : "Hidden"}</span></div>
+      <div class="acts"><button class="btn btn-ghost btn-sm" data-bltog="${esc(b.id)}">${b.published ? "Hide" : "Publish"}</button>
+        <button class="btn btn-del btn-sm" data-bldel="${esc(b.id)}">Delete</button></div></div>`).join("") : `<p class="empty">Abhi koi background nahi.</p>`;
+  $("bgr-list").innerHTML = bgrAdmin.length ? bgrAdmin.map((r) => `
+    <div class="item"><div class="top"><div><strong>${esc(r.name || "User")}</strong> · ${esc(r.email || "")}<br/>
+      <small>Phone: ${esc(r.phone || "")} · TXN: ${esc(r.txn || "")}</small><br/>
+      <small>${esc(r.itemTitle || "")} · Rs. ${esc(r.price || 0)} · ${fmt(r.createdAt)}</small></div>
+      <span class="badge ${r.status === "approved" ? "on" : r.status === "rejected" ? "off" : "new"}">${esc(r.status)}</span></div>
+      ${r.status === "requested" ? `<div class="acts"><button class="btn btn-main btn-sm" data-bgapprove="${esc(r.id)}">Approve</button><button class="btn btn-del btn-sm" data-bgreject="${esc(r.id)}">Reject</button></div>` : ""}</div>`).join("") : `<p class="empty">Abhi koi request nahi.</p>`;
+}
+document.getElementById("bgl-type").addEventListener("change", (e) => { $("bgl-price-wrap").hidden = e.target.value !== "paid"; });
+document.getElementById("bgl-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const f = $("bgl-file").files[0];
+  if (!f) { toast("Image chunein", "err"); return; }
+  const type = $("bgl-type").value;
+  const price = type === "paid" ? Math.max(0, parseInt($("bgl-price").value, 10) || 0) : 0;
+  if (type === "paid" && !price) { toast("Pro background ka rate likhein", "err"); return; }
+  const btn = $("bgl-save"); btn.disabled = true; btn.textContent = "Saving...";
+  try {
+    const full = await imageToDataUrl(f, type === "paid" ? 1600 : 1400, 0.86);
+    const base = { title: $("bgl-title").value.trim(), category: $("bgl-cat").value.trim(), type, price, published: $("bgl-pub").checked, createdAt: serverTimestamp() };
+    const ref = doc(collection(db, "bgLibrary"));
+    if (type === "paid") {
+      const preview = await bgWatermark(full);
+      await setDoc(ref, { ...base, image: preview, thumb: preview });
+      await setDoc(doc(db, "bgFiles", ref.id), { data: full });
+    } else {
+      await setDoc(ref, { ...base, image: full, thumb: full });
+    }
+    $("bgl-form").reset(); $("bgl-pub").checked = true; $("bgl-price-wrap").hidden = true;
+    toast("Background save ho gaya");
+    loadBgAdmin();
+  } catch (err) { toast(err.message || "Kuch ghalat ho gaya", "err"); }
+  finally { btn.disabled = false; btn.textContent = "Save background"; }
+});
+document.getElementById("bgl-list").addEventListener("click", async (e) => {
+  const tg = e.target.closest("[data-bltog]"), dl = e.target.closest("[data-bldel]");
+  try {
+    if (tg) { const b = bglAdmin.find((x) => x.id === tg.dataset.bltog); if (b) await updateDoc(doc(db, "bgLibrary", b.id), { published: !b.published }); }
+    if (dl) {
+      if (!confirm("Ye background delete karna hai?")) return;
+      await deleteDoc(doc(db, "bgLibrary", dl.dataset.bldel));
+      try { await deleteDoc(doc(db, "bgFiles", dl.dataset.bldel)); } catch {}
+    }
+    loadBgAdmin(); loadBgLib();
+  } catch (err) { toast(err.message, "err"); }
+});
+document.getElementById("bgr-list").addEventListener("click", async (e) => {
+  const ap = e.target.closest("[data-bgapprove]"), rj = e.target.closest("[data-bgreject]");
+  try {
+    if (ap) {
+      const r = bgrAdmin.find((x) => x.id === ap.dataset.bgapprove);
+      if (!r) return;
+      await setDoc(doc(db, "bgAccess", r.uid + "_" + r.itemId), { uid: r.uid, itemId: r.itemId, approvedAt: serverTimestamp() });
+      await updateDoc(doc(db, "bgRequests", r.id), { status: "approved" });
+      toast("Approve ho gaya. User ko download ki ijazat mil gayi.");
+    }
+    if (rj) { await updateDoc(doc(db, "bgRequests", rj.dataset.bgreject), { status: "rejected" }); toast("Reject ho gaya"); }
+    loadBgAdmin();
   } catch (err) { toast(err.message, "err"); }
 });
 

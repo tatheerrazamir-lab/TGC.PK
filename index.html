@@ -2060,8 +2060,9 @@ if ("serviceWorker" in navigator) {
           <form id="sn-form" class="panel fx">
             <h2 class="form-h">Website season</h2>
             <p class="muted" style="margin:0 0 1rem">Mausam chunein. Website par us ke mutabiq effect dikhega.</p>
-            <label class="field">Season<select id="sn-season"><option value="none">None (koi effect nahi)</option><option value="winter">Winter (barfbari)</option><option value="spring">Spring (phool ki pankhuriyan)</option><option value="summer">Summer (chamakti roshni)</option><option value="autumn">Autumn (girte patte)</option></select></label>
+            <label class="field">Season<select id="sn-season"><option value="none">None (koi effect nahi)</option><option value="winter">Winter (barfbari)</option><option value="spring">Spring (phool ki pankhuriyan)</option><option value="summer">Summer (chamakti roshni)</option><option value="autumn">Autumn (girte patte)</option><option value="newyear">New Year (gold sitaray)</option></select></label>
             <label class="field" style="display:flex;gap:.6rem;align-items:center"><input id="sn-show" type="checkbox" style="width:auto;margin:0" /> Home page par banner dikhayein</label>
+            <label class="field">Kab tak chalay (is date ke baad khud band ho jayega)<input id="sn-until" type="date" /></label>
             <label class="field">Banner text<input id="sn-title" maxlength="80" placeholder="e.g. Winter Special: Online Courses" /></label>
             <label class="field">Banner image (optional)<input id="sn-file" type="file" accept="image/*" /></label>
             <img id="sn-preview" alt="" style="width:100%;border-radius:16px;margin:.4rem 0 1rem;display:none;box-shadow:var(--shadow)" />
@@ -5452,15 +5453,16 @@ async function loadSeason() {
 }
 function renderSeason() {
   const fx = $("season-fx");
-  const season = seasonCfg.season || "none";
-  ["winter", "spring", "summer", "autumn"].forEach((k) => document.body.classList.remove("season-" + k));
+  const expired = seasonCfg.until && new Date(seasonCfg.until + "T23:59:59") < new Date();
+  const season = expired ? "none" : (seasonCfg.season || "none");
+  ["winter", "spring", "summer", "autumn", "newyear"].forEach((k) => document.body.classList.remove("season-" + k));
   if (season !== "none") document.body.classList.add("season-" + season);
   fx.className = "season-fx " + (season !== "none" ? season : "");
   fx.innerHTML = "";
-  const kinds = { winter: "snow", spring: "petal", summer: "spark", autumn: "leaf" };
+  const kinds = { winter: "snow", spring: "petal", summer: "spark", autumn: "leaf", newyear: "spark" };
   if (kinds[season]) {
     const kind = kinds[season];
-    const n = season === "winter" ? 75 : season === "summer" ? 28 : 40;
+    const n = season === "winter" ? 75 : season === "newyear" ? 70 : season === "summer" ? 28 : 40;
     for (let i = 0; i < n; i++) {
       const s = document.createElement("i");
       s.className = "sf " + kind;
@@ -5476,9 +5478,12 @@ function renderSeason() {
     }
   }
   const b = $("season-banner");
-  if (seasonCfg.showBanner && seasonCfg.banner) {
+  if (seasonCfg.showBanner && (seasonCfg.banner || seasonCfg.bannerTitle)) {
     b.hidden = false;
-    $("sb-img").src = seasonCfg.banner;
+    $("sb-img").hidden = !seasonCfg.banner;
+    if (seasonCfg.banner) $("sb-img").src = seasonCfg.banner;
+    b.style.minHeight = seasonCfg.banner ? "" : "150px";
+    b.style.background = seasonCfg.banner ? "" : "linear-gradient(135deg,#8f6f1c,#d4af37 45%,#f3d27a)";
     $("sb-title").textContent = seasonCfg.bannerTitle || "";
     $("sb-title").parentElement.hidden = !seasonCfg.bannerTitle;
   } else b.hidden = true;
@@ -5487,6 +5492,7 @@ function loadAdmSeason() {
   $("sn-season").value = seasonCfg.season || "none";
   $("sn-show").checked = !!seasonCfg.showBanner;
   $("sn-title").value = seasonCfg.bannerTitle || "";
+  $("sn-until").value = seasonCfg.until || "";
   $("sn-file").value = "";
   $("sn-preview").src = seasonCfg.banner || "";
   $("sn-preview").style.display = seasonCfg.banner ? "block" : "none";
@@ -5508,6 +5514,7 @@ document.getElementById("sn-form").addEventListener("submit", async (e) => {
     season: $("sn-season").value,
     showBanner: $("sn-show").checked,
     bannerTitle: $("sn-title").value.trim(),
+    until: $("sn-until").value || "",
     banner,
     updatedAt: serverTimestamp()
   };

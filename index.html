@@ -6691,7 +6691,8 @@ async function loadRzAdmin() {
   } catch (err) { toast(err.message, "err"); }
   if (!$("rz-day").options.length) {
     $("rz-day").innerHTML = Array.from({ length: 30 }, (_, i) => `<option value="${i + 1}">${i + 1}</option>`).join("");
-    $("rz-theme").innerHTML = RZ_THEMES.map((_, i) => `<option value="${i}">Design ${i + 1}</option>`).join("");
+    $("rz-theme").innerHTML = RZ_THEMES.map((_, i) => `<option value="d${i}">Colour design ${i + 1}</option>`).join("")
+      + Array.from({ length: 7 }, (_, i) => `<option value="p${i + 1}">Photo background ${i + 1}</option>`).join("");
   }
   await rzLoadList();
   rzDraw();
@@ -6704,9 +6705,22 @@ document.getElementById("rz-cal-save").addEventListener("click", async () => {
     rzDraw();
   } catch (err) { toast(err.message, "err"); }
 });
+const rzBgCache = {};
+function rzImg(src) {
+  if (!rzBgCache[src]) rzBgCache[src] = new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = src; });
+  return rzBgCache[src];
+}
+function rzText(x, txt, px, py, size, lw) {
+  x.font = `700 ${size}px "Noto Nastaliq Urdu", serif`;
+  x.lineJoin = "round";
+  x.lineWidth = lw; x.strokeStyle = "#ffffff";
+  x.strokeText(txt, px, py);
+  x.fillStyle = "#000000";
+  x.fillText(txt, px, py);
+}
 async function rzDraw() {
   const day = +$("rz-day").value || 1;
-  const th = RZ_THEMES[+$("rz-theme").value] || RZ_THEMES[0];
+  const sel = $("rz-theme").value || "d0";
   const head = ($("rz-head").value || "").trim() || "رمضان مبارک";
   const msg = ($("rz-msg").value || "").trim();
   const t2 = rzCalCache[day];
@@ -6716,101 +6730,103 @@ async function rzDraw() {
   } catch {}
   const N = 1080, cv = $("rz-canvas"), x = cv.getContext("2d");
   cv.width = N; cv.height = N;
-  // background
-  const g = x.createLinearGradient(0, 0, N, N);
-  g.addColorStop(0, th[0]); g.addColorStop(1, th[1]);
-  x.fillStyle = g; x.fillRect(0, 0, N, N);
-  // stars
-  for (let i = 0; i < 70; i++) {
-    const sx = Math.abs(Math.sin(i * 12.9898) * 43758.5453) % 1;
-    const sy = Math.abs(Math.sin(i * 78.233) * 12345.678) % 1;
-    x.globalAlpha = 0.3 + (i % 3) * 0.2;
-    x.fillStyle = "#f3d27a";
-    x.beginPath(); x.arc(sx * N, sy * N * 0.75, 1.5 + (i % 3), 0, Math.PI * 2); x.fill();
-  }
-  x.globalAlpha = 1;
-  // crescent moon
-  const m = document.createElement("canvas"); m.width = m.height = 260;
-  const mx = m.getContext("2d");
-  mx.fillStyle = "#f3d27a"; mx.beginPath(); mx.arc(130, 130, 110, 0, Math.PI * 2); mx.fill();
-  mx.globalCompositeOperation = "destination-out";
-  mx.beginPath(); mx.arc(175, 105, 95, 0, Math.PI * 2); mx.fill();
-  x.shadowColor = "rgba(243,210,122,.7)"; x.shadowBlur = 40;
-  x.drawImage(m, N * 0.78, 40, 200, 200);
-  x.shadowBlur = 0;
-  // lanterns
-  const lantern = (cx, top, s) => {
-    x.strokeStyle = "#d4af37"; x.lineWidth = 3 * s;
-    x.beginPath(); x.moveTo(cx, 0); x.lineTo(cx, top); x.stroke();
-    const w = 70 * s, h = 120 * s;
-    x.fillStyle = "#d4af37";
-    x.beginPath(); x.moveTo(cx - w * 0.55, top + h * 0.12); x.lineTo(cx + w * 0.55, top + h * 0.12); x.lineTo(cx + w * 0.3, top); x.lineTo(cx - w * 0.3, top); x.closePath(); x.fill();
-    const lg = x.createLinearGradient(0, top, 0, top + h);
-    lg.addColorStop(0, "#ffe9a0"); lg.addColorStop(1, "#c9801c");
-    x.shadowColor = "rgba(255,190,60,.9)"; x.shadowBlur = 30 * s;
-    x.fillStyle = lg;
-    x.beginPath(); x.roundRect(cx - w / 2, top + h * 0.12, w, h * 0.8, 12 * s); x.fill();
-    x.shadowBlur = 0;
-    x.strokeStyle = "#7a4a10"; x.lineWidth = 2 * s; x.globalAlpha = 0.6;
-    [-0.25, 0, 0.25].forEach((k) => { x.beginPath(); x.moveTo(cx + k * w, top + h * 0.2); x.lineTo(cx + k * w, top + h * 0.9); x.stroke(); });
+  const isPhoto = sel[0] === "p";
+  if (isPhoto) {
+    try {
+      const im = await rzImg(`ramzan-bg-${sel.slice(1)}.jpg`);
+      x.drawImage(im, 0, 0, N, N);
+    } catch { x.fillStyle = "#ffffff"; x.fillRect(0, 0, N, N); }
+    x.fillStyle = "rgba(255,255,255,.15)"; x.fillRect(0, 0, N, N);
+  } else {
+    const th = RZ_THEMES[+sel.slice(1)] || RZ_THEMES[0];
+    const g = x.createLinearGradient(0, 0, N, N);
+    g.addColorStop(0, th[0]); g.addColorStop(1, th[1]);
+    x.fillStyle = g; x.fillRect(0, 0, N, N);
+    for (let i = 0; i < 70; i++) {
+      const sx = Math.abs(Math.sin(i * 12.9898) * 43758.5453) % 1;
+      const sy = Math.abs(Math.sin(i * 78.233) * 12345.678) % 1;
+      x.globalAlpha = 0.3 + (i % 3) * 0.2;
+      x.fillStyle = "#f3d27a";
+      x.beginPath(); x.arc(sx * N, sy * N * 0.75, 1.5 + (i % 3), 0, Math.PI * 2); x.fill();
+    }
     x.globalAlpha = 1;
-    x.fillStyle = "#d4af37";
-    x.fillRect(cx - w * 0.4, top + h * 0.92, w * 0.8, h * 0.08);
-    x.strokeStyle = "#d4af37"; x.lineWidth = 2 * s;
-    x.beginPath(); x.moveTo(cx, top + h); x.lineTo(cx, top + h + 50 * s); x.stroke();
-    x.fillStyle = "#d4af37"; x.beginPath(); x.arc(cx, top + h + 56 * s, 6 * s, 0, Math.PI * 2); x.fill();
-  };
-  lantern(150, 70, 1.15); lantern(930, 70, 1.15);
-  lantern(270, 20, 0.7); lantern(810, 20, 0.7);
-  // mosque and tree silhouette (bottom)
-  const base = N - 150;
-  x.fillStyle = "rgba(0,0,0,.42)";
-  x.fillRect(0, base, N, 150);
-  x.beginPath(); x.arc(540, base, 150, Math.PI, 0); x.fill();
-  x.fillRect(370, base - 170, 16, 170); x.fillRect(694, base - 170, 16, 170);
-  x.beginPath(); x.moveTo(362, base - 170); x.lineTo(378, base - 230); x.lineTo(394, base - 170); x.fill();
-  x.beginPath(); x.moveTo(686, base - 170); x.lineTo(702, base - 230); x.lineTo(718, base - 170); x.fill();
-  x.beginPath(); x.arc(270, base, 70, Math.PI, 0); x.fill();
-  x.beginPath(); x.arc(810, base, 70, Math.PI, 0); x.fill();
-  x.fillRect(110, base - 120, 18, 120); // tree trunk
-  x.beginPath(); x.arc(119, base - 150, 70, 0, Math.PI * 2); x.fill();
-  x.beginPath(); x.arc(70, base - 120, 50, 0, Math.PI * 2); x.fill();
-  x.beginPath(); x.arc(168, base - 120, 50, 0, Math.PI * 2); x.fill();
-  // Urdu heading (bold, Jameel Noori style: Noto Nastaliq)
-  x.direction = "rtl"; x.textAlign = "center"; x.textBaseline = "middle";
-  const hg = x.createLinearGradient(0, 260, 0, 400);
-  hg.addColorStop(0, "#fff0b3"); hg.addColorStop(1, "#d4af37");
-  x.font = '700 130px "Noto Nastaliq Urdu", serif';
-  x.fillStyle = hg;
-  x.shadowColor = "rgba(0,0,0,.45)"; x.shadowBlur = 14;
-  x.fillText(head, N / 2, 330);
-  x.shadowBlur = 0;
-  // message
-  if (msg) {
-    x.font = '700 50px "Noto Nastaliq Urdu", serif';
-    x.fillStyle = "#fff7e0";
-    const lines = rzWrap(x, msg, 860).slice(0, 2);
-    lines.forEach((ln, i) => x.fillText(ln, N / 2, 460 + i * 84));
+    const m = document.createElement("canvas"); m.width = m.height = 260;
+    const mx = m.getContext("2d");
+    mx.fillStyle = "#f3d27a"; mx.beginPath(); mx.arc(130, 130, 110, 0, Math.PI * 2); mx.fill();
+    mx.globalCompositeOperation = "destination-out";
+    mx.beginPath(); mx.arc(175, 105, 95, 0, Math.PI * 2); mx.fill();
+    x.shadowColor = "rgba(243,210,122,.7)"; x.shadowBlur = 40;
+    x.drawImage(m, N * 0.78, 40, 200, 200);
+    x.shadowBlur = 0;
+    const lantern = (cx, top, s) => {
+      x.strokeStyle = "#d4af37"; x.lineWidth = 3 * s;
+      x.beginPath(); x.moveTo(cx, 0); x.lineTo(cx, top); x.stroke();
+      const w = 70 * s, h = 120 * s;
+      x.fillStyle = "#d4af37";
+      x.beginPath(); x.moveTo(cx - w * 0.55, top + h * 0.12); x.lineTo(cx + w * 0.55, top + h * 0.12); x.lineTo(cx + w * 0.3, top); x.lineTo(cx - w * 0.3, top); x.closePath(); x.fill();
+      const lg = x.createLinearGradient(0, top, 0, top + h);
+      lg.addColorStop(0, "#ffe9a0"); lg.addColorStop(1, "#c9801c");
+      x.shadowColor = "rgba(255,190,60,.9)"; x.shadowBlur = 30 * s;
+      x.fillStyle = lg;
+      x.beginPath(); x.roundRect(cx - w / 2, top + h * 0.12, w, h * 0.8, 12 * s); x.fill();
+      x.shadowBlur = 0;
+      x.strokeStyle = "#7a4a10"; x.lineWidth = 2 * s; x.globalAlpha = 0.6;
+      [-0.25, 0, 0.25].forEach((k) => { x.beginPath(); x.moveTo(cx + k * w, top + h * 0.2); x.lineTo(cx + k * w, top + h * 0.9); x.stroke(); });
+      x.globalAlpha = 1;
+      x.fillStyle = "#d4af37"; x.fillRect(cx - w * 0.4, top + h * 0.92, w * 0.8, h * 0.08);
+      x.strokeStyle = "#d4af37"; x.lineWidth = 2 * s;
+      x.beginPath(); x.moveTo(cx, top + h); x.lineTo(cx, top + h + 50 * s); x.stroke();
+      x.fillStyle = "#d4af37"; x.beginPath(); x.arc(cx, top + h + 56 * s, 6 * s, 0, Math.PI * 2); x.fill();
+    };
+    lantern(150, 70, 1.15); lantern(930, 70, 1.15);
+    lantern(270, 20, 0.7); lantern(810, 20, 0.7);
+    const base = N - 150;
+    x.fillStyle = "rgba(0,0,0,.42)";
+    x.fillRect(0, base, N, 150);
+    x.beginPath(); x.arc(540, base, 150, Math.PI, 0); x.fill();
+    x.fillRect(370, base - 170, 16, 170); x.fillRect(694, base - 170, 16, 170);
+    x.beginPath(); x.moveTo(362, base - 170); x.lineTo(378, base - 230); x.lineTo(394, base - 170); x.fill();
+    x.beginPath(); x.moveTo(686, base - 170); x.lineTo(702, base - 230); x.lineTo(718, base - 170); x.fill();
+    x.beginPath(); x.arc(270, base, 70, Math.PI, 0); x.fill();
+    x.beginPath(); x.arc(810, base, 70, Math.PI, 0); x.fill();
+    x.fillRect(110, base - 120, 18, 120);
+    x.beginPath(); x.arc(119, base - 150, 70, 0, Math.PI * 2); x.fill();
+    x.beginPath(); x.arc(70, base - 120, 50, 0, Math.PI * 2); x.fill();
+    x.beginPath(); x.arc(168, base - 120, 50, 0, Math.PI * 2); x.fill();
   }
-  // day box
+  // text layer (same style on every design): bold black Urdu with white outline
+  x.direction = "rtl"; x.textAlign = "center"; x.textBaseline = "middle";
+  rzText(x, head, N / 2, 330, 130, 16);
+  if (msg) {
+    rzWrap2(x, msg, 860).slice(0, 2).forEach((ln, i) => rzText(x, ln, N / 2, 460 + i * 84, 50, 10));
+  }
   const by = 620;
-  x.fillStyle = "rgba(0,0,0,.28)";
+  x.fillStyle = "rgba(255,255,255,.88)";
   x.beginPath(); x.roundRect(N / 2 - 330, by - 60, 660, t2 ? 170 : 110, 26); x.fill();
-  x.strokeStyle = "#d4af37"; x.lineWidth = 3; x.stroke();
-  x.fillStyle = "#f3d27a";
+  x.strokeStyle = "#d4af37"; x.lineWidth = 4; x.stroke();
+  x.fillStyle = "#000000";
   x.font = '700 64px "Noto Nastaliq Urdu", serif';
   x.fillText(`روزہ نمبر ${day}`, N / 2, by - 10);
   if (t2) {
-    x.fillStyle = "#fff7e0";
     x.font = '700 44px "Noto Nastaliq Urdu", serif';
     x.fillText(`سحری: ${t2.s}   |   افطاری: ${t2.i}`, N / 2, by + 70);
   }
-  // footer
   x.direction = "ltr";
-  x.fillStyle = "#f3d27a";
   x.font = "700 34px Poppins, Arial, sans-serif";
+  x.lineWidth = 8; x.strokeStyle = "#ffffff"; x.lineJoin = "round";
+  x.strokeText("tatheergraphiccomputer.com", N / 2, N - 62);
+  x.fillStyle = "#000000";
   x.fillText("tatheergraphiccomputer.com", N / 2, N - 62);
   return cv;
+}
+function rzWrap2(x, text, maxw) {
+  const words = text.split(/\s+/).filter(Boolean), out = []; let cur = "";
+  for (const w of words) {
+    const n = (cur + " " + w).trim();
+    if (x.measureText(n).width > maxw && cur) { out.push(cur); cur = w; } else cur = n;
+  }
+  if (cur) out.push(cur);
+  return out;
 }
 function rzWrap(x, text, maxw) {
   const words = text.split(/\s+/).filter(Boolean), out = []; let cur = "";

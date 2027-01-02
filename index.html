@@ -525,8 +525,8 @@ html,body{overflow-x:hidden}
 .logo{object-fit:cover;border-radius:12px!important;width:50px!important;height:50px!important;background:#fff!important}
 
 /* ---------- URDU GUIDE (font + layout) ---------- */
-.urdu-guide{background:linear-gradient(180deg,#ffffff,#f8fffd);border-radius:26px;padding:2rem 1.8rem 1.6rem;border:1px solid #ccfbf1;box-shadow:0 26px 50px -30px rgba(15,118,110,.35);direction:rtl;text-align:right;font-family:"Noto Nastaliq Urdu","Jameel Noori Nastaleeq",Tahoma,serif;line-height:2.4;color:var(--ink)}
-.urdu-guide h3{font-family:"Noto Nastaliq Urdu","Jameel Noori Nastaleeq",serif;font-size:1.9rem;font-weight:700;margin:0 0 .8rem;color:var(--brand2);text-align:center;position:relative;padding-bottom:.6rem;line-height:1.8}
+.urdu-guide{background:linear-gradient(180deg,#ffffff,#f8fffd);border-radius:26px;padding:2rem 1.8rem 1.6rem;border:1px solid #ccfbf1;box-shadow:0 26px 50px -30px rgba(15,118,110,.35);direction:rtl;text-align:right;font-family:"Jameel Noori Nastaleeq","Noto Nastaliq Urdu","Jameel Noori Nastaleeq",Tahoma,serif;line-height:2.4;color:var(--ink)}
+.urdu-guide h3{font-family:"Jameel Noori Nastaleeq","Noto Nastaliq Urdu","Jameel Noori Nastaleeq",serif;font-size:1.9rem;font-weight:700;margin:0 0 .8rem;color:var(--brand2);text-align:center;position:relative;padding-bottom:.6rem;line-height:1.8}
 .urdu-guide h3::after{content:"";position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:90px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--p2),var(--acc))}
 .ug-step{display:flex;gap:1rem;align-items:center;margin:.7rem 0;font-size:1.08rem;background:#fff;border:1px solid #e2e8f0;border-radius:18px;padding:.8rem 1rem;box-shadow:0 8px 18px -14px rgba(11,18,32,.35);transition:transform .2s,box-shadow .2s}
 .ug-step:hover{transform:translateX(-4px);box-shadow:0 14px 26px -16px rgba(15,118,110,.45)}
@@ -1117,6 +1117,7 @@ html.theme-gold body:not(.admin-mode) .cv-tpl.on{border-color:#d4af37!important;
 .bg-badge.pro{background:linear-gradient(135deg,#f3d27a,#d4af37,#8f6f1c);color:#070707}
 @media(max-width:760px){.bg-grid{columns:2 160px}}
 
+@font-face{font-family:"Jameel Noori Nastaleeq";src:url("jameel-noori-nastaleeq.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
 /* ===== RAMZAN THEME (admin se on/off) ===== */
 html.theme-ramzan{--p0:#0b3d2e!important;--p1:#0f5132!important;--p2:#1b7a4c!important;--acc:#d4af37!important;--acc2:#f3d27a!important;--tint:#e6f4ea!important;--tint2:#f4faf6!important;--ink:#0b2e22!important;--brand:#0f5132!important;--brand2:#0b3d2e!important;--bg:#f7fbf8!important}
 html.theme-ramzan body:not(.admin-mode){background:linear-gradient(180deg,#f7fbf8,#fffaf0 60%,#f7fbf8)!important}
@@ -1138,7 +1139,7 @@ html.theme-ramzan body:not(.admin-mode) .kicker{color:#b8860b!important}
 #ramzan-deco .rz-sky{position:fixed;left:0;right:0;bottom:0;height:120px;opacity:.15}
 #ramzan-deco .rz-sky svg{width:100%;height:100%;display:block}
 #rz-greet{position:fixed;top:92px;left:50%;transform:translateX(-50%);z-index:46;display:flex;flex-direction:column;align-items:center;background:rgba(11,61,46,.94);border:1px solid #d4af37;border-radius:16px;padding:7px 24px 5px;box-shadow:0 10px 30px -10px rgba(0,0,0,.5),0 0 22px -6px rgba(212,175,55,.6);white-space:nowrap}
-#rz-greet b{font-family:"Noto Nastaliq Urdu",serif;font-weight:700;font-size:20px;color:#f3d27a;line-height:1.6}
+#rz-greet b{font-family:"Jameel Noori Nastaleeq","Noto Nastaliq Urdu",serif;font-weight:700;font-size:20px;color:#f3d27a;line-height:1.6}
 #rz-greet span{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#cfe8d9}
 @keyframes rzSwing{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
 @keyframes rzGlow{0%,100%{opacity:.9}50%{opacity:1}}
@@ -2277,8 +2278,8 @@ if ("serviceWorker" in navigator) {
         <section data-panel="rmz" class="adm-grid" hidden>
           <div class="panel fx">
             <h2 class="form-h">Ramzan calendar (sehri aur iftar)</h2>
-            <p class="muted" style="margin:0 0 .8rem">Har line mein likhein: roza | sehri | iftar. Jaise: 1 | 05:12 AM | 06:58 PM. Timings official calendar se hi likhein.</p>
-            <textarea id="rz-cal" rows="8" placeholder="1 | 05:12 AM | 06:58 PM"></textarea>
+            <p class="muted" style="margin:0 0 .8rem">Har roza ki tareekh, sehri aur iftar ka time bhari. Save karne par website par teeno ashron ke tables ban jayenge.</p>
+            <div id="rz-cal-edit"></div>
             <button id="rz-cal-save" class="btn btn-main" type="button" style="margin-top:.6rem">Save calendar</button>
           </div>
           <form id="rz-form" class="panel fx">
@@ -6683,12 +6684,35 @@ function rzParseCal(txt) {
   });
   return m;
 }
+const RZ_ASHRA = [["پہلا عشرہ رحمت", 1, 10], ["دوسرا عشرہ مغفرت", 11, 20], ["تیسرا عشرہ نجات", 21, 30]];
+function rzCacheFromRows(rows) {
+  const m = {};
+  (rows || []).forEach((r) => { if (r && r.d) m[+r.d] = { date: r.date || "", s: r.s || "", i: r.i || "" }; });
+  return m;
+}
+function rzEditTable(cal) {
+  $("rz-cal-edit").innerHTML = RZ_ASHRA.map(([name, from, to]) => {
+    let rows = "";
+    for (let d = from; d <= to; d++) {
+      const r = cal[d] || {};
+      rows += `<tr><td>${d}</td>`
+        + `<td><input data-rzf="date" data-d="${d}" value="${esc(r.date || "")}" placeholder="مثلاً 1 فروری" /></td>`
+        + `<td><input data-rzf="s" data-d="${d}" value="${esc(r.s || "")}" placeholder="05:12 AM" /></td>`
+        + `<td><input data-rzf="i" data-d="${d}" value="${esc(r.i || "")}" placeholder="06:58 PM" /></td></tr>`;
+    }
+    return `<div class="panel" style="margin-bottom:1rem"><h3 class="form-h" style="font-family:'Jameel Noori Nastaleeq','Noto Nastaliq Urdu',serif">${name}</h3>`
+      + `<div style="overflow-x:auto"><table class="bd-table"><thead><tr><th>روزہ</th><th>تاریخ</th><th>منتہائے سحر</th><th>وقت افطار</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
+  }).join("");
+}
 async function loadRzAdmin() {
+  let cal = {};
   try {
     const c = await getDoc(doc(db, "settings", "ramzanCal"));
-    $("rz-cal").value = c.exists() ? (c.data().text || "") : "";
-    rzCalCache = rzParseCal($("rz-cal").value);
+    if (c.exists() && Array.isArray(c.data().rows)) cal = rzCacheFromRows(c.data().rows);
+    else if (c.exists() && c.data().text) cal = rzParseCal(c.data().text);
   } catch (err) { toast(err.message, "err"); }
+  rzCalCache = cal;
+  rzEditTable(cal);
   if (!$("rz-day").options.length) {
     $("rz-day").innerHTML = Array.from({ length: 30 }, (_, i) => `<option value="${i + 1}">${i + 1}</option>`).join("");
     $("rz-theme").innerHTML = RZ_THEMES.map((_, i) => `<option value="d${i}">Colour design ${i + 1}</option>`).join("")
@@ -6698,9 +6722,16 @@ async function loadRzAdmin() {
   rzDraw();
 }
 document.getElementById("rz-cal-save").addEventListener("click", async () => {
+  const rows = {};
+  document.querySelectorAll("#rz-cal-edit [data-rzf]").forEach((el) => {
+    const d = el.dataset.d;
+    rows[d] = rows[d] || { d: +d, date: "", s: "", i: "" };
+    rows[d][el.dataset.rzf] = el.value.trim();
+  });
+  const list = Object.values(rows).filter((r) => r.date || r.s || r.i);
   try {
-    await setDoc(doc(db, "settings", "ramzanCal"), { text: $("rz-cal").value, updatedAt: serverTimestamp() }, { merge: true });
-    rzCalCache = rzParseCal($("rz-cal").value);
+    await setDoc(doc(db, "settings", "ramzanCal"), { rows: list, updatedAt: serverTimestamp() }, { merge: true });
+    rzCalCache = rzCacheFromRows(list);
     toast("Calendar save ho gaya");
     rzDraw();
   } catch (err) { toast(err.message, "err"); }
@@ -6711,7 +6742,7 @@ function rzImg(src) {
   return rzBgCache[src];
 }
 function rzText(x, txt, px, py, size, lw) {
-  x.font = `700 ${size}px "Noto Nastaliq Urdu", serif`;
+  x.font = `700 ${size}px "Jameel Noori Nastaleeq","Noto Nastaliq Urdu", serif`;
   x.lineJoin = "round";
   x.lineWidth = lw; x.strokeStyle = "#ffffff";
   x.strokeText(txt, px, py);
@@ -6725,7 +6756,7 @@ async function rzDraw() {
   const msg = ($("rz-msg").value || "").trim();
   const t2 = rzCalCache[day];
   try {
-    await document.fonts.load('700 120px "Noto Nastaliq Urdu"');
+    await document.fonts.load('700 120px "Jameel Noori Nastaleeq","Noto Nastaliq Urdu"');
     await document.fonts.load('700 40px Poppins');
   } catch {}
   const N = 1080, cv = $("rz-canvas"), x = cv.getContext("2d");
@@ -6805,10 +6836,10 @@ async function rzDraw() {
   x.beginPath(); x.roundRect(N / 2 - 330, by - 60, 660, t2 ? 170 : 110, 26); x.fill();
   x.strokeStyle = "#d4af37"; x.lineWidth = 4; x.stroke();
   x.fillStyle = "#000000";
-  x.font = '700 64px "Noto Nastaliq Urdu", serif';
+  x.font = '700 64px "Jameel Noori Nastaleeq","Noto Nastaliq Urdu", serif';
   x.fillText(`روزہ نمبر ${day}`, N / 2, by - 10);
   if (t2) {
-    x.font = '700 44px "Noto Nastaliq Urdu", serif';
+    x.font = '700 44px "Jameel Noori Nastaleeq","Noto Nastaliq Urdu", serif';
     x.fillText(`سحری: ${t2.s}   |   افطاری: ${t2.i}`, N / 2, by + 70);
   }
   x.direction = "ltr";
@@ -6880,11 +6911,26 @@ document.getElementById("rz-list").addEventListener("click", async (e) => {
 });
 async function loadRzPublic() {
   let cal = {};
-  try { const c = await getDoc(doc(db, "settings", "ramzanCal")); cal = rzParseCal(c.exists() ? c.data().text : ""); } catch {}
-  const rows = Object.keys(cal).map(Number).sort((a, b) => a - b);
-  $("rz-cal-table").innerHTML = rows.length
-    ? `<h3 class="form-h" style="margin:0 0 .6rem">Ramzan calendar</h3><div style="overflow-x:auto"><table class="bd-table"><thead><tr><th>Roza</th><th>Sehri</th><th>Iftar</th></tr></thead><tbody>${rows.map((n) => `<tr><td>${n}</td><td>${esc(cal[n].s)}</td><td>${esc(cal[n].i)}</td></tr>`).join("")}</tbody></table></div>`
-    : `<p class="muted" style="margin:0">Ramzan calendar jald upload hoga.</p>`;
+  try {
+    const c = await getDoc(doc(db, "settings", "ramzanCal"));
+    if (c.exists() && Array.isArray(c.data().rows)) cal = rzCacheFromRows(c.data().rows);
+    else if (c.exists() && c.data().text) cal = rzParseCal(c.data().text);
+  } catch {}
+  const has = Object.keys(cal).length > 0;
+  $("rz-cal-table").innerHTML = has
+    ? `<h3 style="font-family:'Jameel Noori Nastaleeq','Noto Nastaliq Urdu',serif;font-size:30px;text-align:center;margin:0 0 1rem">رمضان المبارک: سحر و افطار کا شیڈول</h3>`
+      + `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px">`
+      + RZ_ASHRA.map(([name, from, to]) => {
+          let rows = "";
+          for (let d = from; d <= to; d++) {
+            const r = cal[d] || {};
+            rows += `<tr><td>${d}</td><td>${esc(r.date || "—")}</td><td>${esc(r.s || "—")}</td><td>${esc(r.i || "—")}</td></tr>`;
+          }
+          return `<div class="bg-item" style="margin:0"><div style="background:#0f5132;color:#f3d27a;text-align:center;padding:10px;font-family:'Jameel Noori Nastaleeq','Noto Nastaliq Urdu',serif;font-size:26px;font-weight:700">${name}</div>`
+            + `<div style="overflow-x:auto"><table class="bd-table" style="margin:0"><thead><tr><th>روزہ</th><th>تاریخ</th><th>سحر</th><th>افطار</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
+        }).join("")
+      + `</div>`
+    : `<p class="muted" style="margin:0;text-align:center">Ramzan calendar jald upload hoga.</p>`;
   let posts = [];
   try {
     posts = (await getDocs(query(collection(db, "ramzanPosts"), where("published", "==", true)))).docs.map((d) => ({ id: d.id, ...d.data() }))

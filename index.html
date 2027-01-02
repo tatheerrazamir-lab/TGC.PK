@@ -1182,6 +1182,7 @@ if ("serviceWorker" in navigator) {
       <a href="#about" data-page="about">About</a>
       <a href="#careers" data-page="careers">Careers</a>
       <a href="#backgrounds" data-page="backgrounds">Backgrounds</a>
+      <a href="#ramzanpost" data-page="ramzanpost">Ramzan</a>
       <a href="#blog" data-page="blog">Blog</a>
       <a href="#track" data-page="track">Track order</a>
       <a href="#contact" data-page="contact">Contact</a>
@@ -1709,6 +1710,17 @@ if ("serviceWorker" in navigator) {
   </section>
 </main>
 
+<!-- ================= RAMZAN POSTS ================= -->
+<main id="p-ramzanpost" class="page" hidden>
+  <div class="phead"><div class="wrap"><span class="kicker" style="color:#fde68a">Ramzan 2027</span><h1>Ramzan Mubarak</h1><p>Roz ki sehri aur iftar ke timings, aur har din ki mubarak post. Download karke share karein.</p></div></div>
+  <section class="sec">
+    <div class="wrap">
+      <div id="rz-cal-table" class="panel" style="margin-bottom:1.6rem"></div>
+      <div id="rz-pub" class="bg-grid"></div>
+    </div>
+  </section>
+</main>
+
 <!-- ================= BACKGROUNDS ================= -->
 <main id="p-backgrounds" class="page" hidden>
   <div class="phead"><div class="wrap"><span class="kicker" style="color:#fde68a">Design library</span><h1>Backgrounds</h1><p>Free backgrounds turant download karein. Pro backgrounds ko unki rate par khareedein.</p></div></div>
@@ -1915,6 +1927,7 @@ if ("serviceWorker" in navigator) {
           <button class="tab" data-tab="careers">Careers</button>
           <button class="tab" data-tab="accounts">Accounts</button>
           <button class="tab" data-tab="reviews">Reviews</button>
+          <button class="tab" data-tab="rmz">Ramzan posts</button>
           <button class="tab" data-tab="bglib">Backgrounds</button>
           <button class="tab" data-tab="ads">Ads maker</button>
           <button class="tab" data-tab="settings">Shop settings</button>
@@ -2260,7 +2273,37 @@ if ("serviceWorker" in navigator) {
           </div>
         </section>
 
-<!-- Backgrounds library -->
+<!-- Ramzan posts -->
+        <section data-panel="rmz" class="adm-grid" hidden>
+          <div class="panel fx">
+            <h2 class="form-h">Ramzan calendar (sehri aur iftar)</h2>
+            <p class="muted" style="margin:0 0 .8rem">Har line mein likhein: roza | sehri | iftar. Jaise: 1 | 05:12 AM | 06:58 PM. Timings official calendar se hi likhein.</p>
+            <textarea id="rz-cal" rows="8" placeholder="1 | 05:12 AM | 06:58 PM"></textarea>
+            <button id="rz-cal-save" class="btn btn-main" type="button" style="margin-top:.6rem">Save calendar</button>
+          </div>
+          <form id="rz-form" class="panel fx">
+            <h2 class="form-h">Ramzan post banayein</h2>
+            <div class="row2">
+              <label class="field">Roza (din)<select id="rz-day"></select></label>
+              <label class="field">Colour design (30 mein se)<select id="rz-theme"></select></label>
+            </div>
+            <label class="field">Heading (Urdu)<input id="rz-head" maxlength="60" value="رمضان مبارک" /></label>
+            <label class="field">Message (Urdu, chhota)<textarea id="rz-msg" rows="3" maxlength="200" placeholder="اللہ آپ کی دعائیں قبول فرمائے"></textarea></label>
+            <div class="acts-row">
+              <button id="rz-preview" class="btn btn-ghost" type="button">Preview</button>
+              <button id="rz-save" class="btn btn-main" type="button">Save &amp; publish</button>
+              <button id="rz-dl" class="btn btn-ghost" type="button">Download PNG</button>
+            </div>
+          </form>
+          <div class="panel">
+            <h2 class="form-h">Preview</h2>
+            <canvas id="rz-canvas" width="1080" height="1080" style="width:100%;height:auto;border-radius:14px;border:1px solid #e2e8f0"></canvas>
+            <h2 class="form-h" style="margin-top:1.2rem">Saved posts</h2>
+            <div id="rz-list" class="list"></div>
+          </div>
+        </section>
+
+        <!-- Backgrounds library -->
         <section data-panel="bglib" class="adm-grid" hidden>
           <form id="bgl-form" class="panel fx">
             <h2 class="form-h">Background upload karein</h2>
@@ -3299,7 +3342,7 @@ function orderAlertText() {
   ].join("\n");
 }
 // ---------- routing ----------
-const PAGES = ["home", "services", "jobs", "schemes", "courses", "cv", "photo", "order", "about", "contact", "admin", "blog", "careers", "track", "privacy", "terms", "backgrounds"];
+const PAGES = ["home", "services", "jobs", "schemes", "courses", "cv", "photo", "order", "about", "contact", "admin", "blog", "careers", "track", "privacy", "terms", "backgrounds", "ramzanpost"];
 function route() {
   const [path, qs] = location.hash.slice(1).split("?");
   const page = path.startsWith("blog/") ? "blogpost" : path.startsWith("job/") ? "jobpost" : path.startsWith("scheme/") ? "schemepost" : (PAGES.includes(path) ? path : "home");
@@ -3316,6 +3359,7 @@ function route() {
   if (page === "blog") loadBlog();
   if (page === "careers") loadCareers();
   if (page === "backgrounds") loadBgLib();
+  if (page === "ramzanpost") loadRzPublic();
   if (page === "track") loadMyOrders();
   if (page === "blogpost") showBlogPost(decodeURIComponent(path.slice(5)));
   if (page === "jobpost") showDetail("jobs", decodeURIComponent(path.slice(4)));
@@ -3410,6 +3454,7 @@ $$(".tab").forEach((t) => t.addEventListener("click", () => {
   if (adminTab === "banner") fillBannerForm();
   if (adminTab === "ads") drawAd();
   if (adminTab === "bglib") loadBgAdmin();
+  if (adminTab === "rmz") loadRzAdmin();
 }));
 
 async function loadAdmin() {
@@ -6623,6 +6668,219 @@ document.getElementById("ramzan-save").addEventListener("click", async () => {
     toast(on ? "Ramzan theme active ho gayi" : "Normal theme wapas aa gayi");
   } catch (err) { toast(err.message, "err"); }
 });
+
+// ---------- RAMZAN POSTS (calendar + 30 designs + daily posts) ----------
+const RZ_THEMES = Array.from({ length: 30 }, (_, i) => {
+  const h = (i * 12) % 360;
+  return [`hsl(${h},55%,16%)`, `hsl(${(h + 28) % 360},62%,30%)`];
+});
+let rzCalCache = {};
+function rzParseCal(txt) {
+  const m = {};
+  String(txt || "").split(/\r?\n/).forEach((l) => {
+    const p = l.split("|").map((s) => s.trim());
+    if (p.length >= 3 && /^\d+$/.test(p[0])) m[+p[0]] = { s: p[1], i: p[2] };
+  });
+  return m;
+}
+async function loadRzAdmin() {
+  try {
+    const c = await getDoc(doc(db, "settings", "ramzanCal"));
+    $("rz-cal").value = c.exists() ? (c.data().text || "") : "";
+    rzCalCache = rzParseCal($("rz-cal").value);
+  } catch (err) { toast(err.message, "err"); }
+  if (!$("rz-day").options.length) {
+    $("rz-day").innerHTML = Array.from({ length: 30 }, (_, i) => `<option value="${i + 1}">${i + 1}</option>`).join("");
+    $("rz-theme").innerHTML = RZ_THEMES.map((_, i) => `<option value="${i}">Design ${i + 1}</option>`).join("");
+  }
+  await rzLoadList();
+  rzDraw();
+}
+document.getElementById("rz-cal-save").addEventListener("click", async () => {
+  try {
+    await setDoc(doc(db, "settings", "ramzanCal"), { text: $("rz-cal").value, updatedAt: serverTimestamp() }, { merge: true });
+    rzCalCache = rzParseCal($("rz-cal").value);
+    toast("Calendar save ho gaya");
+    rzDraw();
+  } catch (err) { toast(err.message, "err"); }
+});
+async function rzDraw() {
+  const day = +$("rz-day").value || 1;
+  const th = RZ_THEMES[+$("rz-theme").value] || RZ_THEMES[0];
+  const head = ($("rz-head").value || "").trim() || "رمضان مبارک";
+  const msg = ($("rz-msg").value || "").trim();
+  const t2 = rzCalCache[day];
+  try {
+    await document.fonts.load('700 120px "Noto Nastaliq Urdu"');
+    await document.fonts.load('700 40px Poppins');
+  } catch {}
+  const N = 1080, cv = $("rz-canvas"), x = cv.getContext("2d");
+  cv.width = N; cv.height = N;
+  // background
+  const g = x.createLinearGradient(0, 0, N, N);
+  g.addColorStop(0, th[0]); g.addColorStop(1, th[1]);
+  x.fillStyle = g; x.fillRect(0, 0, N, N);
+  // stars
+  for (let i = 0; i < 70; i++) {
+    const sx = Math.abs(Math.sin(i * 12.9898) * 43758.5453) % 1;
+    const sy = Math.abs(Math.sin(i * 78.233) * 12345.678) % 1;
+    x.globalAlpha = 0.3 + (i % 3) * 0.2;
+    x.fillStyle = "#f3d27a";
+    x.beginPath(); x.arc(sx * N, sy * N * 0.75, 1.5 + (i % 3), 0, Math.PI * 2); x.fill();
+  }
+  x.globalAlpha = 1;
+  // crescent moon
+  const m = document.createElement("canvas"); m.width = m.height = 260;
+  const mx = m.getContext("2d");
+  mx.fillStyle = "#f3d27a"; mx.beginPath(); mx.arc(130, 130, 110, 0, Math.PI * 2); mx.fill();
+  mx.globalCompositeOperation = "destination-out";
+  mx.beginPath(); mx.arc(175, 105, 95, 0, Math.PI * 2); mx.fill();
+  x.shadowColor = "rgba(243,210,122,.7)"; x.shadowBlur = 40;
+  x.drawImage(m, N * 0.78, 40, 200, 200);
+  x.shadowBlur = 0;
+  // lanterns
+  const lantern = (cx, top, s) => {
+    x.strokeStyle = "#d4af37"; x.lineWidth = 3 * s;
+    x.beginPath(); x.moveTo(cx, 0); x.lineTo(cx, top); x.stroke();
+    const w = 70 * s, h = 120 * s;
+    x.fillStyle = "#d4af37";
+    x.beginPath(); x.moveTo(cx - w * 0.55, top + h * 0.12); x.lineTo(cx + w * 0.55, top + h * 0.12); x.lineTo(cx + w * 0.3, top); x.lineTo(cx - w * 0.3, top); x.closePath(); x.fill();
+    const lg = x.createLinearGradient(0, top, 0, top + h);
+    lg.addColorStop(0, "#ffe9a0"); lg.addColorStop(1, "#c9801c");
+    x.shadowColor = "rgba(255,190,60,.9)"; x.shadowBlur = 30 * s;
+    x.fillStyle = lg;
+    x.beginPath(); x.roundRect(cx - w / 2, top + h * 0.12, w, h * 0.8, 12 * s); x.fill();
+    x.shadowBlur = 0;
+    x.strokeStyle = "#7a4a10"; x.lineWidth = 2 * s; x.globalAlpha = 0.6;
+    [-0.25, 0, 0.25].forEach((k) => { x.beginPath(); x.moveTo(cx + k * w, top + h * 0.2); x.lineTo(cx + k * w, top + h * 0.9); x.stroke(); });
+    x.globalAlpha = 1;
+    x.fillStyle = "#d4af37";
+    x.fillRect(cx - w * 0.4, top + h * 0.92, w * 0.8, h * 0.08);
+    x.strokeStyle = "#d4af37"; x.lineWidth = 2 * s;
+    x.beginPath(); x.moveTo(cx, top + h); x.lineTo(cx, top + h + 50 * s); x.stroke();
+    x.fillStyle = "#d4af37"; x.beginPath(); x.arc(cx, top + h + 56 * s, 6 * s, 0, Math.PI * 2); x.fill();
+  };
+  lantern(150, 70, 1.15); lantern(930, 70, 1.15);
+  lantern(270, 20, 0.7); lantern(810, 20, 0.7);
+  // mosque and tree silhouette (bottom)
+  const base = N - 150;
+  x.fillStyle = "rgba(0,0,0,.42)";
+  x.fillRect(0, base, N, 150);
+  x.beginPath(); x.arc(540, base, 150, Math.PI, 0); x.fill();
+  x.fillRect(370, base - 170, 16, 170); x.fillRect(694, base - 170, 16, 170);
+  x.beginPath(); x.moveTo(362, base - 170); x.lineTo(378, base - 230); x.lineTo(394, base - 170); x.fill();
+  x.beginPath(); x.moveTo(686, base - 170); x.lineTo(702, base - 230); x.lineTo(718, base - 170); x.fill();
+  x.beginPath(); x.arc(270, base, 70, Math.PI, 0); x.fill();
+  x.beginPath(); x.arc(810, base, 70, Math.PI, 0); x.fill();
+  x.fillRect(110, base - 120, 18, 120); // tree trunk
+  x.beginPath(); x.arc(119, base - 150, 70, 0, Math.PI * 2); x.fill();
+  x.beginPath(); x.arc(70, base - 120, 50, 0, Math.PI * 2); x.fill();
+  x.beginPath(); x.arc(168, base - 120, 50, 0, Math.PI * 2); x.fill();
+  // Urdu heading (bold, Jameel Noori style: Noto Nastaliq)
+  x.direction = "rtl"; x.textAlign = "center"; x.textBaseline = "middle";
+  const hg = x.createLinearGradient(0, 260, 0, 400);
+  hg.addColorStop(0, "#fff0b3"); hg.addColorStop(1, "#d4af37");
+  x.font = '700 130px "Noto Nastaliq Urdu", serif';
+  x.fillStyle = hg;
+  x.shadowColor = "rgba(0,0,0,.45)"; x.shadowBlur = 14;
+  x.fillText(head, N / 2, 330);
+  x.shadowBlur = 0;
+  // message
+  if (msg) {
+    x.font = '700 50px "Noto Nastaliq Urdu", serif';
+    x.fillStyle = "#fff7e0";
+    const lines = rzWrap(x, msg, 860).slice(0, 2);
+    lines.forEach((ln, i) => x.fillText(ln, N / 2, 460 + i * 84));
+  }
+  // day box
+  const by = 620;
+  x.fillStyle = "rgba(0,0,0,.28)";
+  x.beginPath(); x.roundRect(N / 2 - 330, by - 60, 660, t2 ? 170 : 110, 26); x.fill();
+  x.strokeStyle = "#d4af37"; x.lineWidth = 3; x.stroke();
+  x.fillStyle = "#f3d27a";
+  x.font = '700 64px "Noto Nastaliq Urdu", serif';
+  x.fillText(`روزہ نمبر ${day}`, N / 2, by - 10);
+  if (t2) {
+    x.fillStyle = "#fff7e0";
+    x.font = '700 44px "Noto Nastaliq Urdu", serif';
+    x.fillText(`سحری: ${t2.s}   |   افطاری: ${t2.i}`, N / 2, by + 70);
+  }
+  // footer
+  x.direction = "ltr";
+  x.fillStyle = "#f3d27a";
+  x.font = "700 34px Poppins, Arial, sans-serif";
+  x.fillText("tatheergraphiccomputer.com", N / 2, N - 62);
+  return cv;
+}
+function rzWrap(x, text, maxw) {
+  const words = text.split(/\s+/).filter(Boolean), out = []; let cur = "";
+  for (const w of words) {
+    const n = (cur + " " + w).trim();
+    if (x.measureText(n).width > maxw && cur) { out.push(cur); cur = w; } else cur = n;
+  }
+  if (cur) out.push(cur);
+  return out;
+}
+async function rzLoadList() {
+  let list = [];
+  try { list = (await getDocs(collection(db, "ramzanPosts"))).docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (a.day || 0) - (b.day || 0)); }
+  catch (err) { toast(err.message, "err"); }
+  $("rz-list").innerHTML = list.length ? list.map((r) => `
+    <div class="item"><div class="top" style="align-items:center"><div style="display:flex;gap:.7rem;align-items:center">
+      <img src="${r.image}" alt="" style="width:60px;height:60px;object-fit:cover;border-radius:10px;border:1px solid #e2e8f0" />
+      <div><strong>روزہ ${esc(r.day)}</strong><br/><small>${r.published ? "Website par" : "Hidden"}</small></div></div></div>
+      <div class="acts"><button class="btn btn-ghost btn-sm" data-rztog="${esc(r.id)}">${r.published ? "Hide" : "Publish"}</button>
+        <button class="btn btn-del btn-sm" data-rzdel="${esc(r.id)}">Delete</button></div></div>`).join("") : `<p class="empty">Abhi koi post nahi.</p>`;
+  window._rzList = list;
+}
+document.getElementById("rz-preview").addEventListener("click", rzDraw);
+document.getElementById("rz-day").addEventListener("change", rzDraw);
+document.getElementById("rz-theme").addEventListener("change", rzDraw);
+document.getElementById("rz-head").addEventListener("input", rzDraw);
+document.getElementById("rz-msg").addEventListener("input", rzDraw);
+document.getElementById("rz-dl").addEventListener("click", async () => {
+  const cv = await rzDraw();
+  cv.toBlob((b) => { const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = `ramzan-roza-${$("rz-day").value}.png`; a.click(); }, "image/png");
+});
+document.getElementById("rz-save").addEventListener("click", async () => {
+  const btn = $("rz-save"); btn.disabled = true; btn.textContent = "Saving...";
+  try {
+    const cv = await rzDraw();
+    let img = cv.toDataURL("image/jpeg", 0.9);
+    if (img.length > 900000) img = cv.toDataURL("image/jpeg", 0.8);
+    await setDoc(doc(collection(db, "ramzanPosts")), { day: +$("rz-day").value, image: img, published: true, createdAt: serverTimestamp() });
+    toast("Ramzan post save aur publish ho gaya");
+    rzLoadList();
+  } catch (err) { toast(err.message || "Kuch ghalat ho gaya", "err"); }
+  finally { btn.disabled = false; btn.textContent = "Save & publish"; }
+});
+document.getElementById("rz-list").addEventListener("click", async (e) => {
+  const tg = e.target.closest("[data-rztog]"), dl = e.target.closest("[data-rzdel]");
+  try {
+    if (tg) { const r = (window._rzList || []).find((x) => x.id === tg.dataset.rztog); if (r) await updateDoc(doc(db, "ramzanPosts", r.id), { published: !r.published }); }
+    if (dl) { if (!confirm("Ye post delete karna hai?")) return; await deleteDoc(doc(db, "ramzanPosts", dl.dataset.rzdel)); }
+    rzLoadList();
+  } catch (err) { toast(err.message, "err"); }
+});
+async function loadRzPublic() {
+  let cal = {};
+  try { const c = await getDoc(doc(db, "settings", "ramzanCal")); cal = rzParseCal(c.exists() ? c.data().text : ""); } catch {}
+  const rows = Object.keys(cal).map(Number).sort((a, b) => a - b);
+  $("rz-cal-table").innerHTML = rows.length
+    ? `<h3 class="form-h" style="margin:0 0 .6rem">Ramzan calendar</h3><div style="overflow-x:auto"><table class="bd-table"><thead><tr><th>Roza</th><th>Sehri</th><th>Iftar</th></tr></thead><tbody>${rows.map((n) => `<tr><td>${n}</td><td>${esc(cal[n].s)}</td><td>${esc(cal[n].i)}</td></tr>`).join("")}</tbody></table></div>`
+    : `<p class="muted" style="margin:0">Ramzan calendar jald upload hoga.</p>`;
+  let posts = [];
+  try {
+    posts = (await getDocs(query(collection(db, "ramzanPosts"), where("published", "==", true)))).docs.map((d) => ({ id: d.id, ...d.data() }))
+      .sort((a, b) => (a.day || 0) - (b.day || 0));
+  } catch {}
+  $("rz-pub").innerHTML = posts.length ? posts.map((r) => `
+    <article class="bg-item">
+      <img src="${r.image}" loading="lazy" alt="Ramzan roza ${esc(r.day)}" />
+      <div class="bg-ov"><strong>روزہ نمبر ${esc(r.day)}</strong>
+        <a class="btn btn-main btn-sm" href="${r.image}" download="ramzan-roza-${esc(r.day)}.jpg">Download</a></div>
+    </article>`).join("") : `<p class="empty">Ramzan ki posts jald aayen gi.</p>`;
+}
 
 // ---------- start ----------
 initCvBlocks();

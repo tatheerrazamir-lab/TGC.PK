@@ -1116,6 +1116,29 @@ html.theme-gold body:not(.admin-mode) .cv-tpl.on{border-color:#d4af37!important;
 .bg-badge{position:absolute;top:10px;left:10px;z-index:2;font-size:.7rem;font-weight:700;padding:4px 10px;border-radius:999px;background:#0b1220;color:#fff;letter-spacing:.08em}
 .bg-badge.pro{background:linear-gradient(135deg,#f3d27a,#d4af37,#8f6f1c);color:#070707}
 @media(max-width:760px){.bg-grid{columns:2 160px}}
+
+/* ===== RAMZAN THEME (admin se on/off) ===== */
+html.theme-ramzan{--p0:#0b3d2e!important;--p1:#0f5132!important;--p2:#1b7a4c!important;--acc:#d4af37!important;--acc2:#f3d27a!important;--tint:#e6f4ea!important;--tint2:#f4faf6!important;--ink:#0b2e22!important;--brand:#0f5132!important;--brand2:#0b3d2e!important;--bg:#f7fbf8!important}
+html.theme-ramzan body:not(.admin-mode){background:linear-gradient(180deg,#f7fbf8,#fffaf0 60%,#f7fbf8)!important}
+html.theme-ramzan body:not(.admin-mode) .nav{border-bottom:2px solid #d4af37!important}
+html.theme-ramzan body:not(.admin-mode) .hero{background:radial-gradient(60% 70% at 80% 20%,rgba(212,175,55,.25),transparent 60%),linear-gradient(135deg,#0b3d2e,#0f5132 55%,#1b7a4c)!important}
+html.theme-ramzan body:not(.admin-mode) .footer{background:#0b3d2e!important;border-top:3px solid #d4af37!important}
+html.theme-ramzan body:not(.admin-mode) .btn-main{background:linear-gradient(135deg,#f3d27a,#d4af37)!important;color:#0b2e22!important}
+html.theme-ramzan body:not(.admin-mode) .sec.alt{background:#eef7f1!important}
+html.theme-ramzan body:not(.admin-mode) .kicker{color:#b8860b!important}
+#ramzan-deco{position:fixed;inset:0;pointer-events:none;z-index:45;overflow:hidden}
+#ramzan-deco .rz-lantern{position:fixed;top:0;width:60px;transform-origin:50% 0;animation:rzSwing 5s ease-in-out infinite alternate}
+#ramzan-deco .rz-lantern.sm{width:42px}
+#ramzan-deco .rz-lantern svg{width:100%;height:auto;display:block}
+#ramzan-deco .rz-moon{position:fixed;top:100px;right:16px;width:80px;filter:drop-shadow(0 0 14px rgba(212,175,55,.7));animation:rzFloat 6s ease-in-out infinite}
+#ramzan-deco .rz-star{position:fixed;color:#d4af37;font-size:13px;animation:rzTw 3s ease-in-out infinite}
+#ramzan-deco .rz-mosque{position:fixed;left:0;bottom:0;width:100%;height:120px;opacity:.18}
+#rz-greet{position:fixed;top:86px;left:50%;transform:translateX(-50%);z-index:46;background:linear-gradient(90deg,#f3d27a,#d4af37);color:#0b3d2e;padding:6px 20px;border-radius:999px;font-weight:700;font-size:14px;box-shadow:0 6px 18px -8px rgba(0,0,0,.35);white-space:nowrap;font-family:"Noto Nastaliq Urdu",Inter,sans-serif}
+@keyframes rzSwing{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+@keyframes rzFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes rzTw{0%,100%{opacity:.25}50%{opacity:1}}
+@media (max-width:900px){#rz-greet{top:74px;font-size:12px}#ramzan-deco .rz-lantern{width:40px}#ramzan-deco .rz-moon{width:56px;top:92px}}
+@media (prefers-reduced-motion:reduce){#ramzan-deco *{animation:none!important}}
 </style>
 <!-- GOOGLE ADSENSE -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7414591098386038" crossorigin="anonymous"></script>
@@ -2036,6 +2059,12 @@ if ("serviceWorker" in navigator) {
                 <p class="muted" style="margin:0 0 .8rem">On karne par poori website kaali aur sunehri ho jayegi. Off karne par purani theme wapas aa jayegi.</p>
                 <label class="field" style="display:flex;gap:.6rem;align-items:center"><input id="gold-on" type="checkbox" style="width:auto;margin:0" /> Black &amp; Gold theme active karein</label>
                 <button id="gold-save" class="btn btn-main" type="button" style="margin-top:.4rem">Save theme</button>
+              </div>
+              <div style="margin-top:1.4rem;padding-top:1rem;border-top:1px dashed #e2e8f0">
+                <h3 class="form-h" style="margin:0 0 .6rem">Ramzan theme</h3>
+                <p class="muted" style="margin:0 0 .8rem">Fanoos, chand, masjid aur "Ramzan Mubarak" ka andaz. Off karne par normal site wapas aa jayegi. Ek waqt par Gold aur Ramzan mein se ek hi on rakhein.</p>
+                <label class="field" style="display:flex;gap:.6rem;align-items:center"><input id="ramzan-on" type="checkbox" style="width:auto;margin:0" /> Ramzan theme active karein</label>
+                <button id="ramzan-save" class="btn btn-main" type="button" style="margin-top:.4rem">Save Ramzan theme</button>
               </div>
             </div>
           </div>
@@ -6316,7 +6345,7 @@ document.getElementById("pwa-install").addEventListener("click", async () => {
 window.addEventListener("appinstalled", () => { pwaPrompt = null; toast("App install ho gayi!"); });
 
 // ---------- BLACK & GOLD THEME switch ----------
-function applyGold(on) { document.documentElement.classList.toggle("theme-gold", !!on); }
+function applyGold(on) { document.documentElement.classList.toggle("theme-gold", !!on); if (on) applyRamzan(false); }
 async function loadGold() {
   let on = false;
   try { const s = await getDoc(doc(db, "settings", "gold")); on = !!(s.exists() && s.data().on); } catch {}
@@ -6519,6 +6548,53 @@ document.getElementById("bgr-list").addEventListener("click", async (e) => {
   } catch (err) { toast(err.message, "err"); }
 });
 
+// ---------- RAMZAN THEME switch ----------
+function buildRamzanDeco() {
+  if (document.getElementById("ramzan-deco")) return;
+  const lantern = '<svg viewBox="0 0 60 110"><line x1="30" y1="0" x2="30" y2="18" stroke="#d4af37" stroke-width="2"/><path d="M18 18h24l6 10H12z" fill="#d4af37"/><rect x="14" y="28" width="32" height="50" rx="6" fill="#0f5132" stroke="#d4af37" stroke-width="2"/><rect x="22" y="36" width="16" height="34" rx="4" fill="#f3d27a" opacity=".85"/><path d="M14 80h32l-6 12H20z" fill="#d4af37"/><circle cx="30" cy="100" r="4" fill="#d4af37"/></svg>';
+  const moon = '<svg viewBox="0 0 100 100"><circle cx="48" cy="52" r="40" fill="#d4af37"/><circle cx="66" cy="42" r="36" fill="#fffaf0"/><polygon points="84,20 87,28 95,28 89,33 91,41 84,36 77,41 79,33 73,28 81,28" fill="#d4af37"/></svg>';
+  const mosque = '<svg class="rz-mosque" viewBox="0 0 1440 120" preserveAspectRatio="none"><path fill="#0f5132" d="M0 120V92h110V62q0-38 40-38t40 38v30h70V40q0-52 70-52t70 52v52h90V80h50V50q0-22 22-22t22 22v30h110V30l12-22 12 22v90h120V52q0-38 50-38t50 38v68h110V80h60V60q0-30 30-30t30 30v60h120V92h80V120z"/></svg>';
+  const d = document.createElement("div");
+  d.id = "ramzan-deco";
+  d.setAttribute("aria-hidden", "true");
+  let h = `<div class="rz-lantern" style="left:2%">${lantern}</div>`
+        + `<div class="rz-lantern sm" style="left:9%;animation-delay:-2s;top:0">${lantern}</div>`
+        + `<div class="rz-lantern" style="right:2%;animation-delay:-1s">${lantern}</div>`
+        + `<div class="rz-lantern sm" style="right:9%;animation-delay:-3s;top:0">${lantern}</div>`
+        + `<div class="rz-moon">${moon}</div>`
+        + `<div id="rz-greet">رمضان مبارک · Ramzan Mubarak</div>`;
+  for (let i = 0; i < 16; i++) {
+    const edge = i % 2 ? (Math.random() * 6) : (94 + Math.random() * 6);
+    h += `<span class="rz-star" style="left:${edge}%;top:${Math.random() * 90}%;animation-delay:${-Math.random() * 3}s">&#10022;</span>`;
+  }
+  h += mosque;
+  d.innerHTML = h;
+  document.body.appendChild(d);
+}
+function applyRamzan(on) {
+  const root = document.documentElement;
+  if (on) root.classList.remove("theme-gold");
+  root.classList.toggle("theme-ramzan", !!on);
+  buildRamzanDeco();
+  const el = document.getElementById("ramzan-deco");
+  if (el) el.hidden = !on;
+}
+async function loadRamzan() {
+  let on = false;
+  try { const s = await getDoc(doc(db, "settings", "ramzan")); on = !!(s.exists() && s.data().on); } catch {}
+  applyRamzan(on);
+  const cb = document.getElementById("ramzan-on");
+  if (cb) cb.checked = on;
+}
+document.getElementById("ramzan-save").addEventListener("click", async () => {
+  const on = document.getElementById("ramzan-on").checked;
+  try {
+    await setDoc(doc(db, "settings", "ramzan"), { on, updatedAt: serverTimestamp() }, { merge: true });
+    applyRamzan(on);
+    toast(on ? "Ramzan theme active ho gayi" : "Normal theme wapas aa gayi");
+  } catch (err) { toast(err.message, "err"); }
+});
+
 // ---------- start ----------
 initCvBlocks();
 try { route(); } catch (e) { showErr(e.message); }
@@ -6531,6 +6607,7 @@ loadAdmissions();
 loadSeason();
 loadStyle();
 loadGold();
+loadRamzan();
 loadPublicReviews();
 Promise.resolve(loadCatalog()).then(renderAdmissions);
 loadPublicContent();

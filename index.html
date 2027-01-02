@@ -1121,23 +1121,30 @@ html.theme-gold body:not(.admin-mode) .cv-tpl.on{border-color:#d4af37!important;
 html.theme-ramzan{--p0:#0b3d2e!important;--p1:#0f5132!important;--p2:#1b7a4c!important;--acc:#d4af37!important;--acc2:#f3d27a!important;--tint:#e6f4ea!important;--tint2:#f4faf6!important;--ink:#0b2e22!important;--brand:#0f5132!important;--brand2:#0b3d2e!important;--bg:#f7fbf8!important}
 html.theme-ramzan body:not(.admin-mode){background:linear-gradient(180deg,#f7fbf8,#fffaf0 60%,#f7fbf8)!important}
 html.theme-ramzan body:not(.admin-mode) .nav{border-bottom:2px solid #d4af37!important}
-html.theme-ramzan body:not(.admin-mode) .hero{background:radial-gradient(60% 70% at 80% 20%,rgba(212,175,55,.25),transparent 60%),linear-gradient(135deg,#0b3d2e,#0f5132 55%,#1b7a4c)!important}
+html.theme-ramzan body:not(.admin-mode) .hero{background:radial-gradient(60% 70% at 80% 20%,rgba(212,175,55,.28),transparent 60%),linear-gradient(135deg,#0b3d2e,#0f5132 55%,#1b7a4c)!important}
+html.theme-ramzan body:not(.admin-mode) .hero::before{background-image:repeating-radial-gradient(circle at 50% 50%,rgba(243,210,122,.07) 0 2px,transparent 2px 30px)!important;background-color:transparent!important}
 html.theme-ramzan body:not(.admin-mode) .footer{background:#0b3d2e!important;border-top:3px solid #d4af37!important}
 html.theme-ramzan body:not(.admin-mode) .btn-main{background:linear-gradient(135deg,#f3d27a,#d4af37)!important;color:#0b2e22!important}
 html.theme-ramzan body:not(.admin-mode) .sec.alt{background:#eef7f1!important}
 html.theme-ramzan body:not(.admin-mode) .kicker{color:#b8860b!important}
 #ramzan-deco{position:fixed;inset:0;pointer-events:none;z-index:45;overflow:hidden}
-#ramzan-deco .rz-lantern{position:fixed;top:0;width:60px;transform-origin:50% 0;animation:rzSwing 5s ease-in-out infinite alternate}
-#ramzan-deco .rz-lantern.sm{width:42px}
-#ramzan-deco .rz-lantern svg{width:100%;height:auto;display:block}
-#ramzan-deco .rz-moon{position:fixed;top:100px;right:16px;width:80px;filter:drop-shadow(0 0 14px rgba(212,175,55,.7));animation:rzFloat 6s ease-in-out infinite}
-#ramzan-deco .rz-star{position:fixed;color:#d4af37;font-size:13px;animation:rzTw 3s ease-in-out infinite}
-#ramzan-deco .rz-mosque{position:fixed;left:0;bottom:0;width:100%;height:120px;opacity:.18}
-#rz-greet{position:fixed;top:86px;left:50%;transform:translateX(-50%);z-index:46;background:linear-gradient(90deg,#f3d27a,#d4af37);color:#0b3d2e;padding:6px 20px;border-radius:999px;font-weight:700;font-size:14px;box-shadow:0 6px 18px -8px rgba(0,0,0,.35);white-space:nowrap;font-family:"Noto Nastaliq Urdu",Inter,sans-serif}
-@keyframes rzSwing{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+#ramzan-deco .rz-l{position:fixed;top:0;width:64px;transform-origin:50% 0;animation:rzSwing 6s ease-in-out infinite alternate}
+#ramzan-deco .rz-l.sm{width:42px}
+#ramzan-deco .rz-l svg{display:block;width:100%;height:auto;filter:drop-shadow(0 0 14px rgba(255,185,60,.55));animation:rzGlow 3.5s ease-in-out infinite}
+#ramzan-deco .rz-moon{position:fixed;top:96px;right:3%;width:92px;animation:rzFloat 7s ease-in-out infinite}
+#ramzan-deco .rz-moon svg{width:100%;height:auto;display:block;filter:drop-shadow(0 0 22px rgba(212,175,55,.55))}
+#ramzan-deco .rz-s{position:fixed;width:14px;height:14px;animation:rzTw 3.2s ease-in-out infinite}
+#ramzan-deco .rz-s svg{width:100%;height:100%;display:block}
+#ramzan-deco .rz-sky{position:fixed;left:0;right:0;bottom:0;height:120px;opacity:.15}
+#ramzan-deco .rz-sky svg{width:100%;height:100%;display:block}
+#rz-greet{position:fixed;top:92px;left:50%;transform:translateX(-50%);z-index:46;display:flex;flex-direction:column;align-items:center;background:rgba(11,61,46,.94);border:1px solid #d4af37;border-radius:16px;padding:7px 24px 5px;box-shadow:0 10px 30px -10px rgba(0,0,0,.5),0 0 22px -6px rgba(212,175,55,.6);white-space:nowrap}
+#rz-greet b{font-family:"Noto Nastaliq Urdu",serif;font-weight:700;font-size:20px;color:#f3d27a;line-height:1.6}
+#rz-greet span{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#cfe8d9}
+@keyframes rzSwing{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+@keyframes rzGlow{0%,100%{opacity:.9}50%{opacity:1}}
 @keyframes rzFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-@keyframes rzTw{0%,100%{opacity:.25}50%{opacity:1}}
-@media (max-width:900px){#rz-greet{top:74px;font-size:12px}#ramzan-deco .rz-lantern{width:40px}#ramzan-deco .rz-moon{width:56px;top:92px}}
+@keyframes rzTw{0%,100%{opacity:.3;transform:scale(.7)}50%{opacity:1;transform:scale(1)}}
+@media (max-width:900px){#rz-greet{top:74px;padding:5px 16px 3px}#rz-greet b{font-size:16px}#ramzan-deco .rz-l{width:44px}#ramzan-deco .rz-l.sm{width:30px}#ramzan-deco .rz-moon{width:60px;top:84px}}
 @media (prefers-reduced-motion:reduce){#ramzan-deco *{animation:none!important}}
 </style>
 <!-- GOOGLE ADSENSE -->
@@ -6551,23 +6558,45 @@ document.getElementById("bgr-list").addEventListener("click", async (e) => {
 // ---------- RAMZAN THEME switch ----------
 function buildRamzanDeco() {
   if (document.getElementById("ramzan-deco")) return;
-  const lantern = '<svg viewBox="0 0 60 110"><line x1="30" y1="0" x2="30" y2="18" stroke="#d4af37" stroke-width="2"/><path d="M18 18h24l6 10H12z" fill="#d4af37"/><rect x="14" y="28" width="32" height="50" rx="6" fill="#0f5132" stroke="#d4af37" stroke-width="2"/><rect x="22" y="36" width="16" height="34" rx="4" fill="#f3d27a" opacity=".85"/><path d="M14 80h32l-6 12H20z" fill="#d4af37"/><circle cx="30" cy="100" r="4" fill="#d4af37"/></svg>';
-  const moon = '<svg viewBox="0 0 100 100"><circle cx="48" cy="52" r="40" fill="#d4af37"/><circle cx="66" cy="42" r="36" fill="#fffaf0"/><polygon points="84,20 87,28 95,28 89,33 91,41 84,36 77,41 79,33 73,28 81,28" fill="#d4af37"/></svg>';
-  const mosque = '<svg class="rz-mosque" viewBox="0 0 1440 120" preserveAspectRatio="none"><path fill="#0f5132" d="M0 120V92h110V62q0-38 40-38t40 38v30h70V40q0-52 70-52t70 52v52h90V80h50V50q0-22 22-22t22 22v30h110V30l12-22 12 22v90h120V52q0-38 50-38t50 38v68h110V80h60V60q0-30 30-30t30 30v60h120V92h80V120z"/></svg>';
+  const defs = '<svg width="0" height="0" style="position:absolute"><defs>'
+    + '<linearGradient id="rzGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0b3"/><stop offset=".5" stop-color="#d4af37"/><stop offset="1" stop-color="#7a5c14"/></linearGradient>'
+    + '<linearGradient id="rzGlass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe7a0"/><stop offset=".6" stop-color="#ffb13b"/><stop offset="1" stop-color="#c0661a"/></linearGradient>'
+    + '<linearGradient id="rzMoonG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6c2"/><stop offset=".5" stop-color="#e2bb4a"/><stop offset="1" stop-color="#8f6f1c"/></linearGradient>'
+    + '<mask id="rzCut"><rect width="100" height="100" fill="#fff"/><circle cx="66" cy="44" r="36" fill="#000"/></mask>'
+    + '</defs></svg>';
+  const lantern = '<svg viewBox="0 0 100 170">'
+    + '<line x1="50" y1="0" x2="50" y2="20" stroke="#d4af37" stroke-width="1.6"/>'
+    + '<circle cx="50" cy="24" r="5" fill="none" stroke="url(#rzGold)" stroke-width="2.4"/>'
+    + '<path d="M26 36 Q50 20 74 36 L70 44 H30 Z" fill="url(#rzGold)"/>'
+    + '<path d="M33 44 H67 L73 112 H27 Z" fill="#0f5132" stroke="url(#rzGold)" stroke-width="2"/>'
+    + '<path d="M37 50 H63 L68 106 H32 Z" fill="url(#rzGlass)"/>'
+    + '<g stroke="#0f5132" stroke-width="1.6" opacity=".55"><line x1="44" y1="50" x2="43" y2="106"/><line x1="56" y1="50" x2="57" y2="106"/></g>'
+    + '<path d="M38 64 Q50 56 62 64 M36 82 Q50 74 64 82 M35 98 Q50 90 65 98" fill="none" stroke="#7a3d0c" stroke-width="1.4" opacity=".7"/>'
+    + '<path d="M28 112 H72 L66 122 H34 Z" fill="url(#rzGold)"/>'
+    + '<path d="M42 122 H58 L55 128 H45 Z" fill="url(#rzGold)"/>'
+    + '<line x1="50" y1="128" x2="50" y2="146" stroke="#d4af37" stroke-width="1.6"/>'
+    + '<circle cx="50" cy="150" r="4" fill="url(#rzGold)"/>'
+    + '<path d="M46 154 L44 166 M50 154 V168 M54 154 L56 166" stroke="#d4af37" stroke-width="1.2" fill="none"/>'
+    + '</svg>';
+  const moon = '<svg viewBox="0 0 100 100"><circle cx="46" cy="52" r="40" fill="url(#rzMoonG)" mask="url(#rzCut)"/>'
+    + '<polygon points="82,12 84.5,19 92,19 86,23.5 88,31 82,26.5 76,31 78,23.5 72,19 79.5,19" fill="#d4af37"/></svg>';
+  const star = '<svg viewBox="0 0 20 20"><polygon points="10,1 12.4,7.4 19,7.6 13.7,11.7 15.6,18.4 10,14.4 4.4,18.4 6.3,11.7 1,7.6 7.6,7.4" fill="#d4af37"/></svg>';
+  const sky = '<svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path fill="#0f5132" d="M0 120V96H120V74A40 40 0 0 1 200 74V96H300V58A60 60 0 0 1 420 58V96H500V40H510L515 12L520 40H528V120H548V62A152 62 0 0 1 852 62V120H912V40H920L925 12L930 40H940V96H1040V58A60 60 0 0 1 1160 58V96H1240V74A40 40 0 0 1 1320 74V96H1440V120Z"/></svg>';
   const d = document.createElement("div");
   d.id = "ramzan-deco";
   d.setAttribute("aria-hidden", "true");
-  let h = `<div class="rz-lantern" style="left:2%">${lantern}</div>`
-        + `<div class="rz-lantern sm" style="left:9%;animation-delay:-2s;top:0">${lantern}</div>`
-        + `<div class="rz-lantern" style="right:2%;animation-delay:-1s">${lantern}</div>`
-        + `<div class="rz-lantern sm" style="right:9%;animation-delay:-3s;top:0">${lantern}</div>`
-        + `<div class="rz-moon">${moon}</div>`
-        + `<div id="rz-greet">رمضان مبارک · Ramzan Mubarak</div>`;
-  for (let i = 0; i < 16; i++) {
-    const edge = i % 2 ? (Math.random() * 6) : (94 + Math.random() * 6);
-    h += `<span class="rz-star" style="left:${edge}%;top:${Math.random() * 90}%;animation-delay:${-Math.random() * 3}s">&#10022;</span>`;
-  }
-  h += mosque;
+  let h = defs
+    + `<div class="rz-l" style="left:3%">${lantern}</div>`
+    + `<div class="rz-l sm" style="left:11%;animation-delay:-2s">${lantern}</div>`
+    + `<div class="rz-l" style="right:3%;animation-delay:-1s">${lantern}</div>`
+    + `<div class="rz-l sm" style="right:11%;animation-delay:-3s">${lantern}</div>`
+    + `<div class="rz-moon">${moon}</div>`
+    + `<div class="rz-s" style="left:4%;top:34%">${star}</div>`
+    + `<div class="rz-s" style="right:6%;top:52%;animation-delay:-1.5s">${star}</div>`
+    + `<div class="rz-s" style="left:7%;top:70%;animation-delay:-2.5s">${star}</div>`
+    + `<div class="rz-s" style="right:12%;top:24%;animation-delay:-.8s">${star}</div>`
+    + `<div id="rz-greet"><b>رمضان مبارک</b><span>Ramzan Mubarak</span></div>`
+    + `<div class="rz-sky">${sky}</div>`;
   d.innerHTML = h;
   document.body.appendChild(d);
 }

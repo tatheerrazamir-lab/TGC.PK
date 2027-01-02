@@ -6930,7 +6930,12 @@ async function loadRzPublic() {
             + `<div style="overflow-x:auto"><table class="bd-table" style="margin:0"><thead><tr><th>روزہ</th><th>تاریخ</th><th>سحر</th><th>افطار</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
         }).join("")
       + `</div>`
-    : `<p class="muted" style="margin:0;text-align:center">Ramzan calendar jald upload hoga.</p>`;
+    : `<div style="text-align:center;padding:40px 20px;border-radius:22px;background:linear-gradient(135deg,#0b3d2e,#0f5132 55%,#1b7a4c);border:1px solid #d4af37;box-shadow:0 20px 50px -24px rgba(11,61,46,.6)">`
+      + `<span style="display:inline-block;border:1px solid #d4af37;color:#f3d27a;border-radius:999px;padding:6px 18px;font-size:13px;letter-spacing:.2em;font-weight:700">COMING SOON</span>`
+      + `<h3 style="font-family:'Jameel Noori Nastaleeq','Noto Nastaliq Urdu',serif;font-size:42px;color:#f3d27a;margin:18px 0 8px;line-height:1.6">رمضان کیلنڈر جلد آ رہا ہے</h3>`
+      + `<p style="color:#e6f4ea;margin:0 0 16px">Sehri aur iftar ke timings ka official calendar</p>`
+      + `<div style="display:inline-block;background:rgba(0,0,0,.25);border-radius:14px;padding:12px 24px;color:#fff"><small style="display:block;color:#cfe8d9;letter-spacing:.15em;text-transform:uppercase;font-size:12px">Calendar upload</small><b style="font-size:22px;color:#f3d27a">20 Shaban 2027</b></div>`
+      + `</div>`;
   let posts = [];
   try {
     posts = (await getDocs(query(collection(db, "ramzanPosts"), where("published", "==", true)))).docs.map((d) => ({ id: d.id, ...d.data() }))
